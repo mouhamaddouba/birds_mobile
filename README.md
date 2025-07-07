@@ -1,4 +1,4 @@
-# birds_mobile
+# Birds
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin http://152.53.19.168:12321/birds/birds_mobile.git
+git remote add origin https://gitlab.com/my-project945134/birds.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](http://152.53.19.168:12321/birds/birds_mobile/-/settings/integrations)
+- [ ] [Set up project integrations](https://gitlab.com/my-project945134/birds/-/settings/integrations)
 
 ## Collaborate with your team
 

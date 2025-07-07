@@ -1,0 +1,122 @@
+abstract class MockData {
+  // static final products = [
+  //   Product(
+  //     id: '1',
+  //     type: 'type',
+  //     storeId: null,
+  //     store: null,
+  //     branchId: null,
+  //     branch: null,
+  //     name: 'name',
+  //     code: 'code',
+  //     color: 'color',
+  //     count: 10,
+  //     description:
+  //         'Description description description description description description description description description description description description description',
+  //     images: [],
+  //   ),
+  //   Product(
+  //     id: '2',
+  //     type: 'type',
+  //     storeId: null,
+  //     store: null,
+  //     branchId: null,
+  //     branch: null,
+  //     name: 'name',
+  //     code: 'code',
+  //     color: 'color',
+  //     count: 10,
+  //     description:
+  //         'Description description description description description description description description description description description description description',
+  //     images: [],
+  //   ),
+  //   Product(
+  //     id: '3',
+  //     type: 'type',
+  //     storeId: null,
+  //     store: null,
+  //     branchId: null,
+  //     branch: null,
+  //     name: 'name',
+  //     code: 'code',
+  //     color: 'color',
+  //     count: 10,
+  //     description:
+  //         'Description description description description description description description description description description description description description',
+  //     images: [],
+  //   ),
+  // ];
+  //
+  // static final orders = [
+  //   Order(
+  //     id: '1',
+  //     type: 'طلب نقل من مستودع الى فرع',
+  //     employee: User.defaultObject(),
+  //     status: 'Delivered',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     products: products,
+  //   ),
+  //   Order(
+  //     id: '2',
+  //     type: 'طلب نقل من مستودع الى مستودع',
+  //     employee: User.defaultObject(),
+  //     status: 'Ready',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     products: products,
+  //   ),
+  //   Order(
+  //     id: '3',
+  //     type: 'طلب نقل من مستودع الى مستودع',
+  //     employee: User.defaultObject(),
+  //     status: 'Rejected',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     products: products,
+  //   ),
+  // ];
+  //
+  // static final transferOrders = [
+  //   TransferOrder(
+  //     id: '1',
+  //     type: 'طلب نقل من مستودع الى فرع',
+  //     employee: User.defaultObject(),
+  //     status: 'Delivered',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     description: 'كرسي مكتبي + طاولة حجم 2 متر ب 1 متر',
+  //     orderTitle: 'طلب نقل من مستودع الى فرع',
+  //   ),
+  //   TransferOrder(
+  //     id: '1',
+  //     type: 'طلب نقل من مستودع الى فرع',
+  //     employee: User.defaultObject(),
+  //     status: 'Delivered',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     description: 'كرسي مكتبي + طاولة حجم 2 متر ب 1 متر',
+  //     orderTitle: 'طلب نقل من مستودع الى فرع',
+  //   ),
+  //   TransferOrder(
+  //     id: '1',
+  //     type: 'طلب نقل من مستودع الى فرع',
+  //     employee: User.defaultObject(),
+  //     status: 'Delivered',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     description: 'كرسي مكتبي + طاولة حجم 2 متر ب 1 متر',
+  //     orderTitle: 'طلب نقل من مستودع الى فرع',
+  //   ),
+  //   TransferOrder(
+  //     id: '1',
+  //     type: 'طلب نقل من مستودع الى فرع',
+  //     employee: User.defaultObject(),
+  //     status: 'Delivered',
+  //     createdAt: DateTime.now(),
+  //     updatedAt: null,
+  //     description: 'كرسي مكتبي + طاولة حجم 2 متر ب 1 متر',
+  //     orderTitle: 'طلب نقل من مستودع الى فرع',
+  //   ),
+  // ];
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "588588508579",
+    "project_id": "birds-21212",
+    "storage_bucket": "birds-21212.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:588588508579:android:9be94747698551b0f5e616",
+        "android_client_info": {
+          "package_name": "com.novers.birds.matching"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4GzprlfOvtLSp4zZA_7Q2oPsE8RjQ9a0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
