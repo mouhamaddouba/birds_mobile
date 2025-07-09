@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -9,7 +10,6 @@ import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart
 
 import '../../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../../core/values/constants/app_assets.dart';
-import '../../../../../../models/branch.dart';
 import '../../../../../dashboard/presentation/dashboard/providers/dashboard_controller_provider.dart';
 import '../../providers/cart_controller_provider.dart';
 
@@ -25,13 +25,13 @@ class CartBranchView extends ConsumerWidget {
   ) {
     final branchId = ref.watch(
       cartControllerProvider.select(
-        (value) => value.branchId,
+        (value) => value.markingId,
       ),
     );
 
     final items = ref.watch(
       dashboardControllerProvider.select(
-        (value) => value.branches,
+        (value) => value.marking,
       ),
     );
 
@@ -59,17 +59,17 @@ class CartBranchView extends ConsumerWidget {
 
           // DropDown
           Expanded(
-            child: BranchDropDownWidget(
-              branch: branch,
+            child: MarkingDropDownWidget(
+              marking: branch,
               onChange: (
-                Branch? branch,
+                MarkingModel? marking,
               ) {
                 final state = ref.read(
                   cartControllerProvider,
                 );
 
                 final newState = state.copyWith(
-                  branchId: branch?.id,
+                  markingId: marking?.id,
                   clearRepoId: true,
                 );
 

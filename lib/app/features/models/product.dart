@@ -1,7 +1,6 @@
-import 'package:bird_matching_app/app/features/models/product_collection.dart';
-import 'package:bird_matching_app/app/features/models/repo.dart';
-
-import 'branch.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 
 class ProductImage {
   final String image;
@@ -19,12 +18,12 @@ class ProductImage {
 
 class Product {
   final int? id;
-  final int? collectionId;
-  final ProductCollection? collection;
-  final int? branchId;
-  final Branch? branch;
-  final int? repoId;
-  final Repo? repo;
+  final int? parentId;
+  final Bird? bird;
+  final int? markingId;
+  final MarkingModel? marking;
+  final int? colorId;
+  final ColorModel? colorModel;
   final Map<String, String?>? nameMap;
   final String name;
   final String slug;
@@ -43,12 +42,12 @@ class Product {
 
   Product({
     required this.id,
-    this.collectionId,
-    this.collection,
-    this.branchId,
-    this.branch,
-    this.repoId,
-    this.repo,
+    this.parentId,
+    this.bird,
+    this.markingId,
+    this.marking,
+    this.colorId,
+    this.colorModel,
     this.nameMap,
     this.name = '',
     required this.slug,
@@ -85,15 +84,15 @@ class Product {
 
   Product copyWith({
     int? id,
-    int? collectionId,
-    ProductCollection? collection,
+    int? parentId,
+    Bird? bird,
     bool clearCollection = false,
-    int? branchId,
-    Branch? branch,
+    int? markingId,
+    MarkingModel? marking,
     bool clearBranch = false,
-    int? repoId,
-    Repo? repo,
-    bool clearRepo = false,
+    int? colorId,
+    ColorModel? colorModel,
+    bool clearColor = false,
     Map<String, String?>? nameMap,
     String? name,
     String? slug,
@@ -112,12 +111,12 @@ class Product {
   }) =>
       Product(
         id: id ?? this.id,
-        collectionId: clearCollection ? null : collectionId ?? this.collectionId,
-        collection: clearCollection ? null : collection ?? this.collection,
-        branchId: clearBranch ? null : branchId ?? this.branchId,
-        branch: clearBranch ? null : branch ?? this.branch,
-        repoId: clearRepo ? null : repoId ?? this.repoId,
-        repo: clearRepo ? null : repo ?? this.repo,
+        parentId: clearCollection ? null : parentId ?? this.parentId,
+        bird: clearCollection ? null : bird ?? this.bird,
+        markingId: clearBranch ? null : markingId ?? this.markingId,
+        marking: clearBranch ? null : marking ?? this.marking,
+        colorId: clearColor ? null : colorId ?? this.colorId,
+        colorModel: clearColor ? null : colorModel ?? this.colorModel,
         nameMap: nameMap ?? this.nameMap,
         name: name ?? this.name,
         slug: slug ?? this.slug,
@@ -140,12 +139,12 @@ class Product {
   ) {
     return Product(
       id: json['id'],
-      collectionId: json['collection_id'],
-      collection: json['collection'] != null ? ProductCollection.fromJson(json['collection']) : null,
-      branchId: json['branch_id'],
-      branch: json['branch'] != null ? Branch.fromJson(json['branch']) : null,
-      repoId: json['repo_id'],
-      repo: json['repo'] != null ? Repo.fromJson(json['repo']) : null,
+      parentId: json['collection_id'],
+      bird: json['bird'] != null ? Bird.fromJson(json['bird']) : null,
+      markingId: json['branch_id'],
+      marking: json['marking'] != null ? MarkingModel.fromJson(json['marking']) : null,
+      colorId: json['repo_id'],
+      colorModel: json['color'] != null ? ColorModel.fromJson(json['color']) : null,
       nameMap: Map<String, String>.from(json['name'] ?? {}),
       name: Map<String, String>.from(json['name'] ?? {}).values.firstOrNull ?? '',
       slug: json['slug'],
@@ -174,11 +173,11 @@ class Product {
 
   Map<String, dynamic> toJson() => {
         'id': id,
-        'collection_id': collectionId,
-        'branch_id': branchId,
-        'branch': branch?.toJson(),
-        'repo_id': repoId,
-        'repo': repo?.toJson(),
+        'collection_id': parentId,
+        'branch_id': markingId,
+        'marking': marking?.toJson(),
+        'repo_id': colorId,
+        'colorModel': colorModel?.toJson(),
         'name': nameMap,
         'slug': slug,
         'description': descriptionMap,

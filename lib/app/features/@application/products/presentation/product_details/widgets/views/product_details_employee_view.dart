@@ -45,14 +45,14 @@ class ProductDetailsEmployeeView extends ConsumerWidget {
 
     final title = isEmployee ? 'صاحب الطلب'.hardcoded : 'الموظف'.hardcoded;
     final name = isEmployee ? order.user!.name : order.employee!.name;
-    final branch = isEmployee ? order.user!.branch?.name : order.employee!.branch?.name;
+    final marking = isEmployee ? order.user!.marking?.name : order.employee!.marking?.name;
     final image = isEmployee ? order.user!.image?.toUrl : order.employee!.image?.toUrl;
 
     return AppLabelValueWidget(
       label: title,
       valueWidget: UserWidget(
         name: name,
-        address: branch,
+        address: marking?['ar'] ?? '',
         image: image,
       ),
     ).addMargin(

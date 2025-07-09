@@ -13,7 +13,6 @@ abstract class AppUrls {
   static String get collections => 'collections/getAll';
 
   ///region Auth
-
   static String get login => 'auth/login';
 
   static String get register => 'auth/register';
@@ -23,6 +22,13 @@ abstract class AppUrls {
   static String get logout => 'logout';
 
   static String get changePassword => 'changePassword';
+
+  ///region Dashboard
+  static String get colors => 'birds/colors/getAll';
+
+  static String get markings => 'birds/markings/getAll';
+
+  static String get parents => 'birds/parents/getAll';
 
   ///endregion Auth
 

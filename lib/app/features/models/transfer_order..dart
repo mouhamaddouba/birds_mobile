@@ -1,17 +1,16 @@
 import 'package:bird_matching_app/app/core/extensions/date_time_extensions.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:bird_matching_app/app/features/models/user.dart';
-
-import 'branch.dart';
-import 'repo.dart';
 
 class TransferOrder {
   final int id;
   final String description;
   final String type;
-  final Branch sourceBranch;
+  final MarkingModel sourceMarking;
   final int userId;
-  final int? branchId;
-  final int? repoId;
+  final int? markingId;
+  final int? colorId;
   final int? assignedEmployeeId;
   final User? employee;
   final Map<String, String?> statuses;
@@ -20,18 +19,18 @@ class TransferOrder {
   final DateTime updatedAt;
   final String orderTitle;
   final String statusTitle;
-  final Branch? branch; // Can be null or a Branch object
-  final Repo? repo; // Can be null or a Repo object
+  final MarkingModel? marking; // Can be null or a Branch object
+  final ColorModel? color; // Can be null or a Repo object
 
   TransferOrder({
     required this.id,
     required this.description,
     required this.type,
-    required this.sourceBranch,
+    required this.sourceMarking,
     required this.userId,
     required this.employee,
-    this.branchId,
-    this.repoId,
+    this.markingId,
+    this.colorId,
     required this.assignedEmployeeId,
     required this.statuses,
     required this.acceptance,
@@ -39,8 +38,8 @@ class TransferOrder {
     required this.updatedAt,
     required this.orderTitle,
     required this.statusTitle,
-    this.branch,
-    this.repo,
+    this.marking,
+    this.color,
   });
 
   TransferOrder.defaultObj()
@@ -48,11 +47,11 @@ class TransferOrder {
           id: 0,
           description: '',
           type: '',
-          sourceBranch: Branch.defaultObj(),
+          sourceMarking: MarkingModel.defaultObj(),
           userId: 0,
           employee: null,
-          branchId: null,
-          repoId: null,
+          markingId: null,
+          colorId: null,
           assignedEmployeeId: 0,
           statuses: {},
           acceptance: '',
@@ -66,12 +65,12 @@ class TransferOrder {
     int? id,
     String? description,
     String? type,
-    Branch? sourceBranch,
+    MarkingModel? sourceMarking,
     int? userId,
-    int? branchId,
-    bool clearBranchId = false,
-    int? repoId,
-    bool clearRepoId = false,
+    int? markingId,
+    bool clearMarkingId = false,
+    int? colorId,
+    bool clearColorId = false,
     int? assignedEmployeeId,
     User? employee,
     Map<String, String?>? statuses,
@@ -80,18 +79,18 @@ class TransferOrder {
     DateTime? updatedAt,
     String? orderTitle,
     String? statusTitle,
-    Branch? branch,
-    Repo? repo,
+    MarkingModel? marking,
+    ColorModel? color,
   }) =>
       TransferOrder(
         id: id ?? this.id,
         description: description ?? this.description,
         type: type ?? this.type,
-        sourceBranch: sourceBranch ?? this.sourceBranch,
+        sourceMarking: sourceMarking ?? this.sourceMarking,
         userId: userId ?? this.userId,
         employee: employee ?? this.employee,
-        branchId: clearBranchId ? null : branchId ?? this.branchId,
-        repoId: clearRepoId ? null : repoId ?? this.repoId,
+        markingId: clearMarkingId ? null : markingId ?? this.markingId,
+        colorId: clearColorId ? null : colorId ?? this.colorId,
         assignedEmployeeId: assignedEmployeeId ?? this.assignedEmployeeId,
         statuses: statuses ?? this.statuses,
         acceptance: acceptance ?? this.acceptance,
@@ -99,8 +98,8 @@ class TransferOrder {
         updatedAt: updatedAt ?? this.updatedAt,
         orderTitle: orderTitle ?? this.orderTitle,
         statusTitle: statusTitle ?? this.statusTitle,
-        branch: clearBranchId ? null : branch ?? this.branch,
-        repo: clearRepoId ? null : repo ?? this.repo,
+        marking: clearMarkingId ? null : marking ?? this.marking,
+        color: clearColorId ? null : color ?? this.color,
       );
 
   factory TransferOrder.fromJson(
@@ -110,10 +109,10 @@ class TransferOrder {
         id: json['id'],
         description: json['description'],
         type: json['type'],
-        sourceBranch: Branch.fromJson(json['source_branch']),
+        sourceMarking: MarkingModel.fromJson(json['source_marking']),
         userId: json['user_id'],
-        branchId: json['branch_id'],
-        repoId: json['repo_id'],
+        markingId: json['marking_id'],
+        colorId: json['color_id'],
         assignedEmployeeId: json['assigned_employee_id'],
         employee: json['employee'] != null ? User.fromJson(json['employee']) : null,
         statuses: Map<String, String?>.from(json['statuses'] ?? {}),
@@ -126,8 +125,8 @@ class TransferOrder {
         ).dateTime,
         orderTitle: json['orderTitle'],
         statusTitle: json['statusTitle'],
-        branch: json['branch'] != null ? Branch.fromJson(json['branch']) : null,
-        repo: json['repo'] != null ? Repo.fromJson(json['repo']) : null,
+        marking: json['marking'] != null ? MarkingModel.fromJson(json['marking']) : null,
+        color: json['color'] != null ? ColorModel.fromJson(json['color']) : null,
       );
 
   Map<String, dynamic> toJson() {
@@ -135,10 +134,10 @@ class TransferOrder {
       'id': id,
       'description': description,
       'type': type,
-      'source_branch': sourceBranch.toJson(),
+      'source_marking': sourceMarking.toJson(),
       'user_id': userId,
-      'branch_id': branchId,
-      'repo_id': repoId,
+      'marking_id': markingId,
+      'color_id': colorId,
       'assigned_employee_id': assignedEmployeeId,
       'employee': employee,
       'statuses': statuses,
@@ -147,8 +146,8 @@ class TransferOrder {
       'updated_at': updatedAt,
       'orderTitle': orderTitle,
       'statusTitle': statusTitle,
-      'branch': branch?.toJson(),
-      'repo': repo?.toJson(),
+      'marking': marking?.toJson(),
+      'color': color?.toJson(),
     };
   }
 }

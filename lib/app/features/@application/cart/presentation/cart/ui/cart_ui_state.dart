@@ -3,15 +3,15 @@ import '../../../../products/presentation/products/view_models/product_view_mode
 class CartUiState {
   final bool isLoading;
   final String search;
-  final int? branchId;
-  final int? repoId;
+  final int? markingId;
+  final int? colorId;
   final List<ProductViewModel> viewModels;
 
   CartUiState({
     required this.isLoading,
     required this.search,
-    required this.branchId,
-    required this.repoId,
+    required this.markingId,
+    required this.colorId,
     required this.viewModels,
   });
 
@@ -19,25 +19,25 @@ class CartUiState {
       : this(
           isLoading: true,
           search: '',
-          branchId: null,
-          repoId: null,
+          markingId: null,
+          colorId: null,
           viewModels: [],
         );
 
   CartUiState copyWith({
     bool? isLoading,
     String? search,
-    int? branchId,
+    int? markingId,
     bool clearBranchId = false,
-    int? repoId,
+    int? colorId,
     bool clearRepoId = false,
     List<ProductViewModel>? viewModels,
   }) =>
       CartUiState(
         isLoading: isLoading ?? this.isLoading,
         search: search ?? this.search,
-        branchId: clearBranchId ? null : branchId ?? this.branchId,
-        repoId: clearRepoId ? null : repoId ?? this.repoId,
+        markingId: clearBranchId ? null : markingId ?? this.markingId,
+        colorId: clearRepoId ? null : colorId ?? this.colorId,
         viewModels: viewModels ?? this.viewModels,
       );
 }

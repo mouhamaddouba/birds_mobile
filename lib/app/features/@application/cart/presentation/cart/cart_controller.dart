@@ -171,7 +171,7 @@ class CartController extends AutoDisposeNotifier<CartUiState> {
   }) async {
     var validationMessage = '';
 
-    if (state.repoId == null && state.branchId == null) {
+    if (state.colorId == null && state.markingId == null) {
       validationMessage += '- المستودع أو الفرع المتوجه إليه مطلوب.';
       validationMessage += '\n';
     }
@@ -203,8 +203,8 @@ class CartController extends AutoDisposeNotifier<CartUiState> {
           .token,
       data: FormData.fromMap(
         {
-          'branchId': state.branchId,
-          'repoId': state.repoId,
+          'branchId': state.markingId,
+          'repoId': state.colorId,
         },
       ),
       onSuccess: (

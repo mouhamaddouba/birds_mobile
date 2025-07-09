@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -9,7 +10,6 @@ import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 
 import '../../../../../../../core/values/app_dimensions.dart';
-import '../../../../../../models/repo.dart';
 import '../../../../../dashboard/presentation/dashboard/providers/dashboard_controller_provider.dart';
 import '../../providers/cart_controller_provider.dart';
 
@@ -25,17 +25,17 @@ class CartRepoView extends ConsumerWidget {
   ) {
     final repoId = ref.watch(
       cartControllerProvider.select(
-        (value) => value.repoId,
+        (value) => value.colorId,
       ),
     );
 
     final items = ref.watch(
       dashboardControllerProvider.select(
-        (value) => value.repos,
+        (value) => value.colors,
       ),
     );
 
-    final repo = items.firstWhereOrNull(
+    final color = items.firstWhereOrNull(
       (element) => element.id == repoId,
     );
 
@@ -59,20 +59,20 @@ class CartRepoView extends ConsumerWidget {
 
           // DropDown
           Expanded(
-            child: RepoDropDownWidget(
-              repo: repo,
+            child: ColorDropDownWidget(
+              color: color,
               onChange: (
-                Repo? repo,
+                ColorModel? repo,
               ) {
                 final state = ref.read(
                   cartControllerProvider,
                 );
-            
+
                 final newState = state.copyWith(
-                  repoId: repo?.id,
+                  colorId: color?.id,
                   clearBranchId: true,
                 );
-            
+
                 final controller = ref.read(
                   cartControllerProvider.notifier,
                 );

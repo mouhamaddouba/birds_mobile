@@ -1,12 +1,12 @@
-import 'branch.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 
 class User {
   final int id;
   final String name;
   final String? email;
   final String? role;
-  final int? branchId;
-  final Branch? branch;
+  final int? markingId;
+  final MarkingModel? marking;
   final String? image;
   final String? token;
   final String? createdAt;
@@ -17,8 +17,8 @@ class User {
     this.name = '',
     this.email,
     this.role,
-    this.branchId,
-    this.branch,
+    this.markingId,
+    this.marking,
     this.image,
     this.token,
     this.createdAt,
@@ -31,8 +31,8 @@ class User {
       name: json['name'] ?? '',
       email: json['email'],
       role: json['admin'],
-      branchId: json['branch_id'],
-      branch: json['branch'] != null ? Branch.fromJson(json['branch']) : null,
+      markingId: json['marking_id'],
+      marking: json['marking'] != null ? MarkingModel.fromJson(json['marking']) : null,
       image: json['image'],
       token: json['token'],
       createdAt: json['created_at'],
@@ -46,8 +46,8 @@ class User {
       'name': name,
       'email': email,
       'admin': role,
-      'branch_id': branchId,
-      'branch': branch,
+      'marking_id': markingId,
+      'marking': marking,
       'image': image,
       'token': token,
       'created_at': createdAt,

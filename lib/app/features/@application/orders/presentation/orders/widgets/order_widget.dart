@@ -82,7 +82,7 @@ class OrderWidget extends ConsumerWidget {
                 if (!isEmployee && order.employee != null)
                   UserWidget(
                     name: order.employee!.name,
-                    address: order.employee!.branch?.name,
+                    address: order.employee!.marking?.name['ar'] ?? '',
                     image: order.employee!.image?.toUrl,
                   ).addPadding(
                     bottom: AppDimensions.marginOrPadding04,
@@ -92,7 +92,7 @@ class OrderWidget extends ConsumerWidget {
                 if (isEmployee && order.user != null)
                   UserWidget(
                     name: order.user!.name ?? '',
-                    address: order.user!.branch?.name,
+                    address: order.user!.marking?.name['ar'] ?? '',
                     image: order.user!.image?.toUrl,
                   ).addPadding(
                     bottom: AppDimensions.marginOrPadding04,

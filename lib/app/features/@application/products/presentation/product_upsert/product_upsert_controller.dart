@@ -86,12 +86,12 @@ class ProductUpsertController extends AutoDisposeNotifier<ProductUpsertUiState> 
   }) async {
     var validationMessage = '';
 
-    if (state.product.repoId == null && state.product.branchId == null) {
+    if (state.product.colorId == null && state.product.markingId == null) {
       validationMessage += '- المستودع أو الفرع مطلوب.';
       validationMessage += '\n';
     }
 
-    if (state.product.collectionId == null) {
+    if (state.product.parentId == null) {
       validationMessage += '- النوع مطلوب.';
       validationMessage += '\n';
     }
@@ -149,9 +149,9 @@ class ProductUpsertController extends AutoDisposeNotifier<ProductUpsertUiState> 
       data: FormData.fromMap(
         {
           'id': state.product.id,
-          'repoId': state.product.repoId ?? state.transferOrder?.repoId,
-          'branchId': state.product.branchId ?? state.transferOrder?.branchId,
-          'collectionId': state.product.collectionId,
+          'repoId': state.product.colorId ?? state.transferOrder?.colorId,
+          'branchId': state.product.markingId ?? state.transferOrder?.markingId,
+          'collectionId': state.product.parentId,
           'name': state.product.name,
           'code': state.product.code,
           'color': state.product.color,

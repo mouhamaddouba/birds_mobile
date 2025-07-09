@@ -1,22 +1,24 @@
-import 'package:bird_matching_app/app/features/models/branch.dart';
-import 'package:bird_matching_app/app/features/models/product_collection.dart';
-import 'package:bird_matching_app/app/features/models/repo.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 
 class DashboardUiState {
   final bool isLoading;
   final String currentPageKey;
 
-  final List<Repo> repos;
-  final List<Branch> branches;
-  final List<ProductCollection> collections;
+  final List<ColorModel> colors;
+  final List<MarkingModel> marking;
+  final List<Bird> bird;
+  final List<ParentModel> collections;
 
   final bool? isEmployee;
 
   DashboardUiState({
     required this.isLoading,
     required this.currentPageKey,
-    required this.repos,
-    required this.branches,
+    required this.colors,
+    required this.marking,
+    required this.bird,
     required this.collections,
     required this.isEmployee,
   });
@@ -25,8 +27,9 @@ class DashboardUiState {
       : this(
           isLoading: true,
           currentPageKey: '',
-          repos: const [],
-          branches: const [],
+          colors: const [],
+          marking: const [],
+          bird: const [],
           collections: const [],
           isEmployee: null,
         );
@@ -34,16 +37,18 @@ class DashboardUiState {
   DashboardUiState copyWith({
     bool? isLoading,
     String? currentPageKey,
-    List<Repo>? repos,
-    List<Branch>? branches,
-    List<ProductCollection>? collections,
+    List<ColorModel>? colors,
+    List<MarkingModel>? marking,
+    List<Bird>? bird,
+    List<ParentModel>? collections,
     bool? isEmployee,
   }) =>
       DashboardUiState(
         isLoading: isLoading ?? this.isLoading,
         currentPageKey: currentPageKey ?? this.currentPageKey,
-        repos: repos ?? this.repos,
-        branches: branches ?? this.branches,
+        colors: colors ?? this.colors,
+        marking: marking ?? this.marking,
+        bird: bird ?? this.bird,
         collections: collections ?? this.collections,
         isEmployee: isEmployee ?? this.isEmployee,
       );

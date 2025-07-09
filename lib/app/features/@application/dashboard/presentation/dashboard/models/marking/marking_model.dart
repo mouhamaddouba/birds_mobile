@@ -1,43 +1,43 @@
-class Branch {
+class MarkingModel {
   final int id;
-  final String name;
+  final Map<String, String> name;
   final String createdAt;
   final String updatedAt;
 
-  Branch({
+  MarkingModel({
     required this.id,
     required this.name,
     required this.createdAt,
     required this.updatedAt,
   });
 
-  Branch.defaultObj()
+  MarkingModel.defaultObj()
       : this(
           id: 0,
-          name: '',
+          name: {'ar': '', 'en': ''},
           createdAt: '',
           updatedAt: '',
         );
 
-  Branch copyWith({
+  MarkingModel copyWith({
     int? id,
-    String? name,
+    Map<String, String>? name,
     String? createdAt,
     String? updatedAt,
   }) =>
-      Branch(
+      MarkingModel(
         id: id ?? this.id,
         name: name ?? this.name,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
 
-  factory Branch.fromJson(Map<String, dynamic> json) {
-    return Branch(
-      id: json['id'],
-      name: json['name'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+  factory MarkingModel.fromJson(Map<String, dynamic> json) {
+    return MarkingModel(
+      id: json['id'] as int,
+      name: Map<String, String>.from(json['name'] as Map),
+      createdAt: json['created_at'] as String,
+      updatedAt: json['updated_at'] as String,
     );
   }
 

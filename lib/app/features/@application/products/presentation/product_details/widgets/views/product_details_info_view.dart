@@ -27,19 +27,19 @@ class ProductDetailsInfoView extends ConsumerWidget {
         'العدد',
         product.count,
       ],
-      if (product.repoId != null)
+      if (product.colorId != null)
         [
           'اسم المستودع',
-          product.repo?.name ?? '',
+          product.colorModel?.name ?? '',
         ],
-      if (product.branchId != null)
+      if (product.markingId != null)
         [
           'اسم الفرع',
-          product.branch?.name ?? '',
+          product.marking?.name ?? '',
         ],
       [
         'النوع',
-        product.collection?.nameFirst ?? '',
+        product.bird ?? '',
       ],
     ];
 
@@ -78,7 +78,7 @@ class ProductDetailsInfoView extends ConsumerWidget {
                       ),
                     ),
                     child: AppTextWidget(
-                      label,
+                      label.toString(),
                       maxLines: 1,
                     ),
                   ),
@@ -101,7 +101,7 @@ class ProductDetailsInfoView extends ConsumerWidget {
                       ),
                     ),
                     child: AppTextWidget(
-                      value,
+                      value.toString(),
                       maxLines: 1,
                     ),
                   ),

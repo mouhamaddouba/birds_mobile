@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
@@ -6,7 +7,6 @@ import 'package:bird_matching_app/app/features/@application/dashboard/presentati
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 
-import '../../../../../../models/repo.dart';
 import '../../providers/products_controller_provider.dart';
 
 class ProductsRepoView extends ConsumerWidget {
@@ -22,10 +22,10 @@ class ProductsRepoView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: 'اختر المستودع'.hardcoded,
       // isRequired: true,
-      valueWidget: RepoDropDownWidget(
-        repo: null,
+      valueWidget: ColorDropDownWidget(
+        color: null,
         onChange: (
-          Repo? repo,
+          ColorModel? repo,
         ) {
           final state = ref.read(
             productsControllerProvider,

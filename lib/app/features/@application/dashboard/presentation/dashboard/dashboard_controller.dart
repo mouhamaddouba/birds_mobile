@@ -1,9 +1,9 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/features/models/branch.dart';
-import 'package:bird_matching_app/app/features/models/product_collection.dart';
-import 'package:bird_matching_app/app/features/models/repo.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network_response/network_response.dart';
@@ -71,18 +71,18 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
       isEmployee: isEmployee,
     );
 
-    getAllRepos(
+    getAllColors(
       onFailure: onFailure,
     );
-    getAllBranches(
+    getAllMarking(
       onFailure: onFailure,
     );
-    getAllCollections(
+    getAllParents(
       onFailure: onFailure,
     );
   }
 
-  Future<void> getAllRepos({
+  Future<void> getAllColors({
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -95,16 +95,16 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-    await apiCaller.post(
-      url: AppUrls.repos,
+    await apiCaller.get(
+      url: AppUrls.colors,
       token: '',
       data: {},
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<Repo>(
+        final networkResponse = NetworkResponse.fromJson<ColorModel>(
           data,
-          Repo.fromJson,
+          ColorModel.fromJson,
         );
 
         if (!networkResponse.isSuccess) {
@@ -122,7 +122,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          repos: networkResponse.dataList!,
+          colors: networkResponse.dataList!,
         );
       },
       onError: (
@@ -141,7 +141,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     );
   }
 
-  Future<void> getAllBranches({
+  Future<void> getAllMarking({
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -154,16 +154,16 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-    await apiCaller.post(
-      url: AppUrls.branches,
+    await apiCaller.get(
+      url: AppUrls.markings,
       token: '',
       data: {},
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<Branch>(
+        final networkResponse = NetworkResponse.fromJson<MarkingModel>(
           data,
-          Branch.fromJson,
+          MarkingModel.fromJson,
         );
 
         if (!networkResponse.isSuccess) {
@@ -181,7 +181,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          branches: networkResponse.dataList!,
+          marking: networkResponse.dataList!,
         );
       },
       onError: (
@@ -200,7 +200,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     );
   }
 
-  Future<void> getAllCollections({
+  Future<void> getAllParents({
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -213,16 +213,16 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-    await apiCaller.post(
-      url: AppUrls.collections,
+    await apiCaller.get(
+      url: AppUrls.parents,
       token: '',
       data: {},
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<ProductCollection>(
+        final networkResponse = NetworkResponse.fromJson<ParentModel>(
           data,
-          ProductCollection.fromJson,
+          ParentModel.fromJson,
         );
 
         if (!networkResponse.isSuccess) {

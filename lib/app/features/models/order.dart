@@ -1,15 +1,15 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:bird_matching_app/app/features/models/user.dart';
 
 import '../../core/extensions/date_time_extensions.dart';
-import 'branch.dart';
 import 'order_item.dart';
-import 'repo.dart';
 
 class Order {
   final int id;
   final int userId;
-  final int? branchId;
-  final int? repoId;
+  final int? markingId;
+  final int? colorId;
   final int? assignedEmployeeId;
   final User? employee;
   final User? user;
@@ -18,15 +18,15 @@ class Order {
   final DateTime updatedAt;
   final String orderTitle;
   final String statusTitle;
-  final Branch? branch;
-  final Repo? repo;
+  final MarkingModel? marking;
+  final ColorModel? color;
   final List<OrderItem> items;
 
   Order({
     required this.id,
     required this.userId,
-    this.branchId,
-    this.repoId,
+    this.markingId,
+    this.colorId,
     this.assignedEmployeeId,
     this.employee,
     this.user,
@@ -35,8 +35,8 @@ class Order {
     required this.updatedAt,
     required this.orderTitle,
     required this.statusTitle,
-    this.branch,
-    this.repo,
+    this.marking,
+    this.color,
     required this.items,
   });
 
@@ -44,8 +44,8 @@ class Order {
     return Order(
       id: json['id'],
       userId: json['user_id'],
-      branchId: json['branch_id'],
-      repoId: json['repo_id'],
+      markingId: json['marking_id'],
+      colorId: json['color_id'],
       assignedEmployeeId: json['assigned_employee_id'],
       employee: json['employee'] != null ? User.fromJson(json['employee']) : null,
       user: json['user'] != null ? User.fromJson(json['user']) : null,
@@ -58,8 +58,8 @@ class Order {
       ).dateTime,
       orderTitle: json['orderTitle'],
       statusTitle: json['statusTitle'],
-      branch: json['branch'] != null ? Branch.fromJson(json['branch']) : null,
-      repo: json['repo'] != null ? Repo.fromJson(json['repo']) : null,
+      marking: json['marking'] != null ? MarkingModel.fromJson(json['marking']) : null,
+      color: json['color'] != null ? ColorModel.fromJson(json['color']) : null,
       items: List<OrderItem>.from(json['items'].map((x) => OrderItem.fromJson(x))),
     );
   }
@@ -67,16 +67,16 @@ class Order {
   Map<String, dynamic> toJson() => {
         'id': id,
         'user_id': userId,
-        'branch_id': branchId,
-        'repo_id': repoId,
+        'marking_id': markingId,
+        'color_id': colorId,
         'assigned_employee_id': assignedEmployeeId,
         'statuses': statuses,
         'created_at': createdAt,
         'updated_at': updatedAt,
         'orderTitle': orderTitle,
         'statusTitle': statusTitle,
-        'branch': branch?.toJson(),
-        'repo': repo?.toJson(),
+        'marking': marking?.toJson(),
+        'color': color?.toJson(),
         'items': items.map((e) => e.toJson()).toList(),
       };
 }

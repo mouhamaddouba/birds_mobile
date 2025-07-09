@@ -260,7 +260,7 @@ class TransferOrdersController extends AutoDisposeNotifier<TransferOrdersUiState
   }) async {
     var validationMessage = '';
 
-    if (state.filterStatus == newStep01FilterStatus && state.newTransferOrder.sourceBranch.id == 0) {
+    if (state.filterStatus == newStep01FilterStatus && state.newTransferOrder.sourceMarking.id == 0) {
       validationMessage += '- الفرع المتواجد فيه الأثاث مطلوب.';
       validationMessage += '\n';
     }
@@ -275,7 +275,7 @@ class TransferOrdersController extends AutoDisposeNotifier<TransferOrdersUiState
       validationMessage += '\n';
     }
 
-    if (state.filterStatus == newStep02FilterStatus && state.newTransferOrder.repoId == null && state.newTransferOrder.branchId == null) {
+    if (state.filterStatus == newStep02FilterStatus && state.newTransferOrder.colorId == null && state.newTransferOrder.markingId == null) {
       validationMessage += '- المستودع أو الفرع المتوجه إليه مطلوب.';
       validationMessage += '\n';
     }
@@ -314,9 +314,9 @@ class TransferOrdersController extends AutoDisposeNotifier<TransferOrdersUiState
           .token,
       data: FormData.fromMap(
         {
-          'branchId': state.newTransferOrder.branchId,
-          'repoId': state.newTransferOrder.repoId,
-          'sourceBranch': state.newTransferOrder.sourceBranch.id,
+          'branchId': state.newTransferOrder.markingId,
+          'repoId': state.newTransferOrder.colorId,
+          'sourceBranch': state.newTransferOrder.sourceMarking.id,
           'description': state.newTransferOrder.description,
           'type': state.newTransferOrder.type,
         },

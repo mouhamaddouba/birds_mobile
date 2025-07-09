@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/widgets/repo_drop_down_widget.dart';
+import 'package:bird_matching_app/app/features/@application/transfer_orders/presentation/transfer_orders/providers/transfer_orders_controller_provider.dart';
+import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../../../../global_widgets/app_label_value_widget.dart';
-import '../../../../../../../models/repo.dart';
-import '../../../providers/transfer_orders_controller_provider.dart';
+import '../../../../../../dashboard/presentation/dashboard/models/color/color_model.dart' show ColorModel;
 
 class TransferOrdersNewRepoView extends ConsumerWidget {
   const TransferOrdersNewRepoView({
@@ -26,10 +26,10 @@ class TransferOrdersNewRepoView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: 'اختيار المستودع المتوجه إليه'.hardcoded,
       isRequired: true,
-      valueWidget: RepoDropDownWidget(
-        repo: newTransferOrder.repo,
+      valueWidget: ColorDropDownWidget(
+        color: newTransferOrder.color,
         onChange: (
-          Repo? repo,
+          ColorModel? color,
         ) {
           final state = ref.read(
             transferOrdersControllerProvider,
@@ -37,9 +37,9 @@ class TransferOrdersNewRepoView extends ConsumerWidget {
 
           final newState = state.copyWith(
             newTransferOrder: state.newTransferOrder.copyWith(
-              repoId: repo?.id,
-              repo: repo,
-              clearBranchId: true,
+              colorId: color?.id,
+              color: color,
+              clearMarkingId: true,
             ),
           );
 
