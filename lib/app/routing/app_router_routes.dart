@@ -1,3 +1,8 @@
+import 'package:bird_matching_app/app/features/@application/account/presentation/account_update/account_update_page.dart';
+import 'package:bird_matching_app/app/features/@application/account/presentation/app_about/app_about_page.dart';
+import 'package:bird_matching_app/app/features/@application/account/presentation/app_contact/app_contact_page.dart';
+import 'package:bird_matching_app/app/features/@application/account/presentation/app_privacy/app_privacy_page.dart';
+import 'package:bird_matching_app/app/features/@application/account/presentation/password_update/password_update_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/login/login_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/register_page.dart';
@@ -11,7 +16,7 @@ part 'app_router_enum.dart';
 
 abstract class AppRouterRoutes {
   static final routes = [
-    // Root
+    /// Root
     GoRoute(
       path: AppRouterEnum.root.path,
       name: AppRouterEnum.root.name,
@@ -23,7 +28,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // Splash
+    /// Splash
     GoRoute(
       path: AppRouterEnum.splash.path,
       name: AppRouterEnum.splash.name,
@@ -35,7 +40,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // Login
+    /// Login
     GoRoute(
       path: AppRouterEnum.login.path,
       name: AppRouterEnum.login.name,
@@ -47,7 +52,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // Register
+    /// Register
     GoRoute(
       path: AppRouterEnum.register.path,
       name: AppRouterEnum.register.name,
@@ -59,7 +64,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // Forget Password
+    /// Forget Password
     GoRoute(
       path: AppRouterEnum.forgetPassword.path,
       name: AppRouterEnum.forgetPassword.name,
@@ -71,7 +76,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    // Dashboard
+    /// Dashboard
     GoRoute(
       path: AppRouterEnum.dashboard.path,
       name: AppRouterEnum.dashboard.name,
@@ -80,6 +85,66 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return DashboardPage();
+      },
+    ),
+
+    /// AccountUpdate
+    GoRoute(
+      path: AppRouterEnum.accountUpdate.path,
+      name: AppRouterEnum.accountUpdate.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AccountUpdatePage();
+      },
+    ),
+
+    /// PasswordUpdate
+    GoRoute(
+      path: AppRouterEnum.passwordUpdate.path,
+      name: AppRouterEnum.passwordUpdate.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return PasswordUpdatePage();
+      },
+    ),
+
+    /// AppAbout
+    GoRoute(
+      path: AppRouterEnum.appAbout.path,
+      name: AppRouterEnum.appAbout.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AppAboutPage();
+      },
+    ),
+
+    /// AppPrivacy
+    GoRoute(
+      path: AppRouterEnum.appPrivacy.path,
+      name: AppRouterEnum.appPrivacy.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AppPrivacyPage();
+      },
+    ),
+
+    /// AppContact
+    GoRoute(
+      path: AppRouterEnum.appContact.path,
+      name: AppRouterEnum.appContact.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return AppContactPage();
       },
     ),
   ];

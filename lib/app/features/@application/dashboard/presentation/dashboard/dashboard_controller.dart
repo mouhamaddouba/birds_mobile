@@ -71,9 +71,9 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
       isEmployee: isEmployee,
     );
 
-    getAllColors(
-      onFailure: onFailure,
-    );
+    // getAllColors(
+    //   onFailure: onFailure,
+    // );
     // getAllMarking(
     //   onFailure: onFailure,
     // );

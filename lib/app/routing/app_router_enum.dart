@@ -25,7 +25,7 @@ enum AppRouterEnum {
     name: 'register',
   ),
 
-  // Register
+  // Forget Password
   forgetPassword(
     path: '/forgetPassword',
     name: 'forgetPassword',
@@ -37,55 +37,31 @@ enum AppRouterEnum {
     name: 'dashboard',
   ),
 
-  // ProductUpsert
-  productUpsert(
-    path: '/productUpsert',
-    name: 'productUpsert',
-  ),
-
-  // Notifications
-  notifications(
-    path: '/notifications',
-    name: 'notifications',
-  ),
-
-  // NotificationDetails
-  notificationDetails(
-    path: '/notificationDetails',
-    name: 'notificationDetails',
-  ),
-
-  // ProductDetails
-  productDetails(
-    path: '/productDetails',
-    name: 'productDetails',
-  ),
-
-  // AccountUpdate
+  // Account Update
   accountUpdate(
     path: '/accountUpdate',
     name: 'accountUpdate',
   ),
 
-  // PasswordUpdate
+  // Password Update
   passwordUpdate(
     path: '/passwordUpdate',
     name: 'passwordUpdate',
   ),
 
-  // AppAbout
+  // App About
   appAbout(
     path: '/appAbout',
     name: 'appAbout',
   ),
 
-  // AppPrivacy
+  // App Privacy
   appPrivacy(
     path: '/appPrivacy',
     name: 'appPrivacy',
   ),
 
-  // AppContact
+  // App Contact
   appContact(
     path: '/appContact',
     name: 'appContact',

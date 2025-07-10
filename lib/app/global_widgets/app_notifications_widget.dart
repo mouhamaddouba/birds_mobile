@@ -34,9 +34,9 @@ class AppNotificationsWidget extends StatelessWidget {
           backgroundRadius: AppDimensions.radius08,
           backgroundSize: AppDimensions.iconSize24,
           onTap: () {
-            context.pushNamed(
-              AppRouterEnum.notifications.name,
-            );
+            // context.pushNamed(
+            //   AppRouterEnum.notifications.name,
+            // );
           },
         ),
       ),

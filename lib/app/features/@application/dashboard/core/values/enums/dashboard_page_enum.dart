@@ -5,21 +5,6 @@ enum DashboardPageEnum {
   article(
     key: 'article',
   ),
-  // products(
-  //   key: 'products',
-  // ),
-  // orders(
-  //   key: 'orders',
-  // ),
-  // productAdd(
-  //   key: 'productAdd',
-  // ),
-  // cart(
-  //   key: 'cart',
-  // ),
-  // transferOrders(
-  //   key: 'transferOrders',
-  // ),
   account(
     key: 'account',
   ),
