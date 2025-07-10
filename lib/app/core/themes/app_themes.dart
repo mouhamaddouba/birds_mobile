@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage.dart';
 import 'package:bird_matching_app/app/core/themes/providers/theme_mode_provider.dart';
 import 'package:bird_matching_app/app/core/themes/providers/theme_name_provider.dart';

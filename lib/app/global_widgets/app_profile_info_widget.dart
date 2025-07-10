@@ -3,7 +3,6 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
 import 'package:bird_matching_app/app/features/@application/auth/core/values/enums/auth_roles_enum.dart';
 import 'package:bird_matching_app/app/features/@application/auth/domain/entities/auth_user_data.dart';
 

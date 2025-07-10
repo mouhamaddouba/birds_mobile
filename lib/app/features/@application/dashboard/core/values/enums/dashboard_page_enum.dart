@@ -1,22 +1,25 @@
 enum DashboardPageEnum {
-  home(
-    key: 'home',
+  birds(
+    key: 'birds',
   ),
-  products(
-    key: 'products',
+  article(
+    key: 'article',
   ),
-  orders(
-    key: 'orders',
-  ),
-  productAdd(
-    key: 'productAdd',
-  ),
-  cart(
-    key: 'cart',
-  ),
-  transferOrders(
-    key: 'transferOrders',
-  ),
+  // products(
+  //   key: 'products',
+  // ),
+  // orders(
+  //   key: 'orders',
+  // ),
+  // productAdd(
+  //   key: 'productAdd',
+  // ),
+  // cart(
+  //   key: 'cart',
+  // ),
+  // transferOrders(
+  //   key: 'transferOrders',
+  // ),
   account(
     key: 'account',
   ),

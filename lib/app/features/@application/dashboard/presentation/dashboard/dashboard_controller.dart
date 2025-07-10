@@ -67,19 +67,19 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
         .isEmployee;
 
     state = state.copyWith(
-      currentPageKey: isEmployee ? DashboardPageEnum.home.key : DashboardPageEnum.products.key,
+      currentPageKey: DashboardPageEnum.birds.key,
       isEmployee: isEmployee,
     );
 
     getAllColors(
       onFailure: onFailure,
     );
-    getAllMarking(
-      onFailure: onFailure,
-    );
-    getAllParents(
-      onFailure: onFailure,
-    );
+    // getAllMarking(
+    //   onFailure: onFailure,
+    // );
+    // getAllParents(
+    //   onFailure: onFailure,
+    // );
   }
 
   Future<void> getAllColors({
@@ -278,7 +278,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
   }
 
   void toFirsPage() {
-    final pageKey = state.isEmployee ?? false ? DashboardPageEnum.home.key : DashboardPageEnum.products.key;
+    final pageKey = DashboardPageEnum.birds.key;
     updateCurrentPageKey(
       value: pageKey,
     );

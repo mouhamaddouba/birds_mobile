@@ -42,10 +42,10 @@ class _AppDropDownWidgetState<T> extends State<AppDropDownWidget<T>> {
   final FocusNode _focusNode = FocusNode();
   final LayerLink _layerLink = LayerLink();
 
-  T? _selected;
+  T? selected;
 
-  bool _isHovered = false;
-  bool _isFocused = false;
+  bool isHovered = false;
+  bool isFocused = false;
 
   bool _isOverlayShown = false;
   OverlayEntry? _overlay;
@@ -56,7 +56,7 @@ class _AppDropDownWidgetState<T> extends State<AppDropDownWidget<T>> {
     super.initState();
 
     if (widget.items.isNotEmpty) {
-      _selected = widget.value == null
+      selected = widget.value == null
           ? widget.items.first
           : widget.items.firstWhereOrNull(
               (item) => item == widget.value,
@@ -89,10 +89,10 @@ class _AppDropDownWidgetState<T> extends State<AppDropDownWidget<T>> {
             ),
           },
           onShowFocusHighlight: (isFocused) => setState(
-            () => _isFocused = isFocused,
+            () => this.isFocused = isFocused,
           ),
           onShowHoverHighlight: (isHovered) => setState(
-            () => _isHovered = isHovered,
+            () => this.isHovered = isHovered,
           ),
           child: Container(
             key: _key,
@@ -259,7 +259,7 @@ class _AppDropDownWidgetState<T> extends State<AppDropDownWidget<T>> {
 
     setState(
       () {
-        _selected = item;
+        selected = item;
       },
     );
 

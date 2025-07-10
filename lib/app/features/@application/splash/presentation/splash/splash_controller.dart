@@ -1,14 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
 import 'package:bird_matching_app/app/core/log/app_log_utils.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:bird_matching_app/app/features/@application/auth/providers/auth_next_step_service_provider.dart';
 import 'package:bird_matching_app/app/features/@application/splash/presentation/splash/routing/splash_routing.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
-import 'package:bird_matching_app/app/routing/app_router_routes.dart';
 
 import '../../../../../core/error/failures.dart';
 import '../../../settings/providers/settings_service_provider.dart';
