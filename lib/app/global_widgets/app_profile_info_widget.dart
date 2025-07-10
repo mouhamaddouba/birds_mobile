@@ -70,7 +70,7 @@ class AppProfileInfoWidget extends ConsumerWidget {
               // Name
               AppTextWidget(
                 user?.name ?? '',
-                textColor: context.theme.colorScheme.onPrimary,
+                textColor: context.theme.colorScheme.primary,
                 fontSize: AppDimensions.fontSize18,
                 fontWeight: FontWeight.w700,
               ),
@@ -83,7 +83,7 @@ class AppProfileInfoWidget extends ConsumerWidget {
               // Role
               AppTextWidget(
                 user?.role == AuthRolesEnum.employee.key ? 'موظف المستودع'.hardcoded : 'مسؤول الفرع'.hardcoded,
-                textColor: context.theme.colorScheme.onPrimary,
+                textColor: context.theme.colorScheme.primary,
                 fontSize: AppDimensions.fontSize14,
                 fontWeight: FontWeight.w500,
               ),

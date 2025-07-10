@@ -26,8 +26,8 @@ class AppAssets {
   ///region Icons
 
   static const notification = '$_iconsCommon/ic_notification.svg';
-  static const home = '$_iconsCommon/ic_home.svg';
-  static const orders = '$_iconsCommon/ic_orders.svg';
+  static const bird = '$_iconsCommon/ic_bird.svg';
+  static const article = '$_iconsCommon/ic_article.svg';
   static const boxAdd = '$_iconsCommon/ic_box_add.svg';
   static const cart = '$_iconsCommon/ic_cart.svg';
   static const transferOrders = '$_iconsCommon/ic_transfer_orders.svg';

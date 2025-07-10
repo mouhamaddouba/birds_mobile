@@ -29,25 +29,26 @@ class PasswordUpdateContent extends ConsumerWidget {
     return Column(
       children: [
         // Space
-        Gap(
-          AppDimensions.marginOrPadding30,
-        ),
+        Gap(AppDimensions.height16),
 
         // Content
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius14,
-            ),
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.white01,
+            borderRadius: BorderRadius.circular(AppDimensions.radius10),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.gray03,
+                blurRadius: AppDimensions.radius08,
+                offset: Offset.zero,
+              ),
+            ],
           ),
-          elevation: AppDimensions.elevation04,
           child: Ink(
             width: double.infinity,
-            padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              top: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-              bottom: AppDimensions.marginOrPadding16,
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: AppDimensions.marginOrPadding16,
+              vertical: AppDimensions.marginOrPadding24,
             ),
             decoration: BoxDecoration(
               color: context.theme.scaffoldBackgroundColor,
@@ -92,7 +93,7 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                         // Space
                         const Gap(
-                          AppDimensions.marginOrPadding10,
+                          AppDimensions.marginOrPadding16,
                         ),
 
                         // New password
@@ -108,7 +109,7 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                         // Space
                         const Gap(
-                          AppDimensions.marginOrPadding10,
+                          AppDimensions.marginOrPadding16,
                         ),
 
                         // New password confirmation
@@ -128,7 +129,7 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                 // Space
                 const Gap(
-                  AppDimensions.marginOrPadding16,
+                  AppDimensions.marginOrPadding24,
                 ),
 
                 // Submit

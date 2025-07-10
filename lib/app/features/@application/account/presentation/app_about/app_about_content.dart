@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -24,47 +25,51 @@ class AppAboutContent extends ConsumerWidget {
 
     final about = generalSettings.about.isNotEmpty ? generalSettings.about : AppConstants.defaultAbout;
 
-    return Column(
-      children: [
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding30,
-        ),
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // Space
+          Gap(AppDimensions.height16),
 
-        // Content
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius14,
-            ),
-          ),
-          elevation: AppDimensions.elevation04,
-          child: Ink(
-            width: double.infinity,
-            padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              top: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-              bottom: AppDimensions.marginOrPadding16,
-            ),
+          // Content
+          Container(
             decoration: BoxDecoration(
-              color: context.theme.scaffoldBackgroundColor,
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radius16,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // About
-                AppHtmlWidget(
-                  html: about,
+              color: AppColors.white01,
+              borderRadius: BorderRadius.circular(AppDimensions.radius10),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.gray03,
+                  blurRadius: AppDimensions.radius08,
+                  offset: Offset.zero,
                 ),
               ],
             ),
+            child: Ink(
+              width: double.infinity,
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: AppDimensions.marginOrPadding16,
+                vertical: AppDimensions.marginOrPadding24,
+              ),
+              decoration: BoxDecoration(
+                color: context.theme.scaffoldBackgroundColor,
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.radius16,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // About
+                  AppHtmlWidget(
+                    html: AppConstants.defaultAbout,
+                    // html: about, // this is true
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -26,138 +26,143 @@ class AccountContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return Column(
-      children: [
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding30,
-        ),
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // Space
+          Gap(AppDimensions.height16),
 
-        // Content
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius14,
-            ),
-          ),
-          elevation: AppDimensions.elevation04,
-          child: Ink(
-            width: double.infinity,
-            padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              top: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-              bottom: AppDimensions.marginOrPadding16,
-            ),
+          // Content
+          Container(
             decoration: BoxDecoration(
-              color: context.theme.scaffoldBackgroundColor,
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radius16,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Update account
-                _getAccountItemWidget(
-                  iconPath: AppAssets.account,
-                  title: 'تعديل الحساب'.hardcoded,
-                  onTap: () {
-                    context.accountToAccountUpdate();
-                  },
-                ),
-
-                // Divider
-                AppDividerWidget(),
-
-                // Update password
-                _getAccountItemWidget(
-                  iconPath: null,
-                  iconData: Icons.password_rounded,
-                  title: 'تعديل كلمة المرور'.hardcoded,
-                  onTap: () {
-                    context.accountToPasswordUpdate();
-                  },
-                ),
-
-                // Divider
-                AppDividerWidget(),
-
-                // About
-                _getAccountItemWidget(
-                  iconPath: AppAssets.mobile,
-                  title: 'عن التطبيق'.hardcoded,
-                  onTap: () {
-                    context.accountToAppAbout();
-                  },
-                ),
-
-                // Divider
-                AppDividerWidget(),
-
-                // Privacy
-                _getAccountItemWidget(
-                  iconPath: AppAssets.clipboard,
-                  title: 'سياسة التطبيق'.hardcoded,
-                  onTap: () {
-                    context.accountToAppPrivacy();
-                  },
-                ),
-
-                // Divider
-                AppDividerWidget(),
-
-                // Contact
-                _getAccountItemWidget(
-                  iconPath: AppAssets.call,
-                  title: 'تواصل معنا'.hardcoded,
-                  onTap: () {
-                    context.accountToAppContact();
-                  },
-                ),
-
-                // Divider
-                AppDividerWidget(),
-
-                // Logout
-                _getAccountItemWidget(
-                  iconPath: AppAssets.logout,
-                  title: 'تسجيل الخروج'.hardcoded,
-                  color: AppColors.red01,
-                  onTap: () {
-                    context.showAlertDialog(
-                      message: 'هل أنت متأكد من تسجيل الخروج؟'.hardcoded,
-                      dialogTypeEnum: DialogTypeEnum.error,
-                      onOk: () {
-                        final authServices = ref.read(
-                          authServiceProvider,
-                        );
-                        authServices.logout(
-                          onSuccess: () {},
-                          onFailure: (
-                            String message,
-                          ) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: DialogTypeEnum.error,
-                              onOk: () {
-                                AppRouterUtils.router.pop();
-                              },
-                            );
-                          },
-                        );
-                      },
-                      onCancel: () {
-                        context.pop();
-                      },
-                    );
-                  },
+              color: AppColors.white01,
+              borderRadius: BorderRadius.circular(AppDimensions.radius10),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.gray03,
+                  blurRadius: AppDimensions.radius08,
+                  offset: Offset.zero,
                 ),
               ],
             ),
+            child: Ink(
+              width: double.infinity,
+              padding: EdgeInsetsDirectional.only(
+                start: AppDimensions.marginOrPadding16,
+                top: AppDimensions.marginOrPadding16,
+                end: AppDimensions.marginOrPadding16,
+                bottom: AppDimensions.marginOrPadding16,
+              ),
+              decoration: BoxDecoration(
+                color: context.theme.scaffoldBackgroundColor,
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.radius16,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Update account
+                  _getAccountItemWidget(
+                    iconPath: AppAssets.account,
+                    title: 'تعديل الحساب'.hardcoded,
+                    onTap: () {
+                      context.accountToAccountUpdate();
+                    },
+                  ),
+
+                  // Divider
+                  AppDividerWidget(),
+
+                  // Update password
+                  _getAccountItemWidget(
+                    iconPath: null,
+                    iconData: Icons.password_rounded,
+                    title: 'تعديل كلمة المرور'.hardcoded,
+                    onTap: () {
+                      context.accountToPasswordUpdate();
+                    },
+                  ),
+
+                  // Divider
+                  AppDividerWidget(),
+
+                  // About
+                  _getAccountItemWidget(
+                    iconPath: AppAssets.mobile,
+                    title: 'عن التطبيق'.hardcoded,
+                    onTap: () {
+                      context.accountToAppAbout();
+                    },
+                  ),
+
+                  // Divider
+                  AppDividerWidget(),
+
+                  // Privacy
+                  _getAccountItemWidget(
+                    iconPath: AppAssets.clipboard,
+                    title: 'سياسة التطبيق'.hardcoded,
+                    onTap: () {
+                      context.accountToAppPrivacy();
+                    },
+                  ),
+
+                  // Divider
+                  AppDividerWidget(),
+
+                  // Contact
+                  _getAccountItemWidget(
+                    iconPath: AppAssets.call,
+                    title: 'تواصل معنا'.hardcoded,
+                    onTap: () {
+                      context.accountToAppContact();
+                    },
+                  ),
+
+                  // Divider
+                  AppDividerWidget(),
+
+                  // Logout
+                  _getAccountItemWidget(
+                    iconPath: AppAssets.logout,
+                    title: 'تسجيل الخروج'.hardcoded,
+                    color: AppColors.red01,
+                    onTap: () {
+                      context.showAlertDialog(
+                        message: 'هل أنت متأكد من تسجيل الخروج؟'.hardcoded,
+                        dialogTypeEnum: DialogTypeEnum.error,
+                        onOk: () {
+                          final authServices = ref.read(
+                            authServiceProvider,
+                          );
+                          authServices.logout(
+                            onSuccess: () {},
+                            onFailure: (
+                              String message,
+                            ) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: DialogTypeEnum.error,
+                                onOk: () {
+                                  AppRouterUtils.router.pop();
+                                },
+                              );
+                            },
+                          );
+                        },
+                        onCancel: () {
+                          context.pop();
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

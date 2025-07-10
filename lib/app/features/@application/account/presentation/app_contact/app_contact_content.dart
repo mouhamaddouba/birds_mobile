@@ -64,175 +64,178 @@ class AppContactContent extends HookConsumerWidget {
     final contactUsPhoneNumber =
         generalSettings.contactUsPhoneNumber.isNotEmpty ? generalSettings.contactUsPhoneNumber : AppConstants.defaultContactUsPhoneNumber;
 
-    return Column(
-      children: [
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding30,
-        ),
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // Space
+          Gap(AppDimensions.height16),
 
-        // Content
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius14,
-            ),
-          ),
-          elevation: AppDimensions.elevation04,
-          child: Ink(
-            width: double.infinity,
-            padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              top: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-              bottom: AppDimensions.marginOrPadding16,
-            ),
+          // Content
+          Container(
             decoration: BoxDecoration(
-              color: context.theme.scaffoldBackgroundColor,
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radius16,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Title
-                AppTextWidget(
-                  'معلومات التواصل'.hardcoded,
-                  textAlign: TextAlign.start,
-                  fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-                  textColor: context.theme.textTheme.headlineSmall!.color,
-                  fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Email
-                _getContactItemWidget(
-                  label: 'الخدمة الاستشارية:'.hardcoded,
-                  value: contactUsEmail,
-                  onTap: () {
-                    AppLauncherUtils.launchEmail(
-                      contactUsEmail,
-                    );
-                  },
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding08,
-                ),
-
-                // TechEmail
-                _getContactItemWidget(
-                  label: 'الخدمة التقنية:'.hardcoded,
-                  value: contactUsTechEmail,
-                  onTap: () {
-                    AppLauncherUtils.launchEmail(
-                      contactUsTechEmail,
-                    );
-                  },
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding08,
-                ),
-
-                // PhoneNumber
-                _getContactItemWidget(
-                  label: 'رقم الهاتف:'.hardcoded,
-                  value: contactUsPhoneNumber,
-                  onTap: () {
-                    AppLauncherUtils.launchPhone(
-                      contactUsPhoneNumber,
-                    );
-                  },
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding20,
-                ),
-
-                // Title
-                AppTextWidget(
-                  'إرسال رسالة مباشرة'.hardcoded,
-                  textAlign: TextAlign.start,
-                  fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-                  textColor: context.theme.textTheme.headlineSmall!.color,
-                  fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Contact message
-                AppTextFieldWidget(
-                  textController: messageTextEditingController,
-                  fontSize: AppDimensions.fontSize16,
-                  hintText: 'اكتب رسالتك هنا'.hardcoded,
-                  maxLines: 10,
-                  minLines: 6,
-                  textInputAction: TextInputAction.unspecified,
-                ),
-
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding16,
-                ),
-
-                // Submit
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: AppButtonWidget(
-                    text: 'إرسال'.hardcoded,
-                    width: AppDimensions.width80,
-                    height: AppDimensions.height40,
-                    color: AppColors.black05,
-                    onPressed: () {
-                      final controller = ref.read(
-                        appContactControllerProvider.notifier,
-                      );
-                      controller.send(
-                        onSuccess: (
-                          String message,
-                        ) async {
-                          await context.showAlertDialog(
-                            message: message,
-                            dialogTypeEnum: DialogTypeEnum.success,
-                            onOk: () {
-                              AppRouterUtils.router.pop();
-                            },
-                          );
-                        },
-                        onFailure: (
-                          String message,
-                          DialogTypeEnum dialogTypeEnum,
-                        ) async {
-                          await context.showAlertDialog(
-                            message: message,
-                            dialogTypeEnum: dialogTypeEnum,
-                            onOk: () {
-                              AppRouterUtils.router.pop();
-                            },
-                          );
-                        },
-                      );
-                    },
-                    isGradient: false,
-                  ),
+              color: AppColors.white01,
+              borderRadius: BorderRadius.circular(AppDimensions.radius10),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.gray03,
+                  blurRadius: AppDimensions.radius08,
+                  offset: Offset.zero,
                 ),
               ],
             ),
+            child: Ink(
+              width: double.infinity,
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: AppDimensions.marginOrPadding16,
+                vertical: AppDimensions.marginOrPadding24,
+              ),
+              decoration: BoxDecoration(
+                color: context.theme.scaffoldBackgroundColor,
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.radius16,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title
+                  AppTextWidget(
+                    'معلومات التواصل'.hardcoded,
+                    textAlign: TextAlign.start,
+                    fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+                    textColor: context.theme.textTheme.headlineSmall!.color,
+                    fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding16,
+                  ),
+
+                  // Email
+                  _getContactItemWidget(
+                    label: 'الخدمة الاستشارية:'.hardcoded,
+                    value: contactUsEmail,
+                    onTap: () {
+                      AppLauncherUtils.launchEmail(
+                        contactUsEmail,
+                      );
+                    },
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding16,
+                  ),
+
+                  // TechEmail
+                  _getContactItemWidget(
+                    label: 'الخدمة التقنية:'.hardcoded,
+                    value: contactUsTechEmail,
+                    onTap: () {
+                      AppLauncherUtils.launchEmail(
+                        contactUsTechEmail,
+                      );
+                    },
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding16,
+                  ),
+
+                  // PhoneNumber
+                  _getContactItemWidget(
+                    label: 'رقم الهاتف:'.hardcoded,
+                    value: contactUsPhoneNumber,
+                    onTap: () {
+                      AppLauncherUtils.launchPhone(
+                        contactUsPhoneNumber,
+                      );
+                    },
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding24,
+                  ),
+
+                  // Title
+                  AppTextWidget(
+                    'إرسال رسالة مباشرة'.hardcoded,
+                    textAlign: TextAlign.start,
+                    fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+                    textColor: context.theme.textTheme.headlineSmall!.color,
+                    fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding16,
+                  ),
+
+                  // Contact message
+                  AppTextFieldWidget(
+                    textController: messageTextEditingController,
+                    fontSize: AppDimensions.fontSize16,
+                    hintText: 'اكتب رسالتك هنا'.hardcoded,
+                    maxLines: 10,
+                    minLines: 6,
+                    textInputAction: TextInputAction.unspecified,
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding16,
+                  ),
+
+                  // Submit
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: AppButtonWidget(
+                      text: 'إرسال'.hardcoded,
+                      width: AppDimensions.width80,
+                      height: AppDimensions.height40,
+                      color: AppColors.black05,
+                      onPressed: () {
+                        final controller = ref.read(
+                          appContactControllerProvider.notifier,
+                        );
+                        controller.send(
+                          onSuccess: (
+                            String message,
+                          ) async {
+                            await context.showAlertDialog(
+                              message: message,
+                              dialogTypeEnum: DialogTypeEnum.success,
+                              onOk: () {
+                                AppRouterUtils.router.pop();
+                              },
+                            );
+                          },
+                          onFailure: (
+                            String message,
+                            DialogTypeEnum dialogTypeEnum,
+                          ) async {
+                            await context.showAlertDialog(
+                              message: message,
+                              dialogTypeEnum: dialogTypeEnum,
+                              onOk: () {
+                                AppRouterUtils.router.pop();
+                              },
+                            );
+                          },
+                        );
+                      },
+                      isGradient: false,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

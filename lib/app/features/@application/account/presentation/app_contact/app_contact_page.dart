@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -53,11 +54,11 @@ class _AppContactPageState extends ConsumerState<AppContactPage> {
   Widget build(
     BuildContext context,
   ) {
-    return AppPage(
-      title: 'تواصل معنا'.hardcoded,
-      appBar: AppProfileAppBarWidget(),
+    return AppBasePage(
+      appBar: AppProfileAppBarWidget(
+        titleAppBar: 'تواصل معنا',
+      ),
       content: AppContactContent(),
-      headerBackgroundImagePath: AppAssets.accountBackground,
     );
   }
 }

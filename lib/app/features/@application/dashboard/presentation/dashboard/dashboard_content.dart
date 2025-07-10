@@ -15,15 +15,15 @@ class DashboardContent extends ConsumerWidget {
   final employeeItems = [
     AppTabBarItem(
       key: DashboardPageEnum.birds.key,
-      iconPath: AppAssets.home,
+      iconPath: AppAssets.bird,
     ),
     AppTabBarItem(
       key: DashboardPageEnum.article.key,
-      iconPath: AppAssets.orders,
+      iconPath: AppAssets.article,
     ),
     AppTabBarItem(
       key: DashboardPageEnum.account.key,
-      iconPath: AppAssets.boxAdd,
+      iconPath: AppAssets.account,
     ),
   ];
 

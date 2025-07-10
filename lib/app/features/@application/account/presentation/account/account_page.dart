@@ -1,3 +1,5 @@
+import 'package:bird_matching_app/app/core/values/app_colors.dart';
+import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -65,11 +67,11 @@ class _AccountPageState extends ConsumerState<AccountPage> {
         );
         dashboardController.toFirsPage();
       },
-      child: AppPage(
-        title: 'الحساب'.hardcoded,
-        appBar: AppProfileAppBarWidget(),
+      child: AppBasePage(
+        appBar: AppProfileAppBarWidget(
+          titleAppBar: 'الحساب',
+        ),
         content: AccountContent(),
-        headerBackgroundImagePath: AppAssets.accountBackground,
       ),
     );
   }
