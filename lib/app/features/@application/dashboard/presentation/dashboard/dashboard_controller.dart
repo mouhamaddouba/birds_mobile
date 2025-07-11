@@ -71,15 +71,15 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
       isEmployee: isEmployee,
     );
 
-    // getAllColors(
-    //   onFailure: onFailure,
-    // );
-    // getAllMarking(
-    //   onFailure: onFailure,
-    // );
-    // getAllParents(
-    //   onFailure: onFailure,
-    // );
+    getAllColors(
+      onFailure: onFailure,
+    );
+    getAllMarking(
+      onFailure: onFailure,
+    );
+    getAllParents(
+      onFailure: onFailure,
+    );
   }
 
   Future<void> getAllColors({
@@ -97,7 +97,11 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     );
     await apiCaller.get(
       url: AppUrls.colors,
-      token: '',
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
       data: {},
       onSuccess: (
         dynamic data,
@@ -156,7 +160,11 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     );
     await apiCaller.get(
       url: AppUrls.markings,
-      token: '',
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
       data: {},
       onSuccess: (
         dynamic data,
@@ -215,7 +223,11 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     );
     await apiCaller.get(
       url: AppUrls.parents,
-      token: '',
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
       data: {},
       onSuccess: (
         dynamic data,
