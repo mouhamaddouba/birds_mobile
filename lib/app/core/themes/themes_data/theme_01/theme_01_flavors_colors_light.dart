@@ -5,7 +5,7 @@ import '../../../utils/app_colors_utils.dart';
 abstract class Theme01FlavorsColorsLight {
   ///region Tekram
 
-  static const primaryTekram = Color(0xFFFCAF2C);
+  static const primaryTekram = Color(0xFF6482ad);
 
   static const onPrimaryTekram = Color(0xFFFCFCFC);
   static final primaryContainerTekram = AppColorsUtils.tint(primaryTekram, 0.2);

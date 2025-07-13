@@ -1,3 +1,9 @@
+import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
+import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/view_models/bird_view_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
@@ -51,12 +57,93 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
-  }) {}
+  }) {
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
 
   void updateState({
     required BirdsUiState newState,
   }) {
     state = newState;
+  }
+
+  Future<void> getAllBirds({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.birdsGetAll(
+        state.perPage,
+        state.search,
+        state.sex,
+        state.status,
+        state.colorId,
+        state.hatchYear,
+        state.isFoster,
+      ),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<BirdModel>(
+          data,
+          BirdModel.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          viewModels: networkResponse.dataList!
+              .map(
+                (element) => BirdViewModel(
+                  bird: element,
+                ),
+              )
+              .toList(),
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   ///endregion Events

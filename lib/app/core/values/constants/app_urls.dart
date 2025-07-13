@@ -14,6 +14,25 @@ abstract class AppUrls {
 
   static String get forgotPassword => 'auth/forgotPassword';
 
+  /// Region Birds
+  static String birdsGetAll(
+    int? perPage,
+    String? search,
+    String? sex,
+    String? status,
+    int? colorId,
+    int? hatchYear,
+    int? isFoster,
+  ) =>
+      'birds/getAll?'
+      '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${search != null ? 'search=$search' : ''}'
+      '${sex != null ? 'sex=$sex' : ''}'
+      '${status != null ? 'status=$status' : ''}'
+      '${colorId != null ? '&color_id=$colorId' : ''}'
+      '${hatchYear != null ? '&hatch_year=$hatchYear' : ''}'
+      '${isFoster != null ? '&is_foster=$isFoster' : ''}';
+
   ///region Birds
   static String get colors => 'birds/colors/getAll';
 

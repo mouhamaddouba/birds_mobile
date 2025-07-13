@@ -1,4 +1,7 @@
+import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/views/birds_app_bar_view.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/providers/dashboard_controller_provider.dart';
+import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
+import 'package:bird_matching_app/app/global_widgets/app_profile_app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -64,10 +67,11 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
         );
         dashboardController.toFirsPage();
       },
-      child: AppPage(
-        title: 'الحساب'.hardcoded,
+      child: AppBasePage(
+        appBar: BirdsAppBarView(
+          titleAppBar: 'إدارة الطيور',
+        ),
         content: BirdsContent(),
-        headerBackgroundImagePath: AppAssets.accountBackground,
       ),
     );
   }

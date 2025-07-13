@@ -77,9 +77,9 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     getAllMarking(
       onFailure: onFailure,
     );
-    getAllParents(
-      onFailure: onFailure,
-    );
+    // getAllParents(
+    //   onFailure: onFailure,
+    // );
   }
 
   Future<void> getAllColors({

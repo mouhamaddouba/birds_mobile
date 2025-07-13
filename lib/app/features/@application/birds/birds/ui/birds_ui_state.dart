@@ -1,19 +1,66 @@
+import 'package:bird_matching_app/app/features/@application/birds/birds/view_models/bird_view_model.dart';
+
 class BirdsUiState {
   final bool isLoading;
+  final int perPage;
+  final String search;
+  final String sex;
+  final String status;
+  final int? colorId;
+  final int? hatchYear;
+  final int? isFoster;
+  final int? markingId;
+  final List<BirdViewModel> viewModels;
 
   BirdsUiState({
     required this.isLoading,
+    required this.perPage,
+    required this.search,
+    required this.sex,
+    required this.status,
+    required this.colorId,
+    required this.hatchYear,
+    required this.isFoster,
+    required this.markingId,
+    required this.viewModels,
   });
 
   BirdsUiState.defaultObj()
       : this(
           isLoading: true,
+          perPage: 15,
+          search: '',
+          sex: 'Cook',
+          status: '',
+          colorId: null,
+          hatchYear: null,
+          isFoster: 0,
+          markingId: null,
+          viewModels: [],
         );
 
   BirdsUiState copyWith({
     bool? isLoading,
+    int? perPage,
+    String? search,
+    String? sex,
+    String? status,
+    int? colorId,
+    int? hatchYear,
+    int? isFoster,
+    int? markingId,
+    List<BirdViewModel>? viewModels,
   }) =>
       BirdsUiState(
         isLoading: isLoading ?? this.isLoading,
+        perPage: perPage ?? this.perPage,
+        search: search ?? this.search,
+        sex: sex ?? this.sex,
+        status: status ?? this.status,
+        hatchYear: hatchYear ?? this.hatchYear,
+        isFoster: isFoster ?? this.isFoster,
+        colorId: colorId ?? this.colorId,
+        markingId: markingId ?? this.markingId,
+        viewModels: viewModels ?? this.viewModels,
       );
 }
