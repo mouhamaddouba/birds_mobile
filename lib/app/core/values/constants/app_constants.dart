@@ -217,4 +217,6 @@ abstract class AppConstants {
   static const opacity_07 = 0.7;
   static const opacity_08 = 0.8;
   static const opacity_09 = 0.9;
+
+  static const maxLines1 = 01;
 }

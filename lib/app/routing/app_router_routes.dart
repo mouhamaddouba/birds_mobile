@@ -6,6 +6,7 @@ import 'package:bird_matching_app/app/features/@application/account/presentation
 import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/login/login_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/register_page.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -85,6 +86,18 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return DashboardPage();
+      },
+    ),
+
+    /// Bird Upsert
+    GoRoute(
+      path: AppRouterEnum.upsertBird.path,
+      name: AppRouterEnum.upsertBird.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return BirdUpsertPage();
       },
     ),
 

@@ -134,13 +134,17 @@ class AppTextWidget extends StatelessWidget {
                     ),
             ),
             child: suffix != null || prefix != null
-                ? _getTextWithIconWidget(
-                    context: context,
-                    isHeightFixed: isHeightFixed,
+                ? Center(
+                    child: _getTextWithIconWidget(
+                      context: context,
+                      isHeightFixed: isHeightFixed,
+                    ),
                   )
-                : _getTextWidget(
-                    context: context,
-                    isHeightFixed: isHeightFixed,
+                : Center(
+                    child: _getTextWidget(
+                      context: context,
+                      isHeightFixed: isHeightFixed,
+                    ),
                   ),
           ),
         ),

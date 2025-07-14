@@ -1,6 +1,7 @@
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird_card_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -21,10 +22,27 @@ class BirdsContent extends ConsumerWidget {
       ),
     );
 
+    if (isLoading) {
+      return Center(
+        child: AppProgressWidget(),
+      );
+    }
+
+    final birds = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.viewModels,
+      ),
+    );
+
+    // if (birds.isEmpty) {
+    //   return Center(
+    //     child: AppNotFoundPage(),
+    //   );
+    // }
+
     /// List birds
     return ListView.separated(
       padding: EdgeInsets.only(
-        top: AppDimensions.marginOrPadding20,
         bottom: AppDimensions.marginOrPadding300,
       ),
       shrinkWrap: true,
@@ -36,15 +54,9 @@ class BirdsContent extends ConsumerWidget {
         BuildContext context,
         int index,
       ) {
-        // return OrderWidget(
-        //   order: orders[index],
-        // );
-
-        return Card(
-          color: AppColors.required,
-          child: Container(
-            height: 150,
-          ),
+        return BirdCardWidget(
+          index: index,
+          // viewModel: birds[index],
         );
       },
       separatorBuilder: (
@@ -52,7 +64,7 @@ class BirdsContent extends ConsumerWidget {
         int index,
       ) {
         return Gap(
-          AppDimensions.marginOrPadding30,
+          AppDimensions.marginOrPadding20,
         );
       },
     );

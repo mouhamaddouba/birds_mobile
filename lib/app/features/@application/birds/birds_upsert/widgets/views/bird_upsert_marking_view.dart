@@ -1,0 +1,55 @@
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/widgets/marking_drop_down_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+
+import '../../providers/bird_upsert_controller_provider.dart';
+
+class BirdUpsertMarkingView extends HookConsumerWidget {
+  const BirdUpsertMarkingView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final marking = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.marking,
+      ),
+    );
+
+    return AppLabelValueWidget(
+      label: 'العلامة المميزة'.hardcoded,
+      isRequired: true,
+      valueWidget: MarkingDropDownWidget(
+        marking: marking,
+        onChange: (
+          MarkingModel? marking,
+        ) {
+          final state = ref.read(
+            birdUpsertControllerProvider,
+          );
+
+          final newState = state.copyWith(
+            marking: state.marking?.copyWith(
+              id: marking?.id,
+              name: marking?.name,
+            ),
+          );
+
+          final controller = ref.read(
+            birdUpsertControllerProvider.notifier,
+          );
+          controller.updateState(
+            newState: newState,
+          );
+        },
+      ),
+    );
+  }
+}

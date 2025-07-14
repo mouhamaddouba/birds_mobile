@@ -9,6 +9,19 @@ class ColorModel {
     required this.isActive,
   });
 
+  ColorModel.defaultObj() : this(id: 0, name: {'ar': '', 'en': ''}, isActive: true);
+
+  ColorModel copyWith({
+    int? id,
+    Map<String, String>? name,
+    bool? isActive,
+  }) =>
+      ColorModel(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        isActive: isActive ?? this.isActive,
+      );
+
   factory ColorModel.fromJson(Map<String, dynamic> json) {
     return ColorModel(
       id: json['id'] as int,

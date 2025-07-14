@@ -1,0 +1,191 @@
+import 'dart:io';
+
+import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
+import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
+import 'package:dio/dio.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
+import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'ui/bird_upsert_ui_state.dart';
+
+class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
+  @override
+  BirdUpsertUiState build() {
+    ///region Lifecycle
+
+    final state = _onInit();
+
+    ref.onResume(
+      () {
+        _onResume();
+      },
+    );
+
+    ref.onCancel(
+      () {
+        _onCancel();
+      },
+    );
+
+    ref.onDispose(
+      () {
+        _onDispose();
+      },
+    );
+
+    ///endregion Lifecycle
+
+    return state;
+  }
+
+  ///region Lifecycle
+
+  BirdUpsertUiState _onInit() => BirdUpsertUiState.defaultObj();
+
+  void _onDispose() {}
+
+  void _onResume() {}
+
+  void _onCancel() {}
+
+  ///endregion Lifecycle
+
+  ///region Events
+
+  void afterViewReady({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      isLoading: false,
+    );
+  }
+
+  Future<void> upsert({
+    required Future<void> Function(
+      String message,
+    ) onSuccess,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    var validationMessage = '';
+
+    if (validationMessage.isNotEmpty) {
+      await onFailure(
+        validationMessage.trim(),
+        DialogTypeEnum.warning,
+      );
+
+      return;
+    }
+
+    ref.showLoading();
+
+    // state = state.copyWith(
+    //   isLoading: true,
+    // );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.postFormData(
+      url: AppUrls.postBird,
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: FormData.fromMap(
+        {},
+      ),
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson(
+          data,
+          null,
+        );
+
+        if (!networkResponse.isSuccess) {
+          ref.hideLoading();
+
+          // state = state.copyWith(
+          //   isLoading: false,
+          // );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        ref.hideLoading();
+
+        onSuccess(
+          networkResponse.message,
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        ref.hideLoading();
+
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  void updateState({
+    required BirdUpsertUiState newState,
+  }) {
+    state = newState;
+  }
+
+  void updateImages({
+    required File value,
+  }) {
+    state = state.copyWith(
+        // imagesToUpload: [
+        //   ...state.imagesToUpload
+        //     ..add(
+        //       value,
+        //     ),
+        // ],
+        );
+  }
+
+  void deleteImage({
+    required int index,
+  }) {
+    state = state.copyWith(
+        // imagesToUpload: [
+        //   ...state.imagesToUpload
+        //     ..removeAt(
+        //       index,
+        //     ),
+        // ],
+        );
+  }
+
+  ///endregion Events
+
+  ///region Private functions
+
+  ///endregion Private functions
+}

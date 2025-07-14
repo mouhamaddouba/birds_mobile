@@ -30,6 +30,10 @@ class AppAssets {
   static const article = '$_iconsCommon/ic_article.svg';
   static const boxAdd = '$_iconsCommon/ic_box_add.svg';
   static const cart = '$_iconsCommon/ic_cart.svg';
+  static const healthy = '$_iconsCommon/healthy_icon.svg';
+  static const sick = '$_iconsCommon/sick_icon.svg';
+  static const sold = '$_iconsCommon/sold_icon.svg';
+  static const dead = '$_iconsCommon/dead_icon.svg';
   static const transferOrders = '$_iconsCommon/ic_transfer_orders.svg';
   static const account = '$_iconsCommon/ic_account.svg';
   static const mobile = '$_iconsCommon/ic_mobile.svg';

@@ -30,7 +30,7 @@ class BirdsUiState {
           isLoading: true,
           perPage: 15,
           search: '',
-          sex: 'Cook',
+          sex: '',
           status: '',
           colorId: null,
           hatchYear: null,

@@ -26,12 +26,26 @@ abstract class AppUrls {
   ) =>
       'birds/getAll?'
       '${perPage != null ? 'per_page=$perPage' : ''}'
-      '${search != null ? 'search=$search' : ''}'
-      '${sex != null ? 'sex=$sex' : ''}'
-      '${status != null ? 'status=$status' : ''}'
+      '${search != null ? '&search=$search' : ''}'
+      '${sex != null ? '&sex=$sex' : ''}'
+      '${status != null ? '&status=$status' : ''}'
       '${colorId != null ? '&color_id=$colorId' : ''}'
       '${hatchYear != null ? '&hatch_year=$hatchYear' : ''}'
       '${isFoster != null ? '&is_foster=$isFoster' : ''}';
+
+  static String get postBird => 'birds/upsert';
+
+  static String editBird(
+    int? isFoster,
+  ) =>
+      'birds/upsert?'
+      '${isFoster != null ? 'is_foster=$isFoster' : ''}';
+
+  static String deleteBird(
+    int? id,
+  ) =>
+      'birds/delete?'
+      '${id != null ? 'id=$id' : ''}';
 
   ///region Birds
   static String get colors => 'birds/colors/getAll';

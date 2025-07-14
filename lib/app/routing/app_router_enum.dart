@@ -37,6 +37,12 @@ enum AppRouterEnum {
     name: 'dashboard',
   ),
 
+  // Dashboard
+  upsertBird(
+    path: '/upsertBird',
+    name: 'upsertBird',
+  ),
+
   // Account Update
   accountUpdate(
     path: '/accountUpdate',
