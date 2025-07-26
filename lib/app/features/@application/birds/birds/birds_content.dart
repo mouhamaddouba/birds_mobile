@@ -28,13 +28,13 @@ class BirdsContent extends ConsumerWidget {
       );
     }
 
-    final birds = ref.watch(
+    final viewModels = ref.watch(
       birdsControllerProvider.select(
         (value) => value.viewModels,
       ),
     );
 
-    // if (birds.isEmpty) {
+    // if (viewModels.isEmpty) {
     //   return Center(
     //     child: AppNotFoundPage(),
     //   );
@@ -48,8 +48,8 @@ class BirdsContent extends ConsumerWidget {
       shrinkWrap: true,
       scrollDirection: Axis.vertical,
       physics: BouncingScrollPhysics(),
-      // itemCount: birds.length,
-      itemCount: 10,
+      itemCount: viewModels.length,
+      // itemCount: 10,
       itemBuilder: (
         BuildContext context,
         int index,

@@ -1,26 +1,31 @@
+import 'package:bird_matching_app/app/core/storage/app_storage.dart';
+import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird_button_widget.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird_status_color_widget.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird_year_markings_widget.dart';
+import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_bordered_container_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
+import 'package:bird_matching_app/l10n/app_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../providers/birds_controller_provider.dart';
 
 class BirdCardWidget extends HookConsumerWidget {
   final int index;
-  // final BirdViewModel viewModel;
 
   const BirdCardWidget({
     super.key,
     required this.index,
-    // required this.viewModel,
   });
 
   @override
@@ -28,63 +33,186 @@ class BirdCardWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    // final bird = viewModel.bird;
-
-    // final isImageNull = bird.primaryImage == null;
-
-    final isExpandedState = useState<bool>(
-      false,
+    final viewModels = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.viewModels,
+      ),
     );
 
-    return AppBorderedContainerWidget(
-      onTap: () {
-        isExpandedState.value = !isExpandedState.value;
+    final viewModel = viewModels[index];
+    final bird = viewModel.bird;
+    final imageIsNull = bird.primaryImage == null;
+
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
+    return AppRippleWidget(
+      onLongPress: () async {
+        showModalBottomSheet(
+          context: context,
+          builder: (context) {
+            // widget: const
+            return GeneralOperationSheetView(
+              withEdit: true,
+              withDelete: true,
+              onDelete: () {
+                context.pop();
+              },
+              onEdit: () {
+                context.pop();
+              },
+            );
+          },
+        );
       },
-      child: Column(
-        children: [
-          /// List before expanded
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Image
-              Expanded(
-                child: AppImageWidget(
-                  // path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
-                  path: AppAssets.birdsBackground,
+      child: AppBorderedContainerWidget(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// List before expanded
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// Image
+                AppImageWidget(
+                  path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
+                  // path: AppAssets.birdsBackground,
                   height: AppDimensions.height100,
-                  fit: BoxFit.cover,
+                  width: AppDimensions.width100,
+                  fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
                   // fit: isImageNull ? BoxFit.contain : BoxFit.cover,
                 ),
-              ),
 
-              /// Row content card
-              Expanded(
-                flex: 3,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppDimensions.marginOrPadding16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      /// Name with color and type
-                      BirdStatusColorWidget(
-                        index: index,
-                      ),
+                /// Row content card
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppDimensions.marginOrPadding10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        //  RingNumber && Status && HatchYear
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            // RingNumber
+                            AppTextWidget(
+                              bird.ringNumber.toString(),
+                              textColor: AppColors.black07,
+                              fontSize: AppDimensions.fontSize18,
+                              fontWeight: FontWeight.w700,
+                              maxLines: 1,
+                            ),
 
-                      /// Name with markings and year
-                      BirdYearMarkingsWidget(
-                        index: index,
-                      ),
-                    ],
+                            // Status
+                            AppTextWidget(
+                              bird.status.toString(),
+                              textColor: bird.status == 'Sick' ? AppColors.white01 : AppColors.white01,
+                              backgroundColor: bird.status == 'Sick' ? AppColors.red01 : AppColors.green07,
+                              fontSize: AppDimensions.fontSize12,
+                              fontWeight: FontWeight.w500,
+                              withBackground: true,
+                              isCenterVertical: true,
+                              backgroundRadius: AppDimensions.radius30,
+                              height: AppDimensions.height20,
+                              isFlexible: true,
+                              suffix: AppIconWidget(
+                                iconPath: AppAssets.healthy,
+                                size: 16,
+                                color: AppColors.white01,
+                                // color: status.color,
+                              ),
+                            ),
+
+                            // HatchYear
+                            AppTextWidget(
+                              bird.hatchYear.toString(),
+                              textColor: AppColors.black07,
+                              fontSize: AppDimensions.fontSize16,
+                              fontWeight: FontWeight.w500,
+                              maxLines: AppConstants.maxLines1,
+                              isFlexible: true,
+                              // suffix: Container(
+                              //   width: AppDimensions.width18,
+                              //   height: AppDimensions.height18,
+                              //   decoration: BoxDecoration(
+                              //     border: Border.all(
+                              //       width: AppDimensions.width02,
+                              //       color: viewModel.bird.sex == 'Hen' ? AppColors.required : AppColors.required,
+                              //     ),
+                              //     borderRadius: BorderRadius.circular(
+                              //       AppDimensions.radius50,
+                              //     ),
+                              //   ),
+                              // ),
+                            ),
+                          ],
+                        ),
+
+                        // Space
+                        Gap(AppDimensions.marginOrPadding10),
+
+                        // Color const
+                        AppLabelValueWidget(
+                          label: 'اللون:',
+                          labelTextColor: AppColors.black03,
+                          labelFontSize: AppDimensions.fontSize14,
+                          labelFontWeight: FontWeight.w400,
+                          isVertical: false,
+                          isSpaceBetween: false,
+                          valueWidget: Expanded(
+                            child: AppTextWidget(
+                              bird.color.name[locale].toString(),
+                              textColor: AppColors.black03,
+                              fontSize: AppDimensions.fontSize14,
+                              fontWeight: FontWeight.w700,
+                              maxLines: AppConstants.maxLines1,
+                            ),
+                          ),
+                        ),
+
+                        /// Space
+                        Gap(AppDimensions.marginOrPadding10),
+
+                        AppLabelValueWidget(
+                          label: 'العلامة',
+                          labelTextColor: AppColors.black03,
+                          labelFontSize: AppDimensions.fontSize14,
+                          labelFontWeight: FontWeight.w400,
+                          isVertical: false,
+                          isSpaceBetween: false,
+                          valueWidget: Expanded(
+                            child: AppTextWidget(
+                              bird.markings.isEmpty
+                                  ? 'لايوجد'
+                                  : bird.markings
+                                      .map(
+                                        (e) => e.name[locale],
+                                      )
+                                      .toList()
+                                      .join('_'),
+                              textColor: AppColors.black03,
+                              fontSize: AppDimensions.fontSize14,
+                              fontWeight: FontWeight.w700,
+                              maxLines: AppConstants.maxLines1,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              )
-            ],
-          ),
-
-          /// Button edit and delete
-          if (isExpandedState.value) BirdButtonWidget(),
-        ],
+                )
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

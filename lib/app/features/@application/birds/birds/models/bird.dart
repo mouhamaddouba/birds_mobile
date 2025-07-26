@@ -20,8 +20,8 @@ class BirdModel {
   final List<Marking> markings;
   final PrimaryImage? primaryImage;
   final Color color;
-  final BirdModel? sire;
-  final BirdModel? dam;
+  // final BirdModel? sire;
+  // final BirdModel? dam;
 
   BirdModel({
     required this.id,
@@ -45,8 +45,8 @@ class BirdModel {
     required this.markings,
     this.primaryImage,
     required this.color,
-    this.sire,
-    this.dam,
+    // this.sire,
+    // this.dam,
   });
 
   BirdModel.defaultObj()
@@ -72,8 +72,8 @@ class BirdModel {
           markings: [],
           primaryImage: null,
           color: Color.defaultObj(),
-          sire: null,
-          dam: null,
+          // sire: null,
+          // dam: null,
         );
 
   BirdModel copyWith({
@@ -123,8 +123,8 @@ class BirdModel {
         markings: markings ?? this.markings,
         primaryImage: primaryImage ?? this.primaryImage,
         color: color ?? this.color,
-        sire: sire ?? this.sire,
-        dam: dam ?? this.dam,
+        // sire: sire ?? this.sire,
+        // dam: dam ?? this.dam,
       );
 
   factory BirdModel.fromJson(Map<String, dynamic> json) {
@@ -150,8 +150,8 @@ class BirdModel {
       markings: (json['markings'] as List<dynamic>?)?.map((e) => Marking.fromJson(e as Map<String, dynamic>)).toList() ?? [],
       primaryImage: json['primary_image'] != null ? PrimaryImage.fromJson(json['primary_image'] as Map<String, dynamic>) : null,
       color: Color.fromJson(json['color'] as Map<String, dynamic>),
-      sire: json['sire'] != null ? BirdModel.fromJson(json['sire'] as Map<String, dynamic>) : null,
-      dam: json['dam'] != null ? BirdModel.fromJson(json['dam'] as Map<String, dynamic>) : null,
+      // sire: json['sire'] != null ? BirdModel.fromJson(json['sire'] as Map<String, dynamic>) : null,
+      // dam: json['dam'] != null ? BirdModel.fromJson(json['dam'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -177,8 +177,8 @@ class BirdModel {
         'markings': markings.map((e) => e.toJson()).toList(),
         'primary_image': primaryImage?.toJson(),
         'color': color.toJson(),
-        'sire': sire?.toJson(),
-        'dam': dam?.toJson(),
+        // 'sire': sire?.toJson(),
+        // 'dam': dam?.toJson(),
       };
 }
 

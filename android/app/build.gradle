@@ -30,12 +30,12 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.2.12479018')
+def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
 android {
     namespace = "com.novers.bird_matching_app"
     compileSdk = 35
-    ndkVersion "27.2.12479018"
+    ndkVersion "27.0.12077973"
 
     defaultConfig {
         applicationId = "com.novers.bird_matching_app"

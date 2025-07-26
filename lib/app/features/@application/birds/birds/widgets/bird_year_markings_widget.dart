@@ -41,24 +41,7 @@ class BirdYearMarkingsWidget extends HookConsumerWidget {
               maxLines: AppConstants.maxLines1,
             ),
 
-            /// Space
-            Gap(AppDimensions.marginOrPadding08),
 
-            /// Sex
-            Container(
-              width: AppDimensions.width18,
-              height: AppDimensions.height18,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  width: AppDimensions.width02,
-                  // color: viewModel.bird.sex == 'Hen' ? AppColors.required : AppColors.required,
-                  color: context.theme.primaryColor,
-                ),
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.radius50,
-                ),
-              ),
-            ),
           ],
         ),
 

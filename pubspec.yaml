@@ -114,7 +114,7 @@ flutter:
 
   assets:
     # common
-    - assets/common/images/
+#    - assets/common/images/
     - assets/common/icons/
 
     # birds

@@ -19,6 +19,7 @@ abstract class AppStorageKeys {
   static const themeName = 'themeName';
   static const isRTL = 'isRTL';
   static const locale = 'locale';
+  static const localeKey = 'localeKey';
 
   // MediasPaths { id: 'path to local file', }
   static const mediasPaths = 'mediasPaths';
