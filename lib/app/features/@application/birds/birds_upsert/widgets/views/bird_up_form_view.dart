@@ -1,3 +1,5 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_color_view.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_marking_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
@@ -5,7 +7,6 @@ import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart'
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
 class BirdUpFormView extends HookConsumerWidget {
@@ -18,6 +19,12 @@ class BirdUpFormView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,12 +36,12 @@ class BirdUpFormView extends HookConsumerWidget {
 
           // Ring Number
           AppLabelValueWidget(
-            label: 'رقم الخاتمة'.hardcoded,
+            label: context.localization.ringNumber,
             isRequired: true,
             valueWidget: AppTextFieldWidget(
-              text: ' product.name',
+              text: bird.ringNumber,
               fontSize: AppDimensions.fontSize16,
-              hintText: 'أدخل الاسم'.hardcoded,
+              hintText: context.localization.typeHere,
               textInputAction: TextInputAction.next,
             ),
           ),
@@ -44,10 +51,8 @@ class BirdUpFormView extends HookConsumerWidget {
             AppDimensions.marginOrPadding20,
           ),
 
-          // Sex
-          BirdUpsertColorView(
-            label: 'الجنس',
-          ),
+          // Color
+          BirdUpsertColorView(),
 
           // Space
           Gap(
@@ -56,12 +61,13 @@ class BirdUpFormView extends HookConsumerWidget {
 
           // Hatch year
           AppLabelValueWidget(
-            label: 'سنة التفقيس'.hardcoded,
+            label: context.localization.hatchYear,
             isRequired: true,
             valueWidget: AppTextFieldWidget(
-              text: ' product.name',
+              text: bird.hatchYear.toString(),
+              keyboardType: TextInputType.number,
               fontSize: AppDimensions.fontSize16,
-              hintText: 'أدخل الاسم'.hardcoded,
+              hintText: context.localization.typeHere,
               textInputAction: TextInputAction.next,
             ),
           ),
@@ -72,9 +78,9 @@ class BirdUpFormView extends HookConsumerWidget {
           ),
 
           // Sex
-          BirdUpsertColorView(
-            label: 'اللون',
-          ),
+          // BirdUpsertColorView(
+          //   label: context.localization.color,
+          // ),
 
           // Space
           Gap(
@@ -90,9 +96,9 @@ class BirdUpFormView extends HookConsumerWidget {
           ),
 
           // Sex
-          BirdUpsertColorView(
-            label: 'الحالة',
-          ),
+          // BirdUpsertColorView(
+          //   label: context.localization.status,
+          // ),
 
           // Space
           Gap(

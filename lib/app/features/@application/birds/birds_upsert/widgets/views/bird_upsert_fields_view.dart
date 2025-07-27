@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_list_upsert_images_view.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_up_form_view.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_button_view.dart';
@@ -36,6 +37,12 @@ class BirdUpsertFieldsView extends HookConsumerWidget {
       );
     }
 
+    final bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,13 +71,13 @@ class BirdUpsertFieldsView extends HookConsumerWidget {
             AppDimensions.marginOrPadding10,
           ),
 
-          // Markers
+          // Notes
           AppLabelValueWidget(
-            label: 'ملاحظات'.hardcoded,
+            label: context.localization.notes,
             valueWidget: AppTextFieldWidget(
-              text: 'product.description',
+              text: '',
               fontSize: AppDimensions.fontSize16,
-              hintText: 'أدخل الوصف'.hardcoded,
+              hintText: context.localization.typeHere,
               maxLines: 10,
               minLines: 6,
               textInputAction: TextInputAction.next,

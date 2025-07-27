@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -57,13 +58,13 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
                   valueWidget: AppTextFieldWidget(
                     text: ' product.name',
                     fontSize: AppDimensions.fontSize16,
-                    hintText: 'أدخل الاسم'.hardcoded,
+                    hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
                   ),
                 ),
               ),
-
               // Space
+
               Gap(
                 AppDimensions.marginOrPadding10,
               ),
@@ -76,7 +77,7 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
                   valueWidget: AppTextFieldWidget(
                     text: 'product.code',
                     fontSize: AppDimensions.fontSize16,
-                    hintText: 'أدخل الكود'.hardcoded,
+                    hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
                   ),
                 ),
@@ -99,7 +100,7 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
                   valueWidget: AppTextFieldWidget(
                     text: ' product.name',
                     fontSize: AppDimensions.fontSize16,
-                    hintText: 'أدخل الاسم'.hardcoded,
+                    hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
                   ),
                 ),
@@ -118,7 +119,7 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
                   valueWidget: AppTextFieldWidget(
                     text: 'product.code',
                     fontSize: AppDimensions.fontSize16,
-                    hintText: 'أدخل الكود'.hardcoded,
+                    hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
                   ),
                 ),

@@ -1,4 +1,4 @@
-class BirdModel {
+class Bird {
   final int id;
   final String birdId;
   final String userId;
@@ -20,10 +20,10 @@ class BirdModel {
   final List<Marking> markings;
   final PrimaryImage? primaryImage;
   final Color color;
-  // final BirdModel? sire;
-  // final BirdModel? dam;
+  // final Bird? sire;
+  // final Bird? dam;
 
-  BirdModel({
+  Bird({
     required this.id,
     required this.birdId,
     required this.userId,
@@ -49,7 +49,7 @@ class BirdModel {
     // this.dam,
   });
 
-  BirdModel.defaultObj()
+  Bird.defaultObj()
       : this(
           id: 0,
           birdId: '',
@@ -76,7 +76,7 @@ class BirdModel {
           // dam: null,
         );
 
-  BirdModel copyWith({
+  Bird copyWith({
     int? id,
     String? birdId,
     String? userId,
@@ -98,10 +98,10 @@ class BirdModel {
     List<Marking>? markings,
     PrimaryImage? primaryImage,
     Color? color,
-    BirdModel? sire,
-    BirdModel? dam,
+    Bird? sire,
+    Bird? dam,
   }) =>
-      BirdModel(
+      Bird(
         id: id ?? this.id,
         birdId: birdId ?? this.birdId,
         userId: userId ?? this.userId,
@@ -127,8 +127,8 @@ class BirdModel {
         // dam: dam ?? this.dam,
       );
 
-  factory BirdModel.fromJson(Map<String, dynamic> json) {
-    return BirdModel(
+  factory Bird.fromJson(Map<String, dynamic> json) {
+    return Bird(
       id: json['id'] as int,
       birdId: json['bird_id'] as String,
       userId: json['user_id'] as String,

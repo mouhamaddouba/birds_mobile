@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/l10n/localizations/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../global_widgets/app_button_widget.dart';
@@ -33,6 +34,10 @@ extension ContextExtensions on BuildContext {
   Color get textColorForSplashAndAuthPages => Theme.of(
         this,
       ).colorScheme.primary;
+
+  AppLocalizations get localization => AppLocalizations.of(
+        this,
+      );
 
   void openDrawer() => Scaffold.of(
         this,

@@ -1,3 +1,15 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+  "hatchYear": "Hatch Year",
+  "ringNumber": "Ring Number",
+  "sex": "Sex",
+  "color": "Color",
+  "status": "Status",
+  "sire": "Sire",
+  "dam": "Dam",
+  "remarks": "Remarks",
+  "markings": "Markings",
+  "birdImages": "Bird Images",
+  "typeHere": "Type here",
+  "notes": "Notes"
 }

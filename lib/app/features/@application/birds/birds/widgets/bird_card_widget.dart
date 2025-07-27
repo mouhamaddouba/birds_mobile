@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
@@ -64,6 +65,19 @@ class BirdCardWidget extends HookConsumerWidget {
               withEdit: true,
               withDelete: true,
               onDelete: () {
+                final controller = ref.read(birdsControllerProvider.notifier);
+                controller.delete(
+                  id: bird.id,
+                  onFailure: (
+                    message,
+                    dialogTypeEnum,
+                  ) async {
+                    context.showAlertDialog(
+                      message: message,
+                      dialogTypeEnum: dialogTypeEnum,
+                    );
+                  },
+                );
                 context.pop();
               },
               onEdit: () {

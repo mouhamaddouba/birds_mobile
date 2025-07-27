@@ -32,7 +32,7 @@ class BirdUpsertButtonView extends HookConsumerWidget {
 
           // Submit
           AppButtonWidget(
-            text: 'حفظ'.hardcoded,
+              text: 'حفظ'.hardcoded,
             isGradient: false,
             color: AppColors.red05,
             onPressed: () {
