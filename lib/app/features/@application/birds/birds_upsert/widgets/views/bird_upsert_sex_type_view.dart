@@ -3,7 +3,6 @@ import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart';
@@ -20,6 +19,12 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
+
     final isLoading = ref.watch(
       birdUpsertControllerProvider.select(
         (value) => value.isLoading,
@@ -38,7 +43,7 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
         children: [
           // Parentage (Optional)
           AppLabelValueWidget(
-            label: 'النسب (اختياري)'.hardcoded,
+            label: context.localization.lineageOptional,
             isRequired: false,
             labelTextColor: AppColors.black06,
           ),
@@ -53,10 +58,10 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
               // Name
               Expanded(
                 child: AppLabelValueWidget(
-                  label: 'رقم الحلقة للذكر'.hardcoded,
+                  label: context.localization.hexRingNumber,
                   isRequired: true,
                   valueWidget: AppTextFieldWidget(
-                    text: ' product.name',
+                    text: '',
                     fontSize: AppDimensions.fontSize16,
                     hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
@@ -72,10 +77,10 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
               // Code
               Expanded(
                 child: AppLabelValueWidget(
-                  label: 'سن الذكر'.hardcoded,
+                  label: context.localization.hexRingNumber,
                   isRequired: true,
                   valueWidget: AppTextFieldWidget(
-                    text: 'product.code',
+                    text: '',
                     fontSize: AppDimensions.fontSize16,
                     hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
@@ -95,10 +100,10 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
               // Name
               Expanded(
                 child: AppLabelValueWidget(
-                  label: 'رقم الحلقة للأنثى'.hardcoded,
+                  label: context.localization.cockRingNumber,
                   isRequired: true,
                   valueWidget: AppTextFieldWidget(
-                    text: ' product.name',
+                    text: '',
                     fontSize: AppDimensions.fontSize16,
                     hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,
@@ -114,10 +119,10 @@ class BirdUpsertSexTypeView extends HookConsumerWidget {
               // Code
               Expanded(
                 child: AppLabelValueWidget(
-                  label: 'سن الأنثى'.hardcoded,
+                  label: context.localization.hexRingNumber,
                   isRequired: true,
                   valueWidget: AppTextFieldWidget(
-                    text: 'product.code',
+                    text: '',
                     fontSize: AppDimensions.fontSize16,
                     hintText: context.localization.typeHere,
                     textInputAction: TextInputAction.next,

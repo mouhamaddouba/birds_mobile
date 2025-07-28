@@ -7,7 +7,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 
 class BirdUpsertColorView extends HookConsumerWidget {
-
   const BirdUpsertColorView({
     super.key,
   });
@@ -24,7 +23,7 @@ class BirdUpsertColorView extends HookConsumerWidget {
     );
 
     return AppLabelValueWidget(
-      label: context.localization.color,
+      label: context.localization.chooseAColor,
       isRequired: true,
       valueWidget: ColorDropDownWidget(
         color: color,

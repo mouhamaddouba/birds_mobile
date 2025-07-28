@@ -43,4 +43,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notes => 'الملاحظات';
+
+  @override
+  String get hex => 'ذكر';
+
+  @override
+  String get cock => 'أنثى';
+
+  @override
+  String get lineageOptional => 'النسب (اختياري)';
+
+  @override
+  String get hexRingNumber => 'رقم الحلقة للذكر';
+
+  @override
+  String get hexAge => 'سن الذكر';
+
+  @override
+  String get cockRingNumber => 'رقم الحلقة للأنثى';
+
+  @override
+  String get cookAge => 'سن الأنثى';
+
+  @override
+  String get healthy => 'صحيح';
+
+  @override
+  String get sick => 'مريض';
+
+  @override
+  String get dead => 'ميت';
+
+  @override
+  String get sold => 'مباع';
+
+  @override
+  String get theTrademark => 'العلامة المميزة';
+
+  @override
+  String get chooseAColor => 'اختر اللون';
 }

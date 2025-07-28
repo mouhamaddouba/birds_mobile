@@ -11,5 +11,18 @@
   "markings": "Markings",
   "birdImages": "Bird Images",
   "typeHere": "Type here",
-  "notes": "Notes"
+  "notes": "Notes",
+  "hex": "Hex",
+  "cock": "Cock",
+  "lineageOptional": "Lineage (optional)",
+  "hexRingNumber": "Hex ring number",
+  "hexAge": "Hex age",
+  "cockRingNumber": "Cock ring number",
+  "cookAge": "Cook age",
+  "healthy": "Healthy",
+  "sick": "Sick",
+  "dead": "Dead",
+  "sold": "Sold",
+  "theTrademark": "The trademark",
+  "chooseAColor": "Choose a color"
 }

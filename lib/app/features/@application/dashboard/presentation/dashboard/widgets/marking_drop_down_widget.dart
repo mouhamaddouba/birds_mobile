@@ -10,6 +10,11 @@ import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../core/storage/app_storage.dart';
+import '../../../../../../core/storage/app_storage_provider.dart';
+import '../../../../birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
+
 class MarkingDropDownWidget extends HookConsumerWidget {
   final MarkingModel? marking;
   final void Function(
@@ -27,22 +32,11 @@ class MarkingDropDownWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final itemState = useState<MarkingModel?>(
-      marking,
-    );
-
-    useEffect(
-      () {
-        if (marking?.id != itemState.value?.id) {
-          itemState.value = marking;
-        }
-
-        return null;
-      },
-      [
-        marking,
-      ],
-    );
+    var bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
 
     final items = ref.watch(
       dashboardControllerProvider.select(
@@ -50,23 +44,70 @@ class MarkingDropDownWidget extends HookConsumerWidget {
       ),
     );
 
+    final isEditingMode = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    final id = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.id,
+      ),
+    );
+
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
+    final markingSelect = MarkingModel.fromKey(
+      items,
+      bird.markings
+          .map(
+            (e) => e.id,
+          )
+          .toList(),
+    );
+
+    final itemState = useState<MarkingModel?>(null);
+
+    if (id != null && isEditingMode == false) {
+      return AppTextWidget(
+        markingSelect
+            .map(
+              (e) => e.name[locale],
+            )
+            .join(
+              ' , ',
+            ),
+        withBackground: true,
+      );
+    }
     return AppLabelValueWidget(
       label: ''.hardcoded,
       valueWidget: AppDropDownWidget<MarkingModel>(
-        value: marking,
+        value: itemState.value,
+        isEnabled: isEditingMode,
         items: items,
         builder: (
           BuildContext context,
           int index,
         ) {
           return AppTextWidget(
-            items[index].name['ar'] ?? '',
+            items[index].name[locale] ?? '',
             withBackground: true,
             backgroundVerticalPadding: AppDimensions.marginOrPadding10,
           );
         },
         selectedItem: AppTextWidget(
-          itemState.value?.name['ar'] ?? '',
+          itemState.value?.name[locale] ?? '',
           withBackground: true,
           suffix: AppIconWidget(
             iconData: Icons.arrow_drop_down_rounded,
@@ -80,6 +121,22 @@ class MarkingDropDownWidget extends HookConsumerWidget {
           onChange.call(
             value,
           );
+
+          bird = ref
+              .read(
+                birdUpsertControllerProvider,
+              )
+              .bird;
+
+          final controller = ref.read(
+            birdUpsertControllerProvider.notifier,
+          );
+
+          // controller.updateBird(
+          //   value: bird.copyWith(
+          //     markings: [value],
+          //   ),
+          // );
         },
       ),
     );

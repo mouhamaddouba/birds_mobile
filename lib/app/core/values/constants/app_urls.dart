@@ -16,6 +16,13 @@ abstract class AppUrls {
   static String get forgotPassword => 'auth/forgotPassword';
 
   /// Region Birds
+
+  static String birdsGet(
+    int? id,
+  ) =>
+      'birds/get?'
+      '${id != null ? 'id=$id' : ''}';
+
   static String birdsGetAll(
     int? perPage,
     String? search,

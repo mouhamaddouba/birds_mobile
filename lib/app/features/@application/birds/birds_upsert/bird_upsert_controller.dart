@@ -1,9 +1,9 @@
 import 'dart:io';
-
 import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
 import 'package:bird_matching_app/app/core/network_response/network_response.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
 import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
@@ -55,13 +55,87 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
   ///region Events
 
   void afterViewReady({
+    required int? id,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
     state = state.copyWith(
-      isLoading: false,
+      isLoading: id == null ? false : true,
+      isEditingMode: id != null ? false : true,
+      id: id,
+    );
+
+    if (id != null) {
+      get(
+        onFailure: onFailure,
+      );
+    }
+  }
+
+  Future<void> get({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.birdsGet(
+        state.id,
+      ),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<Bird>(
+          data,
+          Bird.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          bird: networkResponse.data,
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
     );
   }
 
@@ -102,7 +176,21 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           )
           .token,
       data: FormData.fromMap(
-        {},
+        {
+          'hatch_year': state.bird.hatchYear,
+          'ring_number': state.bird.ringNumber,
+          'sex': state.bird.sex,
+          'color_id': state.bird.colorId,
+          'status': state.bird.status,
+          'remarks': state.bird.remarks,
+          // 'markings[]': state.bird.markings,
+          // 'images[] ': null,
+          'primary_image': state.bird.primaryImage,
+          'sire_id': state.bird.sireId,
+          'dam_id': state.bird.damId,
+          'is_foster': state.bird.isFoster,
+          'cage_number': state.bird.cageNumber,
+        },
       ),
       onSuccess: (
         dynamic data,
@@ -181,6 +269,20 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
         //     ),
         // ],
         );
+  }
+
+  void updateBird({
+    required Bird value,
+  }) {
+    state = state.copyWith(
+      bird: value,
+    );
+  }
+
+  void toggleIsEditingMode() {
+    state = state.copyWith(
+      isEditingMode: !state.isEditingMode,
+    );
   }
 
   ///endregion Events

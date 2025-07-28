@@ -166,6 +166,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get notes;
+
+  /// No description provided for @hex.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex'**
+  String get hex;
+
+  /// No description provided for @cock.
+  ///
+  /// In en, this message translates to:
+  /// **'Cock'**
+  String get cock;
+
+  /// No description provided for @lineageOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineage (optional)'**
+  String get lineageOptional;
+
+  /// No description provided for @hexRingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex ring number'**
+  String get hexRingNumber;
+
+  /// No description provided for @hexAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex age'**
+  String get hexAge;
+
+  /// No description provided for @cockRingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Cock ring number'**
+  String get cockRingNumber;
+
+  /// No description provided for @cookAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook age'**
+  String get cookAge;
+
+  /// No description provided for @healthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get healthy;
+
+  /// No description provided for @sick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get sick;
+
+  /// No description provided for @dead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead'**
+  String get dead;
+
+  /// No description provided for @sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get sold;
+
+  /// No description provided for @theTrademark.
+  ///
+  /// In en, this message translates to:
+  /// **'The trademark'**
+  String get theTrademark;
+
+  /// No description provided for @chooseAColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a color'**
+  String get chooseAColor;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

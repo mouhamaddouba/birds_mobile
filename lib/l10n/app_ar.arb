@@ -11,5 +11,18 @@
   "markings": "علامات مميزة",
   "birdImages": "صور الطائر",
   "typeHere": "أكتب هنا",
-  "notes": "الملاحظات"
+  "notes": "الملاحظات",
+  "hex": "ذكر",
+  "cock": "أنثى",
+  "lineageOptional": "النسب (اختياري)",
+  "hexRingNumber": "رقم الحلقة للذكر",
+  "hexAge": "سن الذكر",
+  "cockRingNumber": "رقم الحلقة للأنثى",
+  "cookAge": "سن الأنثى",
+  "healthy": "صحيح",
+  "sick": "مريض",
+  "dead": "ميت",
+  "sold": "مباع",
+  "theTrademark": "العلامة المميزة",
+  "chooseAColor": "اختر اللون"
 }

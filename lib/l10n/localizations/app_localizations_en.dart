@@ -43,4 +43,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notes => 'Notes';
+
+  @override
+  String get hex => 'Hex';
+
+  @override
+  String get cock => 'Cock';
+
+  @override
+  String get lineageOptional => 'Lineage (optional)';
+
+  @override
+  String get hexRingNumber => 'Hex ring number';
+
+  @override
+  String get hexAge => 'Hex age';
+
+  @override
+  String get cockRingNumber => 'Cock ring number';
+
+  @override
+  String get cookAge => 'Cook age';
+
+  @override
+  String get healthy => 'Healthy';
+
+  @override
+  String get sick => 'Sick';
+
+  @override
+  String get dead => 'Dead';
+
+  @override
+  String get sold => 'Sold';
+
+  @override
+  String get theTrademark => 'The trademark';
+
+  @override
+  String get chooseAColor => 'Choose a color';
 }

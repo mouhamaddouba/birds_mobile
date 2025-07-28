@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 class MarkingModel {
   final int id;
   final Map<String, String> name;
@@ -47,4 +49,14 @@ class MarkingModel {
         'created_at': createdAt,
         'updated_at': updatedAt,
       };
+
+  static List<MarkingModel> fromKey(
+    List<MarkingModel> markings,
+    List<int> ids,
+  ) =>
+      markings
+          .where(
+            (element) => ids.contains(element.id),
+          )
+          .toList();
 }

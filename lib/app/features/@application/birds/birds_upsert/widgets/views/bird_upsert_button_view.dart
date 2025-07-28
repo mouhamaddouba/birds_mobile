@@ -28,6 +28,7 @@ class BirdUpsertButtonView extends HookConsumerWidget {
           // Space
           Gap(
             AppDimensions.marginOrPadding36,
+
           ),
 
           // Submit
@@ -36,6 +37,15 @@ class BirdUpsertButtonView extends HookConsumerWidget {
             isGradient: false,
             color: AppColors.red05,
             onPressed: () {
+
+
+              final   bird = ref
+                  .read(
+                birdUpsertControllerProvider,
+              )
+                  .bird;
+
+
               final controller = ref.read(
                 birdUpsertControllerProvider.notifier,
               );
@@ -56,6 +66,11 @@ class BirdUpsertButtonView extends HookConsumerWidget {
                         // dashboardController.updateCurrentPageKey(
                         //   value: DashboardPageEnum.home.key,
                         // );
+
+
+
+
+
                       });
                 },
                 onFailure: (

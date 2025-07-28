@@ -81,7 +81,9 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
               color: AppColors.white01,
             ),
             onPressed: () {
-              context.listBirdsToUpsertBird();
+              context.listBirdsToUpsertBird(
+                id: null,
+              );
             },
           ),
         ),

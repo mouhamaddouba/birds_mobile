@@ -74,4 +74,5 @@ abstract class AppRouterKeys {
   static const parentId = 'parentId';
   static const parentName = 'parentName';
   static const store = 'store';
+  static const id = 'id';
 }

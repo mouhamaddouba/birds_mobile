@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
@@ -17,7 +18,7 @@ class BirdsColorView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return AppLabelValueWidget(
-      label: 'اختر اللون'.hardcoded,
+      label: context.localization.chooseAColor,
       valueWidget: ColorDropDownWidget(
         color: null,
         onChange: (

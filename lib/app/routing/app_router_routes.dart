@@ -12,6 +12,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
 import '../features/@application/splash/presentation/splash/splash_page.dart';
+import '../global_widgets/app_error_widget.dart';
+import 'app_router_keys.dart';
 
 part 'app_router_enum.dart';
 
@@ -97,7 +99,19 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return BirdUpsertPage();
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final id = extra[AppRouterKeys.id] as int?;
+
+          return BirdUpsertPage(
+            id: id,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
       },
     ),
 

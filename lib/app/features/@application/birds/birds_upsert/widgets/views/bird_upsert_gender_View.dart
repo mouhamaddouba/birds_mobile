@@ -1,0 +1,97 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:bird_matching_app/app/features/@application/birds/core/enum/gender_enum.dart';
+import 'package:bird_matching_app/app/global_widgets/app_drop_down_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+
+import '../../providers/bird_upsert_controller_provider.dart';
+import '../../providers/bird_upsert_gender_translation_provider.dart';
+
+class BirdUpsertGenderView extends HookConsumerWidget {
+  const BirdUpsertGenderView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final isEditingMode = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    var bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
+
+    final genderState = useState<GenderEnum?>(
+      GenderEnum.fromKey(
+        bird.sex,
+      ),
+    );
+
+    return AppLabelValueWidget(
+      label: context.localization.sex,
+      valueWidget: AppDropDownWidget<GenderEnum>(
+        value: GenderEnum.hex,
+        items: GenderEnum.types,
+        isEnabled: isEditingMode,
+        builder: (
+          BuildContext context,
+          int index,
+        ) {
+          return AppTextWidget(
+            ref.watch(
+              birdUpsertGenderTranslationProvider(
+                GenderEnum.values[index].key,
+              ),
+            ),
+            withBackground: true,
+            backgroundVerticalPadding: AppDimensions.marginOrPadding10,
+          );
+        },
+        selectedItem: AppTextWidget(
+          ref.watch(
+            birdUpsertGenderTranslationProvider(
+              genderState.value!.key,
+            ),
+          ),
+          withBackground: true,
+          suffix: AppIconWidget(
+            iconData: Icons.arrow_drop_down_rounded,
+          ),
+        ),
+        onChanged: (
+          GenderEnum? value,
+        ) {
+          genderState.value = value;
+
+          bird = ref
+              .read(
+                birdUpsertControllerProvider,
+              )
+              .bird;
+          final controller = ref.read(
+            birdUpsertControllerProvider.notifier,
+          );
+
+          controller.updateBird(
+            value: bird.copyWith(
+              sex: value?.key,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

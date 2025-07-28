@@ -6,6 +6,7 @@ import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/routing/birds_routing.dart';
 import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_bordered_container_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
@@ -56,6 +57,11 @@ class BirdCardWidget extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppRippleWidget(
+      onTap: () {
+        context.listBirdsToUpsertBird(
+          id: bird.id,
+        );
+      },
       onLongPress: () async {
         showModalBottomSheet(
           context: context,

@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/widgets/marking_drop_down_widget.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
     );
 
     return AppLabelValueWidget(
-      label: 'العلامة المميزة'.hardcoded,
+      label: context.localization.theTrademark,
       isRequired: true,
       valueWidget: MarkingDropDownWidget(
         marking: marking,

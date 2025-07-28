@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 class ColorModel {
   final int id;
   final Map<String, String> name;
@@ -35,4 +37,13 @@ class ColorModel {
         'name': name,
         'is_active': isActive,
       };
+
+  factory ColorModel.fromKey(
+    List<ColorModel> colors,
+    int id,
+  ) =>
+      colors.firstWhereOrNull(
+        (element) => element.id == id,
+      ) ??
+      ColorModel.defaultObj();
 }
