@@ -67,6 +67,7 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
         dashboardController.toFirsPage();
       },
       child: AppBasePage(
+        withHorizontalPadding: false,
         appBar: BirdsAppBarView(
           titleAppBar: 'إدارة الطيور',
         ),

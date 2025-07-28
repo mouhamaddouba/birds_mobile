@@ -32,5 +32,6 @@
   "articles": "مقالات ",
   "articleDetails": "تفاصيل المقال",
   "save": "حفظ",
-  "isFoster": "هل هو حاضن"
+  "isFoster": "هل هو حاضن",
+  "noFound": "لايوجد"
 }

@@ -32,5 +32,6 @@
   "articles": "Articles",
   "articleDetails": "Article details",
   "save": "Save",
-  "isFoster": "Is foster"
+  "isFoster": "Is foster",
+  "noFound": "No found"
 }

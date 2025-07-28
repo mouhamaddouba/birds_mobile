@@ -3,9 +3,7 @@ import 'package:bird_matching_app/app/features/@application/dashboard/presentati
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/widgets/marking_drop_down_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
-
 import '../../providers/bird_upsert_controller_provider.dart';
 
 class BirdUpsertMarkingView extends HookConsumerWidget {

@@ -106,4 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get isFoster => 'Is foster';
+
+  @override
+  String get noFound => 'No found';
 }

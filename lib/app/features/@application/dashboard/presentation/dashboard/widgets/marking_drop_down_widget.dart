@@ -79,73 +79,67 @@ class MarkingDropDownWidget extends HookConsumerWidget {
     final itemState = useState<MarkingModel?>(null);
 
     if (id != null && isEditingMode == false) {
-      return Row(
-        children: [
-          AppTextWidget(
-            markingSelect
-                .map(
-                  (e) => e.name[locale],
-                )
-                .join(
-                  ' , ',
-                ),
-            withBackground: true,
-            isExpanded: true,
-          ),
-        ],
+      return AppTextWidget(
+        markingSelect
+            .map(
+              (e) => e.name[locale],
+            )
+            .join(
+              ' , ',
+            ),
+        isCenterVertical: false,
+        withBackground: true,
       );
     }
-    return AppLabelValueWidget(
-      label: ''.hardcoded,
-      valueWidget: AppDropDownWidget<MarkingModel>(
-        value: itemState.value,
-        isEnabled: isEditingMode,
-        items: items,
-        builder: (
-          BuildContext context,
-          int index,
-        ) {
-          return AppTextWidget(
-            items[index].name[locale] ?? '',
-            withBackground: true,
-            backgroundVerticalPadding: AppDimensions.marginOrPadding10,
-          );
-        },
-        selectedItem: AppTextWidget(
-          itemState.value?.name[locale] ?? '',
-          textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
+
+    return AppDropDownWidget<MarkingModel>(
+      value: itemState.value,
+      isEnabled: isEditingMode,
+      items: items,
+      builder: (
+        BuildContext context,
+        int index,
+      ) {
+        return AppTextWidget(
+          items[index].name[locale] ?? '',
           withBackground: true,
-          suffix: AppIconWidget(
-            iconData: Icons.arrow_drop_down_rounded,
-            color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
-          ),
+          backgroundVerticalPadding: AppDimensions.marginOrPadding10,
+        );
+      },
+      selectedItem: AppTextWidget(
+        itemState.value?.name[locale] ?? '',
+        textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
+        withBackground: true,
+        suffix: AppIconWidget(
+          iconData: Icons.arrow_drop_down_rounded,
+          color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
         ),
-        onChanged: (
-          MarkingModel? value,
-        ) {
-          itemState.value = value;
-
-          onChange.call(
-            value,
-          );
-
-          bird = ref
-              .read(
-                birdUpsertControllerProvider,
-              )
-              .bird;
-
-          final controller = ref.read(
-            birdUpsertControllerProvider.notifier,
-          );
-
-          // controller.updateBird(
-          //   value: bird.copyWith(
-          //     markings: [value],
-          //   ),
-          // );
-        },
       ),
+      onChanged: (
+        MarkingModel? value,
+      ) {
+        itemState.value = value;
+
+        onChange.call(
+          value,
+        );
+
+        bird = ref
+            .read(
+              birdUpsertControllerProvider,
+            )
+            .bird;
+
+        final controller = ref.read(
+          birdUpsertControllerProvider.notifier,
+        );
+
+        // controller.updateBird(
+        //   value: bird.copyWith(
+        //     markings: [value],
+        //   ),
+        // );
+      },
     );
   }
 }

@@ -292,6 +292,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Is foster'**
   String get isFoster;
+
+  /// No description provided for @noFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No found'**
+  String get noFound;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

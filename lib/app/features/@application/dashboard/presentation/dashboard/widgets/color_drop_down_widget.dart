@@ -69,6 +69,7 @@ class ColorDropDownWidget extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppLabelValueWidget(
+
       valueWidget: AppDropDownWidget<ColorModel>(
         value: itemState.value,
         items: items,

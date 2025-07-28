@@ -20,6 +20,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../global_widgets/app_container_widget.dart';
 import '../providers/birds_controller_provider.dart';
 
 class BirdCardWidget extends HookConsumerWidget {
@@ -68,7 +69,6 @@ class BirdCardWidget extends HookConsumerWidget {
           builder: (context) {
             // widget: const
             return GeneralOperationSheetView(
-              withEdit: true,
               withDelete: true,
               onDelete: () {
                 final controller = ref.read(birdsControllerProvider.notifier);
@@ -86,14 +86,13 @@ class BirdCardWidget extends HookConsumerWidget {
                 );
                 context.pop();
               },
-              onEdit: () {
-                context.pop();
-              },
             );
           },
         );
       },
-      child: AppBorderedContainerWidget(
+      child: AppContainerWidget(
+        padding: EdgeInsets.zero,
+        shadowBottom: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -181,7 +180,7 @@ class BirdCardWidget extends HookConsumerWidget {
 
                         // Color const
                         AppLabelValueWidget(
-                          label: 'اللون:',
+                          label: context.localization.color,
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -202,7 +201,7 @@ class BirdCardWidget extends HookConsumerWidget {
                         Gap(AppDimensions.marginOrPadding10),
 
                         AppLabelValueWidget(
-                          label: 'العلامة',
+                          label: context.localization.markings,
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -211,7 +210,7 @@ class BirdCardWidget extends HookConsumerWidget {
                           valueWidget: Expanded(
                             child: AppTextWidget(
                               bird.markings.isEmpty
-                                  ? 'لايوجد'
+                                  ? context.localization.noFound
                                   : bird.markings
                                       .map(
                                         (e) => e.name[locale],

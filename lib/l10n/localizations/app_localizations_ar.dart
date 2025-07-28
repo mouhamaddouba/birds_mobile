@@ -106,4 +106,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get isFoster => 'هل هو حاضن';
+
+  @override
+  String get noFound => 'لايوجد';
 }

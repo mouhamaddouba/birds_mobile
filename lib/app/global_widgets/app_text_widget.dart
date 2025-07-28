@@ -44,7 +44,6 @@ class AppTextWidget extends StatelessWidget {
   final bool isCenterVertical;
   final bool isExpanded;
   final bool isFlexible;
-
   final bool isAutoSized;
 
   const AppTextWidget(
