@@ -24,5 +24,9 @@
   "dead": "ميت",
   "sold": "مباع",
   "theTrademark": "العلامة المميزة",
-  "chooseAColor": "اختر اللون"
+  "chooseAColor": "اختر اللون",
+  "theBirds": "الطيور",
+  "noMoreData": "لا يوجد مزيد من بيانات",
+  "search": "ابحث",
+  "noDataFound": "لا يوجد بيانات "
 }

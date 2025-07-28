@@ -82,4 +82,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseAColor => 'اختر اللون';
+
+  @override
+  String get theBirds => 'الطيور';
+
+  @override
+  String get noMoreData => 'لا يوجد مزيد من بيانات';
+
+  @override
+  String get search => 'ابحث';
+
+  @override
+  String get noDataFound => 'لا يوجد بيانات ';
 }

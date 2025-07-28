@@ -244,6 +244,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a color'**
   String get chooseAColor;
+
+  /// No description provided for @theBirds.
+  ///
+  /// In en, this message translates to:
+  /// **'The birds'**
+  String get theBirds;
+
+  /// No description provided for @noMoreData.
+  ///
+  /// In en, this message translates to:
+  /// **'No more data'**
+  String get noMoreData;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @noDataFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No data found'**
+  String get noDataFound;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

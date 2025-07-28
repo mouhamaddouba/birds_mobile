@@ -24,5 +24,9 @@
   "dead": "Dead",
   "sold": "Sold",
   "theTrademark": "The trademark",
-  "chooseAColor": "Choose a color"
+  "chooseAColor": "Choose a color",
+  "theBirds": "The birds",
+  "noMoreData": "No more data",
+  "search": "Search",
+  "noDataFound": "No data found"
 }

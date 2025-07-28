@@ -1,0 +1,65 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/core/values/app_colors.dart';
+import 'package:bird_matching_app/app/features/@application/birds/core/enum/gender_enum.dart';
+import 'package:bird_matching_app/app/global_widgets/app_button_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+
+import '../../../birds_sheet/widgets/choose_birds_widget.dart';
+import '../../providers/bird_upsert_controller_provider.dart';
+
+class BirdUpsertSireView extends HookConsumerWidget {
+  const BirdUpsertSireView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final isEditingMode = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    var bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
+
+    return AppLabelValueWidget(
+      label: context.localization.sire,
+      valueWidget: ChooseBirdsWidget(
+        bird: bird,
+        sex: GenderEnum.hex.key,
+        isEnabled: isEditingMode,
+        onChanged: (bird) {
+          bird = ref
+              .read(
+                birdUpsertControllerProvider,
+              )
+              .bird;
+
+          final controller = ref.read(
+            birdUpsertControllerProvider.notifier,
+          );
+          controller.updateBird(
+            value: bird.copyWith(
+              sireId: bird.sireId,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

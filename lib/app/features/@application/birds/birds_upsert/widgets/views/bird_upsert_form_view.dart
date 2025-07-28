@@ -7,10 +7,12 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
+import 'bird_upsert_dam_view.dart';
 import 'bird_upsert_gender_View.dart';
 import 'bird_upsert_notes_view.dart';
 import 'bird_upsert_rain_number_view.dart';
 import 'bird_upsert_sex_type_view.dart';
+import 'bird_upsert_sire_view.dart';
 
 class BirdUpsertFormView extends HookConsumerWidget {
   const BirdUpsertFormView({
@@ -63,7 +65,6 @@ class BirdUpsertFormView extends HookConsumerWidget {
             AppDimensions.marginOrPadding20,
           ),
 
-
           // HealthStatus
           BirdUpsertHealthStatusView(),
 
@@ -88,6 +89,22 @@ class BirdUpsertFormView extends HookConsumerWidget {
             AppDimensions.marginOrPadding10,
           ),
 
+          // Sire
+          BirdUpsertSireView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Dam
+          BirdUpsertDamView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
           // Notes
           BirdUpsertNotesView(),
 
@@ -100,4 +117,3 @@ class BirdUpsertFormView extends HookConsumerWidget {
     );
   }
 }
-

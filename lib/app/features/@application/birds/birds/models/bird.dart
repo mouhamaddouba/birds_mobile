@@ -20,6 +20,7 @@ class Bird {
   final List<Marking> markings;
   final PrimaryImage? primaryImage;
   final Color color;
+
   // final Bird? sire;
   // final Bird? dam;
 
@@ -129,12 +130,12 @@ class Bird {
 
   factory Bird.fromJson(Map<String, dynamic> json) {
     return Bird(
-      id: json['id'] as int,
+      id: int.parse(json['id'].toString()),
       birdId: json['bird_id'] as String,
       userId: json['user_id'] as String,
-      sireId: json['sire_id'] as int?,
-      damId: json['dam_id'] as int?,
-      colorId: json['color_id'] as int,
+      sireId: json['sire_id'] == null ? null : int.parse(json['sire_id'].toString()),
+      damId: json['dam_id'] == null ? null : int.parse(json['dam_id'].toString()),
+      colorId: json['color_id'] == null ? 0 : int.parse(json['color_id'].toString()),
       hatchYear: json['hatch_year'] as int,
       ringNumber: json['ring_number'] as String,
       sex: json['sex'] as String,

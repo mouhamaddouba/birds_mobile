@@ -82,4 +82,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseAColor => 'Choose a color';
+
+  @override
+  String get theBirds => 'The birds';
+
+  @override
+  String get noMoreData => 'No more data';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get noDataFound => 'No data found';
 }
