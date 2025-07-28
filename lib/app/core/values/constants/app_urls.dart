@@ -56,6 +56,29 @@ abstract class AppUrls {
       '${id != null ? 'id=$id' : ''}';
 
   ///region Birds
+
+  /// region Categories
+  static String categoriesGetAll() => 'info/categories/getAll';
+
+  /// endregion Categories
+
+  /// region Articles
+  static String articlesGetAll({
+    int? perPage,
+    int? categoryId,
+  }) =>
+      'info/articles/getAll?'
+      '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${categoryId != null ? '&category_id=$categoryId' : ''}';
+
+  static String articlesGet({
+    int? idOrSlug,
+  }) =>
+      'info/articles/get?'
+      '${idOrSlug != null ? '&id_or_slug=$idOrSlug' : ''}';
+
+  /// endregion Articles
+
   static String get colors => 'birds/colors/getAll';
 
   static String get markings => 'birds/markings/getAll';

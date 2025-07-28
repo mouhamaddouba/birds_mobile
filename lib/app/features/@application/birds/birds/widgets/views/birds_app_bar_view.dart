@@ -47,19 +47,12 @@ class BirdsAppBarView extends StatelessWidget {
                 ),
               ],
             ),
-
-            /// Filter
-            AppIconWidget(
-              iconData: Icons.filter_list,
-              color: AppColors.gray01,
-              onTap: () {},
-            ),
           ],
         ),
 
         /// space gap
         Gap(
-          AppDimensions.height20,
+          AppDimensions.height10,
         ),
 
         /// Search field

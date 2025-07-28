@@ -21,8 +21,8 @@ class Bird {
   final PrimaryImage? primaryImage;
   final Color color;
 
-  // final Bird? sire;
-  // final Bird? dam;
+  final Bird? sire;
+  final Bird? dam;
 
   Bird({
     required this.id,
@@ -46,8 +46,8 @@ class Bird {
     required this.markings,
     this.primaryImage,
     required this.color,
-    // this.sire,
-    // this.dam,
+    this.sire,
+    this.dam,
   });
 
   Bird.defaultObj()
@@ -64,7 +64,7 @@ class Bird {
           status: '',
           remarks: null,
           isFoster: false,
-          cageNumber: null,
+          cageNumber: '0',
           maleRingNumber: null,
           henRingNumber: null,
           createdAt: '',
@@ -73,8 +73,8 @@ class Bird {
           markings: [],
           primaryImage: null,
           color: Color.defaultObj(),
-          // sire: null,
-          // dam: null,
+          sire: null,
+          dam: null,
         );
 
   Bird copyWith({
@@ -124,8 +124,8 @@ class Bird {
         markings: markings ?? this.markings,
         primaryImage: primaryImage ?? this.primaryImage,
         color: color ?? this.color,
-        // sire: sire ?? this.sire,
-        // dam: dam ?? this.dam,
+        sire: sire ?? this.sire,
+        dam: dam ?? this.dam,
       );
 
   factory Bird.fromJson(Map<String, dynamic> json) {
@@ -151,8 +151,8 @@ class Bird {
       markings: (json['markings'] as List<dynamic>?)?.map((e) => Marking.fromJson(e as Map<String, dynamic>)).toList() ?? [],
       primaryImage: json['primary_image'] != null ? PrimaryImage.fromJson(json['primary_image'] as Map<String, dynamic>) : null,
       color: Color.fromJson(json['color'] as Map<String, dynamic>),
-      // sire: json['sire'] != null ? BirdModel.fromJson(json['sire'] as Map<String, dynamic>) : null,
-      // dam: json['dam'] != null ? BirdModel.fromJson(json['dam'] as Map<String, dynamic>) : null,
+      sire: json['sire'] != null ? Bird.fromJson(json['sire'] as Map<String, dynamic>) : null,
+      dam: json['dam'] != null ? Bird.fromJson(json['dam'] as Map<String, dynamic>) : null,
     );
   }
 
@@ -178,8 +178,8 @@ class Bird {
         'markings': markings.map((e) => e.toJson()).toList(),
         'primary_image': primaryImage?.toJson(),
         'color': color.toJson(),
-        // 'sire': sire?.toJson(),
-        // 'dam': dam?.toJson(),
+        'sire': sire?.toJson(),
+        'dam': dam?.toJson(),
       };
 }
 

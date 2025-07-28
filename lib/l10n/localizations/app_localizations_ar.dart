@@ -94,4 +94,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDataFound => 'لا يوجد بيانات ';
+
+  @override
+  String get articles => 'مقالات ';
 }
