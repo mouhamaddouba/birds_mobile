@@ -43,7 +43,7 @@ class BirdUpsertGenderView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.sex,
       valueWidget: AppDropDownWidget<GenderEnum>(
-        value: GenderEnum.hex,
+        value: GenderEnum.hen,
         items: GenderEnum.types,
         isEnabled: isEditingMode,
         builder: (
@@ -66,9 +66,11 @@ class BirdUpsertGenderView extends HookConsumerWidget {
               genderState.value!.key,
             ),
           ),
+          textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           withBackground: true,
           suffix: AppIconWidget(
             iconData: Icons.arrow_drop_down_rounded,
+            color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           ),
         ),
         onChanged: (

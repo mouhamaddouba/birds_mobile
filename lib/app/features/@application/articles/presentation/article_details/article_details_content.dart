@@ -37,7 +37,7 @@ class ArticleDetailsContent extends ConsumerWidget {
 
           // Space
           Gap(
-            AppDimensions.marginOrPadding10,
+            AppDimensions.marginOrPadding20,
           ),
           // Info
           ArticleDetailsInfoView(),

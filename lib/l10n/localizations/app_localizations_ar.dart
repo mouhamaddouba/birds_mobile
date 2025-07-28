@@ -45,7 +45,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notes => 'الملاحظات';
 
   @override
-  String get hex => 'ذكر';
+  String get hen => 'ذكر';
 
   @override
   String get cock => 'أنثى';
@@ -100,4 +100,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get articleDetails => 'تفاصيل المقال';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get isFoster => 'هل هو حاضن';
 }

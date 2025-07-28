@@ -86,6 +86,33 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
           Category.fromJson,
         );
 
+        List<CategoryViewModel>? newViewModel = [];
+
+        newViewModel = networkResponse.dataList
+            ?.mapIndexed(
+              (index, element) => CategoryViewModel(
+                data: element,
+                isSelected: false,
+              ),
+            )
+            .toList();
+
+        newViewModel?.insert(
+            0,
+            CategoryViewModel(
+              data: Category(
+                id: 0,
+                name: {'ar': 'الكل', 'en': 'All'},
+                slug: '',
+                description: {},
+                articlesCount: '',
+                publishedArticlesCount: '',
+                createdAt: '',
+                updatedAt: '',
+              ),
+              isSelected: true,
+            ));
+
         if (!networkResponse.isSuccess) {
           state = state.copyWith(
             isLoading: false,
@@ -101,14 +128,7 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          categoriesViewModels: networkResponse.dataList
-              ?.mapIndexed(
-                (index, element) => CategoryViewModel(
-                  data: element,
-                  isSelected: index == 0 ? true : false,
-                ),
-              )
-              .toList(),
+          categoriesViewModels: newViewModel,
           categorySelect: state.categoriesViewModels
               ?.firstWhereOrNull(
                 (element) => element.isSelected == true,

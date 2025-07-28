@@ -10,7 +10,7 @@ final birdUpsertGenderTranslationProvider = Provider.family.autoDispose<String, 
     );
 
     final words = {
-      GenderEnum.hex.key: localization.hex,
+      GenderEnum.hen.key: localization.hen,
       GenderEnum.cock.key: localization.cock,
     };
 

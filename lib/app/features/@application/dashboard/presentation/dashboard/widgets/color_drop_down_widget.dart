@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
@@ -84,9 +85,11 @@ class ColorDropDownWidget extends HookConsumerWidget {
         },
         selectedItem: AppTextWidget(
           itemState.value?.name[locale] ?? '',
+          textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           withBackground: true,
           suffix: AppIconWidget(
             iconData: Icons.arrow_drop_down_rounded,
+            color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           ),
         ),
         onChanged: (

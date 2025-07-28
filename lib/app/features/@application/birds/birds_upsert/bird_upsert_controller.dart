@@ -161,9 +161,9 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
 
     ref.showLoading();
 
-    // state = state.copyWith(
-    //   isLoading: true,
-    // );
+    state = state.copyWith(
+      isLoading: true,
+    );
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -177,18 +177,19 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           .token,
       data: FormData.fromMap(
         {
-          'hatch_year': state.bird.hatchYear,
+          'id': state.id,
+          'hatch_year': 'state.bird.hatchYear',
           'ring_number': state.bird.ringNumber,
           'sex': state.bird.sex,
           'color_id': state.bird.colorId,
           'status': state.bird.status,
           'remarks': state.bird.remarks,
           'markings[]': state.bird.markings,
-          'images[] ': null,
+          'images[] ': [],
           'primary_image': state.bird.primaryImage,
           'sire_id': state.bird.sireId,
           'dam_id': state.bird.damId,
-          'is_foster': state.bird.isFoster,
+          'is_foster': state.bird.isFoster == true ? 1 : 0,
           'cage_number': state.bird.cageNumber,
         },
       ),

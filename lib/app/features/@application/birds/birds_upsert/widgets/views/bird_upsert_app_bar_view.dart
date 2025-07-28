@@ -23,6 +23,12 @@ class BirdUpsertAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
     return Row(
       children: [
         Expanded(
@@ -51,7 +57,7 @@ class BirdUpsertAppBarView extends ConsumerWidget {
           ),
         ),
         AppIconWidget(
-          iconData: Icons.edit,
+          iconData: isEditingMode ? Icons.edit_off_rounded : Icons.edit,
           color: context.theme.colorScheme.primary,
           onTap: () {
             final controller = ref.read(

@@ -9,9 +9,9 @@ import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
 import 'bird_upsert_dam_view.dart';
 import 'bird_upsert_gender_View.dart';
+import 'bird_upsert_is_foster_view.dart';
 import 'bird_upsert_notes_view.dart';
 import 'bird_upsert_rain_number_view.dart';
-import 'bird_upsert_sex_type_view.dart';
 import 'bird_upsert_sire_view.dart';
 
 class BirdUpsertFormView extends HookConsumerWidget {
@@ -107,6 +107,14 @@ class BirdUpsertFormView extends HookConsumerWidget {
 
           // Notes
           BirdUpsertNotesView(),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding20,
+          ),
+
+          // Is foster
+          BirdUpsertIsFosterView(),
 
           // Space
           Gap(

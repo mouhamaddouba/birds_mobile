@@ -13,7 +13,8 @@ import '../../providers/bird_upsert_health_status_enum_translation_provider.dart
 
 class BirdUpsertHealthStatusView extends HookConsumerWidget {
   const BirdUpsertHealthStatusView({
-    super.key,});
+    super.key,
+  });
 
   @override
   Widget build(
@@ -34,19 +35,16 @@ class BirdUpsertHealthStatusView extends HookConsumerWidget {
 
     final isEditingMode = ref.watch(
       birdUpsertControllerProvider.select(
-            (value) => value.isEditingMode,
+        (value) => value.isEditingMode,
       ),
     );
-
-
 
     return AppLabelValueWidget(
       label: context.localization.status,
       valueWidget: AppDropDownWidget<HealthStatusEnum>(
-
         value: healthStatusState.value,
         items: HealthStatusEnum.types,
-        isEnabled:isEditingMode ,
+        isEnabled: isEditingMode,
         builder: (
           BuildContext context,
           int index,
@@ -69,9 +67,11 @@ class BirdUpsertHealthStatusView extends HookConsumerWidget {
               ).key,
             ),
           ),
+          textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           withBackground: true,
           suffix: AppIconWidget(
             iconData: Icons.arrow_drop_down_rounded,
+            color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           ),
         ),
         onChanged: (

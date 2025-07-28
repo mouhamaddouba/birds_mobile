@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -9,7 +10,6 @@ import 'package:bird_matching_app/app/global_widgets/app_drop_down_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
-
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
@@ -79,15 +79,20 @@ class MarkingDropDownWidget extends HookConsumerWidget {
     final itemState = useState<MarkingModel?>(null);
 
     if (id != null && isEditingMode == false) {
-      return AppTextWidget(
-        markingSelect
-            .map(
-              (e) => e.name[locale],
-            )
-            .join(
-              ' , ',
-            ),
-        withBackground: true,
+      return Row(
+        children: [
+          AppTextWidget(
+            markingSelect
+                .map(
+                  (e) => e.name[locale],
+                )
+                .join(
+                  ' , ',
+                ),
+            withBackground: true,
+            isExpanded: true,
+          ),
+        ],
       );
     }
     return AppLabelValueWidget(
@@ -108,9 +113,11 @@ class MarkingDropDownWidget extends HookConsumerWidget {
         },
         selectedItem: AppTextWidget(
           itemState.value?.name[locale] ?? '',
+          textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           withBackground: true,
           suffix: AppIconWidget(
             iconData: Icons.arrow_drop_down_rounded,
+            color: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           ),
         ),
         onChanged: (

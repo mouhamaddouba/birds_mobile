@@ -79,6 +79,8 @@ dependencies:
 
   get_time_ago: ^2.3.0
 
+  flutter_advanced_switch: ^3.0.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

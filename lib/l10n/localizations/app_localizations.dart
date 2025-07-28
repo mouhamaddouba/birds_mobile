@@ -167,11 +167,11 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get notes;
 
-  /// No description provided for @hex.
+  /// No description provided for @hen.
   ///
   /// In en, this message translates to:
-  /// **'Hex'**
-  String get hex;
+  /// **'Hen'**
+  String get hen;
 
   /// No description provided for @cock.
   ///
@@ -280,6 +280,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Article details'**
   String get articleDetails;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @isFoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Is foster'**
+  String get isFoster;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

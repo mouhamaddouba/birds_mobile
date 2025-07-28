@@ -41,7 +41,7 @@ class BirdUpsertDamView extends HookConsumerWidget {
       label: context.localization.dam,
       valueWidget: ChooseBirdsWidget(
         sex: GenderEnum.cock.key,
-        bird: bird,
+        bird: bird.dam,
         isEnabled: isEditingMode,
         onChanged: (bird) {
           bird = ref

@@ -21,6 +21,18 @@ class BirdUpsertButtonView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    if (!isEditingMode) {
+      return SizedBox(
+        height: AppDimensions.marginOrPadding20,
+      );
+    }
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,23 +40,19 @@ class BirdUpsertButtonView extends HookConsumerWidget {
           // Space
           Gap(
             AppDimensions.marginOrPadding36,
-
           ),
 
           // Submit
           AppButtonWidget(
-              text: 'حفظ'.hardcoded,
+            text: context.localization.save,
             isGradient: false,
-            color: AppColors.red05,
+            color: isEditingMode ? context.theme.colorScheme.primary : context.theme.disabledColor,
             onPressed: () {
-
-
-              final   bird = ref
+              final bird = ref
                   .read(
-                birdUpsertControllerProvider,
-              )
+                    birdUpsertControllerProvider,
+                  )
                   .bird;
-
 
               final controller = ref.read(
                 birdUpsertControllerProvider.notifier,
@@ -66,11 +74,6 @@ class BirdUpsertButtonView extends HookConsumerWidget {
                         // dashboardController.updateCurrentPageKey(
                         //   value: DashboardPageEnum.home.key,
                         // );
-
-
-
-
-
                       });
                 },
                 onFailure: (

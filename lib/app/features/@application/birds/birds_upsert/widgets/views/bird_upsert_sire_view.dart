@@ -40,8 +40,8 @@ class BirdUpsertSireView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.sire,
       valueWidget: ChooseBirdsWidget(
-        bird: bird,
-        sex: GenderEnum.hex.key,
+        bird: bird.sire,
+        sex: GenderEnum.hen.key,
         isEnabled: isEditingMode,
         onChanged: (bird) {
           bird = ref

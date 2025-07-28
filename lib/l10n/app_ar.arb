@@ -12,7 +12,7 @@
   "birdImages": "صور الطائر",
   "typeHere": "أكتب هنا",
   "notes": "الملاحظات",
-  "hex": "ذكر",
+  "hen": "ذكر",
   "cock": "أنثى",
   "lineageOptional": "النسب (اختياري)",
   "hexRingNumber": "رقم الحلقة للذكر",
@@ -30,5 +30,7 @@
   "search": "ابحث",
   "noDataFound": "لا يوجد بيانات ",
   "articles": "مقالات ",
-  "articleDetails": "تفاصيل المقال"
+  "articleDetails": "تفاصيل المقال",
+  "save": "حفظ",
+  "isFoster": "هل هو حاضن"
 }

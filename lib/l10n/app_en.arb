@@ -12,7 +12,7 @@
   "birdImages": "Bird Images",
   "typeHere": "Type here",
   "notes": "Notes",
-  "hex": "Hex",
+  "hen": "Hen",
   "cock": "Cock",
   "lineageOptional": "Lineage (optional)",
   "hexRingNumber": "Hex ring number",
@@ -30,5 +30,7 @@
   "search": "Search",
   "noDataFound": "No data found",
   "articles": "Articles",
-  "articleDetails": "Article details"
+  "articleDetails": "Article details",
+  "save": "Save",
+  "isFoster": "Is foster"
 }

@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notes => 'Notes';
 
   @override
-  String get hex => 'Hex';
+  String get hen => 'Hen';
 
   @override
   String get cock => 'Cock';
@@ -100,4 +100,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get articleDetails => 'Article details';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get isFoster => 'Is foster';
 }

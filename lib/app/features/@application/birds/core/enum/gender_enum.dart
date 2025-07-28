@@ -1,8 +1,8 @@
 import 'package:collection/collection.dart';
 
 enum GenderEnum {
-  hex(
-    key: 'Hex',
+  hen(
+    key: 'Hen',
   ),
   cock(
     key: 'Cock',
@@ -27,7 +27,7 @@ enum GenderEnum {
       none;
 
   static List<GenderEnum> get types => [
-        hex,
+    hen,
         cock,
       ];
 }
