@@ -5,13 +5,13 @@ import 'package:go_router/go_router.dart';
 
 extension ArticlesRouting on BuildContext {
   void articlesToArticleDetails({
-    required String id,
+    required int id,
   }) {
-    // pushNamed(
-    //   AppRouterEnum.articleDetails.name,
-    //   extra: {
-    //     AppRouterKeys.id: id,
-    //   },
-    // );
+    pushNamed(
+      AppRouterEnum.articleDetails.name,
+      extra: {
+        AppRouterKeys.id: id,
+      },
+    );
   }
 }

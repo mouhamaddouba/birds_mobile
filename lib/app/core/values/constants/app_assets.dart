@@ -82,4 +82,8 @@ class AppAssets {
 
     return _instance!;
   }
+
+  static final imageDefault = '$_imagesFlavors/logo/img_logo_white.png';
+  static final imageTest = '$_imagesFlavors/image_test.png';
 }
+

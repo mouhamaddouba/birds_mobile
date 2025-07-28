@@ -75,7 +75,7 @@ abstract class AppUrls {
     int? idOrSlug,
   }) =>
       'info/articles/get?'
-      '${idOrSlug != null ? '&id_or_slug=$idOrSlug' : ''}';
+      '${idOrSlug != null ? 'id_or_slug=$idOrSlug' : ''}';
 
   /// endregion Articles
 

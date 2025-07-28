@@ -3,6 +3,7 @@ import 'package:bird_matching_app/app/features/@application/account/presentation
 import 'package:bird_matching_app/app/features/@application/account/presentation/app_contact/app_contact_page.dart';
 import 'package:bird_matching_app/app/features/@application/account/presentation/app_privacy/app_privacy_page.dart';
 import 'package:bird_matching_app/app/features/@application/account/presentation/password_update/password_update_page.dart';
+import 'package:bird_matching_app/app/features/@application/articles/presentation/article_details/article_details_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/login/login_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/register_page.dart';
@@ -105,6 +106,30 @@ abstract class AppRouterRoutes {
           final id = extra[AppRouterKeys.id] as int?;
 
           return BirdUpsertPage(
+            id: id,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    /// Article details
+    GoRoute(
+      path: AppRouterEnum.articleDetails.path,
+      name: AppRouterEnum.articleDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final id = extra[AppRouterKeys.id] as int;
+
+          return ArticleDetailsPage(
             id: id,
           );
         }

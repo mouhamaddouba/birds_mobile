@@ -26,6 +26,15 @@ class ArticlesListView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isLoading = ref.watch(
+      articlesControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+    if (isLoading) {
+      return AppProgressWidget();
+    }
+
     final viewModels = ref.watch(
       articlesControllerProvider.select(
         (value) => value.viewModels,

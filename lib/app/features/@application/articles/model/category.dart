@@ -52,10 +52,10 @@ class Category {
       name: nameMap,
       slug: json['slug'],
       description: descriptionMap,
-      articlesCount: json['articles_count'],
-      publishedArticlesCount: json['published_articles_count'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      articlesCount: json['articles_count'] ?? '',
+      publishedArticlesCount: json['published_articles_count'] ?? '',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
     );
   }
 

@@ -203,9 +203,15 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
         state = state.copyWith(isLoading: false, viewModels: [
           ArticleViewModel(
             data: Article(
-              id: 1,
+              id: 4,
               title: {'ar': "نصائح للعناية بالطيور", 'en': "Tips for Bird Care"},
               slug: "tips-for-bird-care",
+              content: {
+                'ar':
+                    "تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك",
+                'en':
+                    "Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home"
+              },
               excerpt: {
                 'ar': "تعرف على أهم النصائح للعناية بالطيور في منزلك",
                 'en': "Learn the most important tips for taking care of birds at home"
@@ -366,6 +372,7 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
         ...viewModels,
       ],
       categorySelect: viewModel?.data,
+      viewModels: [],
     );
     getAll(onFailure: onFailure);
   }

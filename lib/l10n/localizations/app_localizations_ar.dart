@@ -97,4 +97,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get articles => 'مقالات ';
+
+  @override
+  String get articleDetails => 'تفاصيل المقال';
 }

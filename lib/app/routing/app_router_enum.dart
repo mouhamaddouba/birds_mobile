@@ -43,6 +43,12 @@ enum AppRouterEnum {
     name: 'upsertBird',
   ),
 
+  // ArticleDetails
+  articleDetails(
+    path: '/articleDetails',
+    name: 'articleDetails',
+  ),
+
   // Account Update
   accountUpdate(
     path: '/accountUpdate',

@@ -29,5 +29,6 @@
   "noMoreData": "No more data",
   "search": "Search",
   "noDataFound": "No data found",
-  "articles": "Articles"
+  "articles": "Articles",
+  "articleDetails": "Article details"
 }
