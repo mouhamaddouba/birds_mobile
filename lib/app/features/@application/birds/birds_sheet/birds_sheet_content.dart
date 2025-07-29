@@ -11,6 +11,7 @@ import '../../../../global_widgets/app_no_data_found_widget.dart';
 import 'widgets/view/birds_sheet_list_view.dart';
 import 'widgets/view/birds_sheet_search_field_view.dart';
 import 'providers/birds_sheet_controller_provider.dart';
+
 class BirdsSheetContent extends StatelessWidget {
   const BirdsSheetContent({
     super.key,
@@ -94,7 +95,6 @@ class BirdsSheetContent extends StatelessWidget {
                   if (viewModels.isNotEmpty)
                     Expanded(
                       child: BirdsSheetListView().addMargin(
-                       
                         bottom: AppDimensions.marginOrPadding16,
                       ),
                     ),

@@ -75,6 +75,7 @@ class ArticleWidget extends ConsumerWidget {
     // );
 
     return AppContainerWidget(
+      padding: EdgeInsets.zero,
       shadowBottom: true,
       onTap: () {
         context.articlesToArticleDetails(
@@ -88,7 +89,7 @@ class ArticleWidget extends ConsumerWidget {
             // path: path,
             path: AppAssets.imageTest,
             width: context.width,
-            height: AppDimensions.height100,
+            height: AppDimensions.height150,
             fit: BoxFit.cover,
           ),
 
@@ -98,21 +99,30 @@ class ArticleWidget extends ConsumerWidget {
           ),
 
           // Title
-          AppTextWidget(
-            viewModel.data.title[locale] ?? '',
-            fontWeight: FontWeight.w600,
-          ),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          AppTextWidget(
-            viewModel.data.createdAt.toDate(
-              formatType: DateTimeTypeEnum.dateFormat06,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: AppDimensions.marginOrPadding10,
+              end: AppDimensions.marginOrPadding10,
+              bottom: AppDimensions.marginOrPadding10,
             ),
-            fontWeight: FontWeight.w400,
+            child: AppTextWidget(
+              viewModel.data.title[locale] ?? '',
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: AppDimensions.marginOrPadding10,
+              end: AppDimensions.marginOrPadding10,
+              bottom: AppDimensions.marginOrPadding10,
+            ),
+            child: AppTextWidget(
+              viewModel.data.createdAt.toDate(
+                formatType: DateTimeTypeEnum.dateFormat06,
+              ),
+              fontWeight: FontWeight.w400,
+            ),
           )
           // Content
         ],

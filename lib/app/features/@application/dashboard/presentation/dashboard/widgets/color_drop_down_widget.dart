@@ -53,7 +53,7 @@ class ColorDropDownWidget extends HookConsumerWidget {
     final itemState = useState<ColorModel?>(
       ColorModel.fromKey(
         items,
-        bird.color.id,
+        bird.color.id ?? 0,
       ),
     );
 
@@ -69,7 +69,6 @@ class ColorDropDownWidget extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppLabelValueWidget(
-
       valueWidget: AppDropDownWidget<ColorModel>(
         value: itemState.value,
         items: items,

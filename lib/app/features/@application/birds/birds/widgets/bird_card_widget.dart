@@ -104,6 +104,7 @@ class BirdCardWidget extends HookConsumerWidget {
                 AppImageWidget(
                   path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
                   // path: AppAssets.birdsBackground,
+// path:'https://fanciershub.com/public/storage/birds/59/U5xiboFKfI78uRzpFkJs6MHkwJJSpr8zdYNJ16Tt.jpg',
                   height: AppDimensions.height100,
                   width: AppDimensions.width100,
                   fit: imageIsNull ? BoxFit.contain : BoxFit.cover,

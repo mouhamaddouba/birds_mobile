@@ -70,6 +70,7 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
       ),
       sex: sex,
       isTester: isTester,
+      isLoading: true,
       viewModels: [],
     );
 

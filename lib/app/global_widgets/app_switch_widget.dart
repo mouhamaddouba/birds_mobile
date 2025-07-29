@@ -1,9 +1,9 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 
 import '../../l10n/providers/is_rtl_provider.dart';
 import '../core/values/app_colors.dart';
@@ -21,6 +21,7 @@ class AppSwitchWidget extends HookConsumerWidget {
 
   final bool isTextFirst;
   final bool isExpandedText;
+  final bool isEnabled;
 
   const AppSwitchWidget({
     super.key,
@@ -31,11 +32,14 @@ class AppSwitchWidget extends HookConsumerWidget {
     this.onChanged,
     this.isTextFirst = false,
     this.isExpandedText = false,
+    this.isEnabled = true,
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+      BuildContext context,
+      WidgetRef ref,
+      ) {
     final isRtl = ref.watch(
       isRtlProvider,
     );
@@ -54,7 +58,7 @@ class AppSwitchWidget extends HookConsumerWidget {
 
     Widget textWidget = AppTextWidget(
       text,
-      textColor: isChecked.value ? context.theme.colorScheme.primary : AppColors.black02,
+      textColor: isChecked.value ? context.theme.colorScheme.primary : context.theme.textTheme.bodyLarge!.color,
     );
 
     if (isExpandedText) {
@@ -67,17 +71,19 @@ class AppSwitchWidget extends HookConsumerWidget {
       // Switch
       ValueListenableBuilder(
         valueListenable: isChecked,
-        builder: (BuildContext context,
+        builder: (
+            BuildContext context,
             bool value,
-            Widget? child,) {
+            Widget? child,
+            ) {
           return AdvancedSwitch(
             initialValue: initialValue,
-            controller: isChecked,
+            controller: isEnabled ? isChecked : null,
             activeChild: activeChild,
             inactiveChild: inactiveChild,
             width: 46.0,
             height: 26.0,
-            enabled: true,
+            enabled: isEnabled,
             disabledOpacity: 0.5,
             activeColor: context.theme.colorScheme.primary,
             inactiveColor: AppColors.gray05,

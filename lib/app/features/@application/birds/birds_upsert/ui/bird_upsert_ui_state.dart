@@ -25,8 +25,8 @@ class BirdUpsertUiState {
           id: null,
           colors: null,
           marking: null,
-          bird: Bird.defaultObj(),
-    isEditingMode: false,
+          bird: Bird.defaultObj,
+          isEditingMode: false,
         );
 
   BirdUpsertUiState copyWith({

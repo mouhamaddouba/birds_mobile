@@ -89,7 +89,7 @@ class Article {
       content: contentMap,
       excerpt: excerptMap,
       imageUrl: json['image_url'],
-      isPublished: json['is_published'],
+      isPublished: json['is_published'] ?? false,
       category: Category.fromJson(json['category']),
       author: Author.fromJson(json['author']),
       createdAt: json['created_at'],

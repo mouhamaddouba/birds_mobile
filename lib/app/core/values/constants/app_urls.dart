@@ -3,6 +3,7 @@ import 'package:bird_matching_app/app/core/env/env_configs.dart';
 abstract class AppUrls {
   // static var serverUrl = EnvConfigs.serverUrl;
   static var serverUrl = 'https://fanciershub.com/public';
+  static var serverStorageUrl = '$serverUrl/storage/';
   static var apiUrl = '$serverUrl/api/v1/';
 
   /// Settings
@@ -97,5 +98,5 @@ abstract class AppUrls {
 }
 
 extension StringsExtension on String {
-  String get toUrl => '${AppUrls.serverUrl}$this';
+  String get toUrl => '${AppUrls.serverStorageUrl}$this';
 }

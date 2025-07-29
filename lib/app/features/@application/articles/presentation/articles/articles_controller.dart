@@ -171,7 +171,7 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
     );
     await apiCaller.get(
       url: AppUrls.articlesGetAll(
-        perPage: 15,
+        perPage: 1,
         categoryId: state.categorySelect.id,
       ),
       token: await ref

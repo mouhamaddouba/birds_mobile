@@ -35,12 +35,12 @@ class BirdListUpsertImagesView extends HookConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    // final mark = ref.watch(
-    //   birdUpsertControllerProvider.select(
-    //     (value) => value.product,
-    //   ),
-    // );
-    //
+    final bird = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
+
     // final imagesToUpload = ref.watch(
     //   birdUpsertControllerProvider.select(
     //     (value) => value.imagesToUpload,
@@ -48,7 +48,7 @@ class BirdListUpsertImagesView extends HookConsumerWidget {
     // );
 
     // final images = [
-    //   ...product.images.map(
+    //   ...bird.primaryImage.map(
     //     (element) => element.image,
     //   ),
     //   ...imagesToUpload.map(

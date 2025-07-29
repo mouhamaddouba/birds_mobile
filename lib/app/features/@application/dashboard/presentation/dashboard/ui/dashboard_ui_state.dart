@@ -2,6 +2,8 @@ import 'package:bird_matching_app/app/features/@application/dashboard/presentati
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 
+import '../../../../birds/birds/models/bird.dart';
+
 class DashboardUiState {
   final bool isLoading;
   final String currentPageKey;

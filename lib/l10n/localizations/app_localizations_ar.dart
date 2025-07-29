@@ -45,10 +45,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notes => 'الملاحظات';
 
   @override
-  String get hen => 'ذكر';
+  String get hen => 'أنثى';
 
   @override
-  String get cock => 'أنثى';
+  String get cock => 'ذكر';
 
   @override
   String get lineageOptional => 'النسب (اختياري)';
