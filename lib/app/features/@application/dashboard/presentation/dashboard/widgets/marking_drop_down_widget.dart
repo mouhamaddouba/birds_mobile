@@ -13,12 +13,13 @@ import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
+import '../../../../birds/birds/models/bird.dart';
 import '../../../../birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
 
 class MarkingDropDownWidget extends HookConsumerWidget {
-  final MarkingModel? marking;
+  final Marking? marking;
   final void Function(
-    MarkingModel? marking,
+    Marking? marking,
   ) onChange;
 
   const MarkingDropDownWidget({
@@ -67,7 +68,7 @@ class MarkingDropDownWidget extends HookConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
-    final markingSelect = MarkingModel.fromKey(
+    final markingSelect = Marking.fromKey(
       items,
       bird.markings
           .map(
@@ -76,23 +77,43 @@ class MarkingDropDownWidget extends HookConsumerWidget {
           .toList(),
     );
 
-    final itemState = useState<MarkingModel?>(null);
+    final itemState = useState<Marking?>(null);
 
     if (id != null && isEditingMode == false) {
-      return AppTextWidget(
-        markingSelect
-            .map(
-              (e) => e.name[locale],
-            )
-            .join(
-              ' , ',
+      var marking = markingSelect
+          .map(
+            (e) => e.name[locale],
+          )
+          .join(
+            ',',
+          );
+
+      return Container(
+        width: context.width,
+        height: AppDimensions.height50,
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: AppDimensions.marginOrPadding10,
+        ),
+        decoration: BoxDecoration(
+          color: context.theme.colorScheme.surface,
+          borderRadius: BorderRadius.all(
+            Radius.circular(
+              AppDimensions.radius08,
             ),
-        isCenterVertical: false,
-        withBackground: true,
+          ),
+        ),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AppTextWidget(
+            marking,
+            textAlign: TextAlign.start,
+            backgroundVerticalPadding: AppDimensions.marginOrPadding10,
+          ),
+        ),
       );
     }
 
-    return AppDropDownWidget<MarkingModel>(
+    return AppDropDownWidget<Marking>(
       value: itemState.value,
       isEnabled: isEditingMode,
       items: items,
@@ -116,7 +137,7 @@ class MarkingDropDownWidget extends HookConsumerWidget {
         ),
       ),
       onChanged: (
-        MarkingModel? value,
+        Marking? value,
       ) {
         itemState.value = value;
 
@@ -134,11 +155,11 @@ class MarkingDropDownWidget extends HookConsumerWidget {
           birdUpsertControllerProvider.notifier,
         );
 
-        // controller.updateBird(
-        //   value: bird.copyWith(
-        //     markings: [value],
-        //   ),
-        // );
+        controller.updateBird(
+          value: bird.copyWith(
+            markings: [value!],
+          ),
+        );
       },
     );
   }

@@ -44,7 +44,7 @@ class BirdUpsertDamView extends HookConsumerWidget {
         sex: GenderEnum.hen.key,
         bird: bird.dam,
         isEnabled: isEditingMode,
-        onChanged: (bird) {
+        onChanged: (valuee) {
           bird = ref
               .read(
                 birdUpsertControllerProvider,
@@ -56,7 +56,8 @@ class BirdUpsertDamView extends HookConsumerWidget {
           );
           controller.updateBird(
             value: bird.copyWith(
-              damId: bird.damId,
+              damId: valuee?.id,
+              dam: valuee?.dam,
             ),
           );
         },

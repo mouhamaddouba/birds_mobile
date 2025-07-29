@@ -8,6 +8,7 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 
 import '../../../../../core/network_response/network_response.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import '../../../birds/birds/models/bird.dart';
 import '../../core/values/enums/dashboard_page_enum.dart';
 import 'ui/dashboard_ui_state.dart';
 
@@ -169,9 +170,9 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<MarkingModel>(
+        final networkResponse = NetworkResponse.fromJson<Marking>(
           data,
-          MarkingModel.fromJson,
+          Marking.fromJson,
         );
 
         if (!networkResponse.isSuccess) {

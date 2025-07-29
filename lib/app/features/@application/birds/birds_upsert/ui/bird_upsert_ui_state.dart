@@ -1,13 +1,15 @@
+import 'dart:io';
+
 import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 
 class BirdUpsertUiState {
   final bool isLoading;
   final int? id;
   final ColorModel? colors;
-  final MarkingModel? marking;
+  final Marking? marking;
   final Bird bird;
+  final List<File> imagesToUpload;
   final bool isEditingMode;
 
   BirdUpsertUiState({
@@ -16,6 +18,7 @@ class BirdUpsertUiState {
     required this.colors,
     required this.marking,
     required this.bird,
+    required this.imagesToUpload,
     required this.isEditingMode,
   });
 
@@ -26,6 +29,7 @@ class BirdUpsertUiState {
           colors: null,
           marking: null,
           bird: Bird.defaultObj,
+          imagesToUpload: [],
           isEditingMode: false,
         );
 
@@ -33,8 +37,9 @@ class BirdUpsertUiState {
     bool? isLoading,
     int? id,
     ColorModel? colors,
-    MarkingModel? marking,
+    Marking? marking,
     Bird? bird,
+    List<File>? imagesToUpload,
     bool? isEditingMode,
   }) =>
       BirdUpsertUiState(
@@ -43,6 +48,7 @@ class BirdUpsertUiState {
         colors: colors ?? this.colors,
         marking: marking ?? this.marking,
         bird: bird ?? this.bird,
+        imagesToUpload: imagesToUpload ?? this.imagesToUpload,
         isEditingMode: isEditingMode ?? this.isEditingMode,
       );
 }

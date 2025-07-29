@@ -4,6 +4,7 @@ import 'package:bird_matching_app/app/features/@application/dashboard/presentati
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+import '../../../birds/models/bird.dart';
 import '../../providers/bird_upsert_controller_provider.dart';
 
 class BirdUpsertMarkingView extends HookConsumerWidget {
@@ -28,25 +29,25 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
       valueWidget: MarkingDropDownWidget(
         marking: marking,
         onChange: (
-          MarkingModel? marking,
+          Marking? marking,
         ) {
-          final state = ref.read(
-            birdUpsertControllerProvider,
-          );
-
-          final newState = state.copyWith(
-            marking: state.marking?.copyWith(
-              id: marking?.id,
-              name: marking?.name,
-            ),
-          );
-
-          final controller = ref.read(
-            birdUpsertControllerProvider.notifier,
-          );
-          controller.updateState(
-            newState: newState,
-          );
+          //   final state = ref.read(
+          //     birdUpsertControllerProvider,
+          //   );
+          //
+          //   final newState = state.copyWith(
+          //     marking: state.marking?.copyWith(
+          //       id: marking?.id,
+          //       name: marking?.name,
+          //     ),
+          //   );
+          //
+          //   final controller = ref.read(
+          //     birdUpsertControllerProvider.notifier,
+          //   );
+          //   controller.updateState(
+          //     newState: newState,
+          //   );
         },
       ),
     );

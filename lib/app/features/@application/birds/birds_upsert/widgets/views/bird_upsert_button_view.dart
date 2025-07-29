@@ -9,6 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
+import '../../../../../../routing/app_router_utils.dart';
 import '../../providers/bird_upsert_controller_provider.dart';
 
 class BirdUpsertButtonView extends HookConsumerWidget {
@@ -24,6 +25,12 @@ class BirdUpsertButtonView extends HookConsumerWidget {
     final isEditingMode = ref.watch(
       birdUpsertControllerProvider.select(
         (value) => value.isEditingMode,
+      ),
+    );
+
+    final bird = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
       ),
     );
 
@@ -48,12 +55,6 @@ class BirdUpsertButtonView extends HookConsumerWidget {
             isGradient: false,
             color: isEditingMode ? context.theme.colorScheme.primary : context.theme.disabledColor,
             onPressed: () {
-              final bird = ref
-                  .read(
-                    birdUpsertControllerProvider,
-                  )
-                  .bird;
-
               final controller = ref.read(
                 birdUpsertControllerProvider.notifier,
               );
@@ -62,19 +63,11 @@ class BirdUpsertButtonView extends HookConsumerWidget {
                   String message,
                 ) async {
                   await context.showAlertDialog(
-                      message: message,
-                      dialogTypeEnum: DialogTypeEnum.success,
-                      onOk: () {
-                        context.pop();
-                        context.pop();
+                    message: message,
+                    dialogTypeEnum: DialogTypeEnum.success,
+                  );
 
-                        final dashboardController = ref.read(
-                          birdUpsertControllerProvider.notifier,
-                        );
-                        // dashboardController.updateCurrentPageKey(
-                        //   value: DashboardPageEnum.home.key,
-                        // );
-                      });
+
                 },
                 onFailure: (
                   String message,

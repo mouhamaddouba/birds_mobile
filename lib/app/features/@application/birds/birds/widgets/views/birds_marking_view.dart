@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
@@ -5,6 +6,8 @@ import 'package:bird_matching_app/app/features/@application/dashboard/presentati
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../models/bird.dart';
 
 class BirdsMarkingView extends ConsumerWidget {
   const BirdsMarkingView({
@@ -17,12 +20,12 @@ class BirdsMarkingView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return AppLabelValueWidget(
-      label: 'اختر العلامة'.hardcoded,
+      label: context.localization.chooseMarking,
       // isRequired: true,
       valueWidget: MarkingDropDownWidget(
         marking: null,
         onChange: (
-          MarkingModel? marking,
+          Marking? marking,
         ) {
           final state = ref.read(
             birdsControllerProvider,

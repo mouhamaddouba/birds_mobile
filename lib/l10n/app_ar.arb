@@ -37,5 +37,8 @@
   "foster": "حاضن",
   "addBird": "إضافة طائر",
   "images": "الصور",
-  "image": "الصورة"
+  "image": "الصورة",
+  "addBirdImages": "إضافة صور للطائر ",
+  "maximumImagesAllowed": "حد أقصى 5 صور",
+  "chooseMarking": "اختر العلامة"
 }

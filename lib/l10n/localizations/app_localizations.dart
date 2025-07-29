@@ -322,6 +322,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image'**
   String get image;
+
+  /// No description provided for @addBirdImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bird images'**
+  String get addBirdImages;
+
+  /// No description provided for @maximumImagesAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 5 images allowed'**
+  String get maximumImagesAllowed;
+
+  /// No description provided for @chooseMarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose marking'**
+  String get chooseMarking;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

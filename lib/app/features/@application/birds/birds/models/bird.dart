@@ -22,7 +22,7 @@ class Bird {
   final List<Marking> markings;
   final Image? primaryImage;
   final Color color;
-  final List<Image>? images;
+  final List<Image> images;
 
   final Bird? sire;
   final Bird? dam;
@@ -87,7 +87,7 @@ class Bird {
 
       // اللون (يجب أن يكون غير null دائمًا)
       color: json['color'] != null ? Color.fromJson(json['color']) : Color.defaultObj,
-      images: json['images'] != null ? (json['markings'] as List?)?.map((e) => Image.fromJson(e)).toList() : null,
+      images: json['images'] != null ? (json['images'] as List).map((e) => Image.fromJson(e)).toList() : [],
       // ← استخدم القيمة الافتراضية
 
       // الآباء
@@ -119,6 +119,7 @@ class Bird {
     List<Marking>? markings,
     Image? primaryImage,
     Color? color,
+    List<Image>? images,
     Bird? sire,
     Bird? dam,
   }) {
@@ -150,7 +151,6 @@ class Bird {
     );
   }
 
-  // 🐣 Default Object (useful for placeholders or form initialization)
   static Bird get defaultObj => Bird(
         id: 0,
         birdId: '',
@@ -173,7 +173,7 @@ class Bird {
         henRingNumber: null,
         deletedAt: null,
         primaryImage: null,
-        images: null,
+        images: [],
         damId: null,
         sireId: null,
       );
@@ -227,6 +227,16 @@ class Marking {
         updatedAt: DateTime.now().toIso8601String(),
         pivot: {},
       );
+
+  static List<Marking> fromKey(
+    List<Marking> markings,
+    List<int> ids,
+  ) =>
+      markings
+          .where(
+            (element) => ids.contains(element.id),
+          )
+          .toList();
 }
 
 class Image {

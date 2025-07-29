@@ -121,4 +121,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get image => 'Image';
+
+  @override
+  String get addBirdImages => 'Add bird images';
+
+  @override
+  String get maximumImagesAllowed => 'Maximum 5 images allowed';
+
+  @override
+  String get chooseMarking => 'Choose marking';
 }

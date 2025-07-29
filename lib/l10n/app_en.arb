@@ -37,5 +37,8 @@
   "foster": "Foster",
   "addBird": "Add bird",
   "images": "Images",
-  "image": "Image"
+  "image": "Image",
+  "addBirdImages": "Add bird images",
+  "maximumImagesAllowed": "Maximum 5 images allowed",
+  "chooseMarking": "Choose marking"
 }

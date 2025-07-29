@@ -4,6 +4,7 @@ import 'package:bird_matching_app/app/core/network_response/network_response.dar
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
 import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
+import 'package:bird_matching_app/app/routing/app_router_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
@@ -159,8 +160,6 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       return;
     }
 
-    ref.showLoading();
-
     state = state.copyWith(
       isLoading: true,
     );
@@ -178,14 +177,29 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       data: FormData.fromMap(
         {
           'id': state.id,
-          'hatch_year': 'state.bird.hatchYear',
+          'hatch_year': state.bird.hatchYear,
           'ring_number': state.bird.ringNumber,
           'sex': state.bird.sex,
           'color_id': state.bird.colorId,
           'status': state.bird.status,
           'remarks': state.bird.remarks,
-          'markings[]': state.bird.markings,
-          'images[] ': [],
+          'markings[]': state.bird.markings
+              .map(
+                (e) => e.id,
+              )
+              .toList(),
+          'images[] ': state.imagesToUpload.map(
+            (element) {
+              return MultipartFile.fromFileSync(
+                element.path,
+                filename: element.path
+                    .split(
+                      '/',
+                    )
+                    .last,
+              );
+            },
+          ).toList(),
           'primary_image': state.bird.primaryImage,
           'sire_id': state.bird.sireId,
           'dam_id': state.bird.damId,
@@ -202,11 +216,9 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
         );
 
         if (!networkResponse.isSuccess) {
-          ref.hideLoading();
-
-          // state = state.copyWith(
-          //   isLoading: false,
-          // );
+          state = state.copyWith(
+            isLoading: false,
+          );
 
           onFailure(
             networkResponse.message,
@@ -216,18 +228,16 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           return;
         }
 
-        ref.hideLoading();
-
-        onSuccess(
-          networkResponse.message,
+        state = state.copyWith(
+          isLoading: false,
         );
+
+        AppRouterUtils.router.pop();
       },
       onError: (
         key,
         errorMessage,
       ) async {
-        ref.hideLoading();
-
         state = state.copyWith(
           isLoading: false,
         );

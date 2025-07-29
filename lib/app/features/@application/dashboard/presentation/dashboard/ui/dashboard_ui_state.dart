@@ -9,7 +9,7 @@ class DashboardUiState {
   final String currentPageKey;
 
   final List<ColorModel> colors;
-  final List<MarkingModel> marking;
+  final List<Marking> marking;
   final List<Bird> bird;
   final List<ParentModel> collections;
 
@@ -40,7 +40,7 @@ class DashboardUiState {
     bool? isLoading,
     String? currentPageKey,
     List<ColorModel>? colors,
-    List<MarkingModel>? marking,
+    List<Marking>? marking,
     List<Bird>? bird,
     List<ParentModel>? collections,
     bool? isEmployee,

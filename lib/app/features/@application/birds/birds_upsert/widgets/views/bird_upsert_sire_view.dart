@@ -44,7 +44,7 @@ class BirdUpsertSireView extends HookConsumerWidget {
         bird: bird.sire,
         sex: GenderEnum.cock.key,
         isEnabled: isEditingMode,
-        onChanged: (bird) {
+        onChanged: (valuee) {
           bird = ref
               .read(
                 birdUpsertControllerProvider,
@@ -56,7 +56,8 @@ class BirdUpsertSireView extends HookConsumerWidget {
           );
           controller.updateBird(
             value: bird.copyWith(
-              sireId: bird.sireId,
+              sireId: valuee?.id,
+              sire: valuee?.sire,
             ),
           );
         },

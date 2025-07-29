@@ -121,4 +121,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get image => 'الصورة';
+
+  @override
+  String get addBirdImages => 'إضافة صور للطائر ';
+
+  @override
+  String get maximumImagesAllowed => 'حد أقصى 5 صور';
+
+  @override
+  String get chooseMarking => 'اختر العلامة';
 }

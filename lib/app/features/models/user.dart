@@ -1,4 +1,5 @@
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+
+import '../@application/birds/birds/models/bird.dart';
 
 class User {
   final int id;
@@ -6,7 +7,7 @@ class User {
   final String? email;
   final String? role;
   final int? markingId;
-  final MarkingModel? marking;
+  final Marking? marking;
   final String? image;
   final String? token;
   final String? createdAt;
@@ -32,7 +33,7 @@ class User {
       email: json['email'],
       role: json['admin'],
       markingId: json['marking_id'],
-      marking: json['marking'] != null ? MarkingModel.fromJson(json['marking']) : null,
+      marking: json['marking'] != null ? Marking.fromJson(json['marking']) : null,
       image: json['image'],
       token: json['token'],
       createdAt: json['created_at'],

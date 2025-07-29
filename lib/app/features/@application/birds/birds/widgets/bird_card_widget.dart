@@ -21,6 +21,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../global_widgets/app_container_widget.dart';
+import '../../core/enum/health_status_enum.dart';
 import '../providers/birds_controller_provider.dart';
 
 class BirdCardWidget extends HookConsumerWidget {
@@ -58,9 +59,21 @@ class BirdCardWidget extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppRippleWidget(
-      onTap: () {
-        context.listBirdsToUpsertBird(
+      onTap: () async {
+        await context.listBirdsToUpsertBird(
           id: bird.id,
+        );
+
+        final controller = ref.read(
+          birdsControllerProvider.notifier,
+        );
+        controller.getAllBirds(
+          onFailure: (message, dialogTypeEnum) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
       onLongPress: () async {
@@ -104,7 +117,6 @@ class BirdCardWidget extends HookConsumerWidget {
                 AppImageWidget(
                   path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
                   // path: AppAssets.birdsBackground,
-// path:'https://fanciershub.com/public/storage/birds/59/U5xiboFKfI78uRzpFkJs6MHkwJJSpr8zdYNJ16Tt.jpg',
                   height: AppDimensions.height100,
                   width: AppDimensions.width100,
                   fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
@@ -134,8 +146,11 @@ class BirdCardWidget extends HookConsumerWidget {
                             // Status
                             AppTextWidget(
                               bird.status.toString(),
-                              textColor: bird.status == 'Sick' ? AppColors.white01 : AppColors.white01,
-                              backgroundColor: bird.status == 'Sick' ? AppColors.red01 : AppColors.green07,
+                              textColor:
+                                  bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
+                              backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
+                                  ? AppColors.red01
+                                  : AppColors.green07,
                               fontSize: AppDimensions.fontSize12,
                               fontWeight: FontWeight.w500,
                               withBackground: true,

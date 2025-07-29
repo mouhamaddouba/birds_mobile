@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 extension BirdsRouting on BuildContext {
-  void listBirdsToUpsertBird({
+  Future<dynamic> listBirdsToUpsertBird({
     required int? id,
-  }) {
-    pushNamed(
+  }) async {
+    return pushNamed(
       AppRouterEnum.upsertBird.name,
       extra: {
         AppRouterKeys.id: id,
