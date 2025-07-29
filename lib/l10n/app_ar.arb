@@ -33,5 +33,9 @@
   "articleDetails": "تفاصيل المقال",
   "save": "حفظ",
   "isFoster": "هل هو حاضن",
-  "noFound": "لايوجد"
+  "noFound": "لايوجد",
+  "foster": "حاضن",
+  "addBird": "إضافة طائر",
+  "images": "الصور",
+  "image": "الصورة"
 }

@@ -4,6 +4,9 @@ import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../core/storage/app_storage.dart';
+import '../../../../../../core/storage/app_storage_provider.dart';
 import '../providers/articles_controller_provider.dart';
 import '../providers/articles_type_topic_index_provider.dart';
 
@@ -41,8 +44,19 @@ class CategoryWidget extends ConsumerWidget {
 
     final viewModel = categoriesViewModels?[index];
 
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
     return AppTextWidget(
-      viewModel?.data.name['ar'] ?? '',
+      viewModel?.data.name[locale] ?? '',
       fontSize: AppDimensions.fontSize14,
       isChip: true,
       withBackground: true,

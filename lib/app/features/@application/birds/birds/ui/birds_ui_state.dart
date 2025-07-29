@@ -8,7 +8,7 @@ class BirdsUiState {
   final String status;
   final int? colorId;
   final int? hatchYear;
-  final int? isFoster;
+  final bool isFoster;
   final int? markingId;
   final List<BirdViewModel> viewModels;
 
@@ -34,7 +34,7 @@ class BirdsUiState {
           status: '',
           colorId: null,
           hatchYear: null,
-          isFoster: 0,
+          isFoster: false,
           markingId: null,
           viewModels: [],
         );
@@ -47,7 +47,7 @@ class BirdsUiState {
     String? status,
     int? colorId,
     int? hatchYear,
-    int? isFoster,
+    bool? isFoster,
     int? markingId,
     List<BirdViewModel>? viewModels,
   }) =>

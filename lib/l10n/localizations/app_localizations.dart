@@ -298,6 +298,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No found'**
   String get noFound;
+
+  /// No description provided for @foster.
+  ///
+  /// In en, this message translates to:
+  /// **'Foster'**
+  String get foster;
+
+  /// No description provided for @addBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bird'**
+  String get addBird;
+
+  /// No description provided for @images.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get images;
+
+  /// No description provided for @image.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get image;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

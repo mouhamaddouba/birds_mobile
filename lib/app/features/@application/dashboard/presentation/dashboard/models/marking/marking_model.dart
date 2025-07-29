@@ -16,7 +16,7 @@ class MarkingModel {
   MarkingModel.defaultObj()
       : this(
           id: 0,
-          name: {'ar': '', 'en': ''},
+          name: {},
           createdAt: '',
           updatedAt: '',
         );

@@ -90,7 +90,7 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
         state.status,
         state.colorId,
         state.hatchYear,
-        state.isFoster,
+        state.isFoster == true ? 1 : 0,
       ),
       token: await ref
           .read(
@@ -220,6 +220,17 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
           DialogTypeEnum.error,
         );
       },
+    );
+  }
+
+  void toggleIsFoster(
+      {required bool isFoster,
+      required Future<void> Function(
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) onFailure}) {
+    state = state.copyWith(
+      isFoster: isFoster,
     );
   }
 

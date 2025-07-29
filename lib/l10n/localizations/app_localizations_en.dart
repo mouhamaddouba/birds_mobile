@@ -109,4 +109,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noFound => 'No found';
+
+  @override
+  String get foster => 'Foster';
+
+  @override
+  String get addBird => 'Add bird';
+
+  @override
+  String get images => 'Images';
+
+  @override
+  String get image => 'Image';
 }

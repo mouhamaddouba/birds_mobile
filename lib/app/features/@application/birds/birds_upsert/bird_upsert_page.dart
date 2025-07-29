@@ -57,7 +57,7 @@ class _BirdUpsertPageState extends ConsumerState<BirdUpsertPage> {
   ) {
     return AppBasePage(
       appBar: BirdUpsertAppBarView(
-        titleAppBar: 'إضافة طير',
+        titleAppBar: context.localization.addBird,
       ),
       content: BirdUpsertContent(),
     );

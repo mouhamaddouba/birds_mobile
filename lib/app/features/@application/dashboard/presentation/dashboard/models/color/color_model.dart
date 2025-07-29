@@ -11,7 +11,7 @@ class ColorModel {
     required this.isActive,
   });
 
-  ColorModel.defaultObj() : this(id: 0, name: {'ar': '', 'en': ''}, isActive: true);
+  ColorModel.defaultObj() : this(id: 0, name: {}, isActive: true);
 
   ColorModel copyWith({
     int? id,

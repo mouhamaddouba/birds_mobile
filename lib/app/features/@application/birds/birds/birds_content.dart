@@ -61,14 +61,15 @@ class BirdsContent extends ConsumerWidget {
         );
       },
       child: ListView.separated(
-        padding: EdgeInsets.only(
+        padding: EdgeInsetsDirectional.only(
+          start: AppDimensions.marginOrPadding10,
+          end: AppDimensions.marginOrPadding10,
           bottom: AppDimensions.marginOrPadding100,
         ),
         shrinkWrap: true,
         scrollDirection: Axis.vertical,
-        physics: BouncingScrollPhysics(),
+        physics: AlwaysScrollableScrollPhysics(),
         itemCount: viewModels.length,
-        // itemCount: 10,
         itemBuilder: (
           BuildContext context,
           int index,

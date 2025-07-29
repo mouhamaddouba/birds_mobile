@@ -22,6 +22,8 @@ class Bird {
   final List<Marking> markings;
   final Image? primaryImage;
   final Color color;
+  final List<Image>? images;
+
   final Bird? sire;
   final Bird? dam;
 
@@ -29,26 +31,27 @@ class Bird {
     required this.id,
     required this.birdId,
     required this.userId,
-    this.sireId,
-    this.damId,
+    required this.sireId,
+    required this.damId,
     required this.colorId,
     required this.hatchYear,
     required this.ringNumber,
     required this.sex,
     required this.status,
-    this.remarks,
+    required this.remarks,
     required this.isFoster,
-    this.cageNumber,
-    this.maleRingNumber,
-    this.henRingNumber,
+    required this.cageNumber,
+    required this.maleRingNumber,
+    required this.henRingNumber,
     required this.createdAt,
     required this.updatedAt,
-    this.deletedAt,
+    required this.deletedAt,
     required this.markings,
-    this.primaryImage,
+    required this.primaryImage,
     required this.color,
-    this.sire,
-    this.dam,
+    required this.images,
+    required this.sire,
+    required this.dam,
   });
 
   factory Bird.fromJson(Map<String, dynamic> json) {
@@ -84,6 +87,7 @@ class Bird {
 
       // اللون (يجب أن يكون غير null دائمًا)
       color: json['color'] != null ? Color.fromJson(json['color']) : Color.defaultObj,
+      images: json['images'] != null ? (json['markings'] as List?)?.map((e) => Image.fromJson(e)).toList() : null,
       // ← استخدم القيمة الافتراضية
 
       // الآباء
@@ -140,6 +144,7 @@ class Bird {
       markings: markings ?? this.markings,
       primaryImage: primaryImage ?? this.primaryImage,
       color: color ?? this.color,
+      images: images ?? this.images,
       sire: sire ?? this.sire,
       dam: dam ?? this.dam,
     );
@@ -168,6 +173,9 @@ class Bird {
         henRingNumber: null,
         deletedAt: null,
         primaryImage: null,
+        images: null,
+        damId: null,
+        sireId: null,
       );
 }
 

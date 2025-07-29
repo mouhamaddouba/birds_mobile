@@ -109,4 +109,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noFound => 'لايوجد';
+
+  @override
+  String get foster => 'حاضن';
+
+  @override
+  String get addBird => 'إضافة طائر';
+
+  @override
+  String get images => 'الصور';
+
+  @override
+  String get image => 'الصورة';
 }

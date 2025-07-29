@@ -33,5 +33,9 @@
   "articleDetails": "Article details",
   "save": "Save",
   "isFoster": "Is foster",
-  "noFound": "No found"
+  "noFound": "No found",
+  "foster": "Foster",
+  "addBird": "Add bird",
+  "images": "Images",
+  "image": "Image"
 }

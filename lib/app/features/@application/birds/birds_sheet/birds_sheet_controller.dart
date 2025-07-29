@@ -1,15 +1,14 @@
+import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
+import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
 import '../../../../core/network_response/network_response.dart';
 import '../../../../core/values/constants/app_urls.dart';
 import '../../auth/providers/auth_service_provider.dart';
-
 import '../birds_sheet/view_models/bird_view_model.dart';
 import 'ui/birds_sheet_ui_state.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
 
 class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
   @override
@@ -237,16 +236,27 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
                   id: element.id,
                   birdId: element.birdId,
                   userId: element.userId,
+                  sireId: element.sireId,
+                  damId: element.damId,
                   colorId: element.colorId,
                   hatchYear: element.hatchYear,
                   ringNumber: element.ringNumber,
                   sex: element.sex,
                   status: element.status,
+                  remarks: element.remarks,
                   isFoster: element.isFoster,
+                  cageNumber: element.cageNumber,
+                  maleRingNumber: element.maleRingNumber,
+                  henRingNumber: element.henRingNumber,
                   createdAt: element.createdAt,
                   updatedAt: element.updatedAt,
+                  deletedAt: element.deletedAt,
                   markings: element.markings,
+                  primaryImage: element.primaryImage,
                   color: element.color,
+                  images: element.images,
+                  sire: element.sire,
+                  dam: element.dam,
                 ),
                 isSelected: false,
               ),

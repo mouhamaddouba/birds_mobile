@@ -37,15 +37,6 @@ class BirdUpsertAppBarView extends ConsumerWidget {
               // Back
               AppBackWidget(),
 
-              /// Logo
-              AppIconWidget(
-                iconPath: AppAssets.bird,
-                color: context.theme.colorScheme.primary,
-              ),
-
-              /// Space
-              Gap(AppDimensions.width08),
-
               /// title
               AppTextWidget(
                 titleAppBar,

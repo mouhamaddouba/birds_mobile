@@ -60,7 +60,7 @@ class BirdListUpsertImagesView extends HookConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppLabelWidget(
-          label: 'صورة العصفور'.trim(),
+          label: context.localization.image,
           textColor: context.theme.textTheme.labelMedium!.color,
           fontSize: context.theme.textTheme.labelLarge!.fontSize,
           fontWeight: FontWeight.w700,
