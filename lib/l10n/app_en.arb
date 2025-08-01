@@ -59,5 +59,6 @@
   "date": "Date",
   "administeredAt": "Administered at",
   "nextDueDate": "Next Due Date",
-  "edit": "Edit"
+  "edit": "Edit",
+  "typeOfVaccine": "Type of vaccine"
 }

@@ -454,6 +454,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
+
+  /// No description provided for @typeOfVaccine.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of vaccine'**
+  String get typeOfVaccine;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

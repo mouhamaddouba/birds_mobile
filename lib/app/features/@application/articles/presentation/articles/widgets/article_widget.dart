@@ -1,7 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
 import 'package:bird_matching_app/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:bird_matching_app/app/features/@application/articles/presentation/articles/routing/articles_routing.dart';
 import 'package:bird_matching_app/app/global_widgets/app_container_widget.dart';
@@ -58,22 +57,6 @@ class ArticleWidget extends ConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
-    // return AppListTileWidget(
-    //   title: viewModel.data.title[locale],
-    //   subtitle: viewModel.data.createdAt.toString().toDate(),
-    //   prefix: AppImageWidget(
-    //     path: path,
-    //     width: AppDimensions.width50,
-    //     height: AppDimensions.height50,
-    //     fit: BoxFit.cover,
-    //   ),
-    //   onTap: () {
-    //     context.articlesToArticleDetails(
-    //       id: viewModel.data.id,
-    //     );
-    //   },
-    // );
-
     return AppContainerWidget(
       padding: EdgeInsets.zero,
       shadowBottom: true,
@@ -86,8 +69,8 @@ class ArticleWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppImageWidget(
-            // path: path,
-            path: AppAssets.imageTest,
+            path: path,
+            // path: AppAssets.imageTest,
             width: context.width,
             height: AppDimensions.height150,
             fit: BoxFit.cover,
