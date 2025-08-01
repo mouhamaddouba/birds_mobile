@@ -2,6 +2,7 @@ import 'package:bird_matching_app/app/features/@application/vaccines/presentaion
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_choose_birds_view.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_next_due_date_view.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_notes_field_view.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_vaccine_type_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -27,6 +28,9 @@ class VaccineUpsertContent extends ConsumerWidget {
             children: [
               // Birds
               VaccineUpsertChooseBirdsView(),
+
+              // Vaccine
+              // VaccineUpsertVaccineTypeView(),
 
               // Space
               Gap(

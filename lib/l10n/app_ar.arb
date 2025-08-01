@@ -59,5 +59,6 @@
   "date": "تاريخ",
   "administeredAt": "تاريخ الإعطاء",
   "nextDueDate": "تاريخ الجرعة التالية",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "typeOfVaccine": "نوع اللقاح"
 }

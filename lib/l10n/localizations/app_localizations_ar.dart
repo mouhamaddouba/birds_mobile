@@ -187,4 +187,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get edit => 'تعديل';
+
+  @override
+  String get typeOfVaccine => 'نوع اللقاح';
 }

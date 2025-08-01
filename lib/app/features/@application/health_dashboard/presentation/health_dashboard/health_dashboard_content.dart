@@ -1,5 +1,10 @@
+import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/widgets/views/health_dashboard_quick_actions_view.dart';
+import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/widgets/views/health_dashboard_statistics_view.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../../../core/values/app_dimensions.dart';
 
 class HealthDashboardContent extends ConsumerWidget {
   const HealthDashboardContent({
@@ -13,7 +18,18 @@ class HealthDashboardContent extends ConsumerWidget {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [],
+      children: [
+        // Statistics
+        HealthDashboardStatisticsView(),
+
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding20,
+        ),
+
+        //
+        // HealthDashboardQuickActionsView(),
+      ],
     );
   }
 }

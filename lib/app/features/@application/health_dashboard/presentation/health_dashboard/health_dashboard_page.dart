@@ -54,6 +54,7 @@ class _HealthDashboardPageState extends ConsumerState<HealthDashboardPage> {
     return AppBasePage(
       appBar: HealthDashboardAppBarView(),
       content: HealthDashboardContent(),
+      withHorizontalPadding: false,
     );
   }
 }

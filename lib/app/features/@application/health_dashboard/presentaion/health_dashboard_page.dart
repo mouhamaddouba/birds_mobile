@@ -11,89 +11,15 @@
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-//       appBar: AppBar(
-//         title: Text(
-//           'إدارة الصحة',
-//         ),
-//         centerTitle: true,
-//       ),
+//
 //       body: SingleChildScrollView(
 //         child: Column(
 //           crossAxisAlignment: CrossAxisAlignment.stretch,
 //           children: [
-//             // Section 1: Statistics Cards
-//             SingleChildScrollView(
-//               padding: EdgeInsetsDirectional.symmetric(
-//                 horizontal: AppDimensions.marginOrPadding10,
-//               ),
-//               scrollDirection: Axis.horizontal,
-//               child: Wrap(
-//                 spacing: AppDimensions.marginOrPadding10,
-//                 children: [
-//                   StatisticCard(
-//                     title: context.localization.activeDiseases,
-//                     value: '0',
-//                     color: Colors.orange,
-//                     icon: Icons.warning_amber_outlined,
-//                   ),
-//                   StatisticCard(
-//                     title: context.localization.totalPrevention,
-//                     value: '0',
-//                     color: Colors.cyan,
-//                     icon: Icons.shield,
-//                   ),
-//                   StatisticCard(
-//                     title: context.localization.totalVaccinations,
-//                     value: '1',
-//                     color: Colors.green,
-//                     icon: Icons.vaccines,
-//                   ),
-//                   StatisticCard(
-//                     title: context.localization.totalBirds,
-//                     value: '5',
-//                     color: Colors.blue,
-//                     icon: Icons.pets,
-//                   ),
-//                 ],
-//               ),
-//             ),
 //
-//             // Space
-//             Gap(
-//               AppDimensions.marginOrPadding20,
-//             ),
 //
 //             // Section 2: Quick Actions
-//             AppTextWidget(
-//               context.localization.quickActions,
-//               fontSize: AppDimensions.fontSize18,
-//               fontWeight: FontWeight.bold,
-//             ),
 //
-//             // Space
-//             Gap(AppDimensions.marginOrPadding10),
-//
-//             //
-//             Row(
-//               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//               children: [
-//                 QuickAction(
-//                   text: context.localization.addDiseaseRecord,
-//                   icon: Icons.medical_services,
-//                   color: Colors.amber,
-//                 ),
-//                 QuickAction(
-//                   text: context.localization.addVaccinationRecord,
-//                   icon: Icons.shield,
-//                   color: Colors.cyan,
-//                 ),
-//                 QuickAction(
-//                   text: context.localization.addPreventionRecord,
-//                   icon: Icons.vaccines,
-//                   color: Colors.green,
-//                 ),
-//               ],
-//             ),
 //             SizedBox(height: 20),
 //
 //             // Section 3: Empty Lists
@@ -126,57 +52,7 @@
 //   }
 // }
 //
-// // Component: Statistic Card
-// class StatisticCard extends StatelessWidget {
-//   final String title;
-//   final String value;
-//   final Color color;
-//   final IconData icon;
 //
-//   StatisticCard({
-//     required this.title,
-//     required this.value,
-//     required this.color,
-//     required this.icon,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Expanded(
-//       child: Container(
-//         decoration: BoxDecoration(
-//           color: color,
-//           borderRadius: BorderRadius.circular(8),
-//         ),
-//         padding: EdgeInsets.all(16),
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           children: [
-//             Icon(icon, color: Colors.white, size: 32),
-//             SizedBox(height: 8),
-//             Text(
-//               title,
-//               style: TextStyle(
-//                 color: Colors.white,
-//                 fontSize: 16,
-//                 fontWeight: FontWeight.bold,
-//               ),
-//             ),
-//             SizedBox(height: 8),
-//             Text(
-//               value,
-//               style: TextStyle(
-//                 color: Colors.white,
-//                 fontSize: 32,
-//                 fontWeight: FontWeight.bold,
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
 //
 // // Component: Quick Action Button
 // class QuickAction extends StatelessWidget {
