@@ -16,22 +16,20 @@ class HealthDashboardContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Statistics
-          HealthDashboardStatisticsView(),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Statistics
+        HealthDashboardStatisticsView(),
 
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding20,
-          ),
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding20,
+        ),
 
-          //
-          HealthDashboardQuickActionsView(),
-        ],
-      ),
+        //
+        // HealthDashboardQuickActionsView(),
+      ],
     );
   }
 }

@@ -13,7 +13,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
-import '../../../../../../global_widgets/app_list_tile_widget.dart';
 import '../providers/articles_controller_provider.dart';
 import '../providers/articles_index_provider.dart';
 
