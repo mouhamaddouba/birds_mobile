@@ -1,11 +1,11 @@
 import 'package:bird_matching_app/app/features/@application/birds/birds/birds_page.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
 import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:bird_matching_app/app/global_widgets/app_tab_bar_widget.dart';
-
 import '../../../account/presentation/account/account_page.dart';
 import '../../../articles/presentation/articles/articles_page.dart';
 import '../../../health_dashboard/presentaion/health_dashboard_page.dart';
@@ -33,7 +33,7 @@ class DashboardContent extends ConsumerWidget {
   ];
 
   final employeePages = {
-    DashboardPageEnum.health.key: HealthDashboardPage(),
+    DashboardPageEnum.health.key: VaccinesPage(),
     DashboardPageEnum.birds.key: BirdsPage(),
     DashboardPageEnum.article.key: ArticlesPage(),
     DashboardPageEnum.account.key: AccountPage(),

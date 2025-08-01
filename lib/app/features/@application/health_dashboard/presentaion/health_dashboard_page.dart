@@ -12,7 +12,9 @@ class HealthDashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('إدارة الصحة'),
+        title: Text(
+          'إدارة الصحة',
+        ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -21,31 +23,33 @@ class HealthDashboardPage extends StatelessWidget {
           children: [
             // Section 1: Statistics Cards
             SingleChildScrollView(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: AppDimensions.marginOrPadding10),
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: AppDimensions.marginOrPadding10,
+              ),
               scrollDirection: Axis.horizontal,
               child: Wrap(
                 spacing: AppDimensions.marginOrPadding10,
                 children: [
                   StatisticCard(
-                    title: 'الأمراض النشطة',
+                    title: context.localization.activeDiseases,
                     value: '0',
                     color: Colors.orange,
                     icon: Icons.warning_amber_outlined,
                   ),
                   StatisticCard(
-                    title: 'إجمالي الوقايات',
+                    title: context.localization.totalPrevention,
                     value: '0',
                     color: Colors.cyan,
                     icon: Icons.shield,
                   ),
                   StatisticCard(
-                    title: 'إجمالي اللقاحات',
+                    title: context.localization.totalVaccinations,
                     value: '1',
                     color: Colors.green,
                     icon: Icons.vaccines,
                   ),
                   StatisticCard(
-                    title: 'إجمالي الطيور',
+                    title: context.localization.totalBirds,
                     value: '5',
                     color: Colors.blue,
                     icon: Icons.pets,
@@ -219,7 +223,8 @@ class EmptyList extends StatelessWidget {
   final String message;
   final String? additionalInfo;
 
-  EmptyList({
+  const EmptyList({
+    super.key,
     required this.title,
     required this.message,
     this.additionalInfo,

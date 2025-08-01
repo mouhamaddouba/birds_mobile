@@ -184,7 +184,7 @@ class Bird {
     );
   }
 
-  static Bird get defaultObj => Bird(
+  factory Bird.defaultObj() => Bird(
         id: 0,
         birdId: '',
         userId: '',

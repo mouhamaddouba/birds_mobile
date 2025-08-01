@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+
+import '../core/enum/date_time_enum.dart';
+
+@immutable
+class DateTimePickerSheetUiState {
+  final DateTimeEnum pickMode;
+  final DateTime currentDateTime;
+  final DateTime initialValue;
+  final bool withDate;
+  final bool withTime;
+
+  const DateTimePickerSheetUiState({
+    required this.pickMode,
+    required this.currentDateTime,
+    required this.initialValue,
+    required this.withDate,
+    required this.withTime,
+  });
+
+  DateTimePickerSheetUiState.defaultObj()
+      : this(
+          pickMode: DateTimeEnum.time,
+          currentDateTime: DateTime.now(),
+          initialValue: DateTime.now(),
+          withDate: true,
+          withTime: true,
+        );
+
+  DateTimePickerSheetUiState copyWith({
+    DateTimeEnum? pickMode,
+    DateTime? currentDateTime,
+    DateTime? initialValue,
+    bool? withDate,
+    bool? withTime,
+  }) =>
+      DateTimePickerSheetUiState(
+        pickMode: pickMode ?? this.pickMode,
+        currentDateTime: currentDateTime ?? this.currentDateTime,
+        initialValue: initialValue ?? this.initialValue,
+        withDate: withDate ?? this.withDate,
+        withTime: withTime ?? this.withTime,
+      );
+}

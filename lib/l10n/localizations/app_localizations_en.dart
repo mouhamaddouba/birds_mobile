@@ -172,4 +172,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dueDate => 'Due Date';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get administeredAt => 'Administered at';
+
+  @override
+  String get nextDueDate => 'Next Due Date';
 }

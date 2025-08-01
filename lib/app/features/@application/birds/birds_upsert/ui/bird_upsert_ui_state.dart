@@ -28,7 +28,7 @@ class BirdUpsertUiState {
           id: null,
           colors: null,
           marking: null,
-          bird: Bird.defaultObj,
+          bird: Bird.defaultObj(),
           imagesToUpload: [],
           isEditingMode: false,
         );

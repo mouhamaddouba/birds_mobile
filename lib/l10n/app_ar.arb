@@ -54,5 +54,8 @@
   "addDiseaseRecord": "إضافة سجل مرض",
   "addPreventionRecord": "إضافة سجل وقاية",
   "addVaccinationRecord": "إضافة سجل لقاح",
-  "dueDate": "تاريخ الاستحقاق"
+  "dueDate": "تاريخ الاستحقاق",
+  "date": "تاريخ",
+  "administeredAt": "تاريخ الإعطاء",
+  "nextDueDate": "تاريخ الجرعة التالية"
 }

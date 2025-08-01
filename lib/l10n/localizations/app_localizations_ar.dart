@@ -172,4 +172,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get date => 'تاريخ';
+
+  @override
+  String get administeredAt => 'تاريخ الإعطاء';
+
+  @override
+  String get nextDueDate => 'تاريخ الجرعة التالية';
 }

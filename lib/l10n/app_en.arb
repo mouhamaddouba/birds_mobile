@@ -54,5 +54,8 @@
   "addDiseaseRecord": "Add Disease Record",
   "addPreventionRecord": "Add prevention Record",
   "addVaccinationRecord": "Add Vaccination Record",
-  "dueDate": "Due Date"
+  "dueDate": "Due Date",
+  "date": "Date",
+  "administeredAt": "Administered at",
+  "nextDueDate": "Next Due Date"
 }

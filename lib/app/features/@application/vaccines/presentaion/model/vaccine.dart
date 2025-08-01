@@ -92,8 +92,8 @@ class Vaccine {
       nextDueDate: DateTime.now().add(const Duration(days: 180)),
       // افتراضي: 6 أشهر
       notes: 'Vaccination administered',
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: null,
+      updatedAt: null,
       bird: null,
       vaccineType: null,
     );
