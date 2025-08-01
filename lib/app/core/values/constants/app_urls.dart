@@ -69,8 +69,8 @@ abstract class AppUrls {
     int? categoryId,
   }) =>
       'info/articles/getAll?'
-      '${perPage != null ? 'per_page=$perPage' : ''}'
-      '${categoryId != null ? '&category_id=$categoryId' : ''}';
+      // '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${categoryId != null ? '&categoryId=$categoryId' : ''}';
 
   static String articlesGet({
     int? idOrSlug,

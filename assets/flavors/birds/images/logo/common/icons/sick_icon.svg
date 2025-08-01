@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1125"
+   xml:space="preserve"
+   width="682.66669"
+   height="682.66669"
+   viewBox="0 0 682.66669 682.66669"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1129"><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1147"><path
+         d="M 0,512 H 512 V 0 H 0 Z"
+         id="path1145" /></clipPath></defs><g
+     id="g1131"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,682.66667)"><g
+       id="g1133"
+       transform="translate(379.4932,352.9399)"><path
+         d="M 0,0 -75,-43.301 0,-86.603"
+         style="fill:none;stroke:#000000;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         id="path1135" /></g><g
+       id="g1137"
+       transform="translate(131.6572,352.9399)"><path
+         d="M 0,0 75,-43.301 0,-86.603"
+         style="fill:none;stroke:#000000;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         id="path1139" /></g><g
+       id="g1141"><g
+         id="g1143"
+         clip-path="url(#clipPath1147)"><g
+           id="g1149"
+           transform="translate(497,256)"><path
+             d="m 0,0 c 0,-133.101 -107.899,-241 -241,-241 -133.101,0 -241,107.899 -241,241 0,133.101 107.899,241 241,241 C -107.899,241 0,133.101 0,0 Z"
+             style="fill:none;stroke:#000000;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+             id="path1151" /></g><g
+           id="g1153"
+           transform="translate(118.333,197.7344)"><path
+             d="M 0,0 45.886,-34.443 91.772,0 137.66,-34.443 183.547,0 229.44,-34.443 275.334,0"
+             style="fill:none;stroke:#000000;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+             id="path1155" /></g></g></g></g></svg>

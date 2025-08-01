@@ -33,7 +33,7 @@ class PreventionsAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            context.localization.preventions,
+            'context.localization.preventions',
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

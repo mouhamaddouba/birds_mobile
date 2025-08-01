@@ -33,7 +33,7 @@ class HealthDashboardAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            context.localization.healthDashboard,
+            'context.localization.healthDashboard',
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,
