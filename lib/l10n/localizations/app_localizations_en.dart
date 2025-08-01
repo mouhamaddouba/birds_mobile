@@ -181,4 +181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextDueDate => 'Next Due Date';
+
+  @override
+  String get edit => 'Edit';
 }

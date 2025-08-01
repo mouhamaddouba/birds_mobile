@@ -41,7 +41,7 @@ class GeneralOperationSheetContent extends ConsumerWidget {
         // Delete
         if (withDelete)
           GeneralOperationsSheetOperationWidget(
-            title: 'Delete',
+            title: context.localization.delete,
             iconData: Icons.delete_outline_rounded,
             onTap: onDelete,
             color: AppColors.red01,
@@ -50,7 +50,7 @@ class GeneralOperationSheetContent extends ConsumerWidget {
         // Edit
         if (withEdit)
           GeneralOperationsSheetOperationWidget(
-            title: 'Edit',
+            title: context.localization.edit,
             iconData: Icons.edit_outlined,
             onTap: onEdit,
           ),

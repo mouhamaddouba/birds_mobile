@@ -181,4 +181,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextDueDate => 'تاريخ الجرعة التالية';
+
+  @override
+  String get edit => 'تعديل';
 }

@@ -57,5 +57,6 @@
   "dueDate": "Due Date",
   "date": "Date",
   "administeredAt": "Administered at",
-  "nextDueDate": "Next Due Date"
+  "nextDueDate": "Next Due Date",
+  "edit": "Edit"
 }
