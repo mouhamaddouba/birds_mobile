@@ -117,6 +117,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addBird => 'Add bird';
 
   @override
+  String get birdInfo => 'Bird info';
+
+  @override
   String get images => 'Images';
 
   @override

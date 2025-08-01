@@ -117,6 +117,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addBird => 'إضافة طائر';
 
   @override
+  String get birdInfo => 'معلومات الطائر';
+
+  @override
   String get images => 'الصور';
 
   @override

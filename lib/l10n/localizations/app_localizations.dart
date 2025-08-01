@@ -311,6 +311,12 @@ abstract class AppLocalizations {
   /// **'Add bird'**
   String get addBird;
 
+  /// No description provided for @birdInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird info'**
+  String get birdInfo;
+
   /// No description provided for @images.
   ///
   /// In en, this message translates to:
