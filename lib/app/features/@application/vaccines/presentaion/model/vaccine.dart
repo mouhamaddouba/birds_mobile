@@ -1,0 +1,176 @@
+import '../../../birds/birds/models/bird.dart';
+
+class Vaccine {
+  final int? id;
+  final int? birdId;
+  final int? vaccineTypeId;
+  final DateTime? dateAdministered;
+  final DateTime? nextDueDate;
+  final String? notes;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final Bird? bird;
+  final VaccineType? vaccineType;
+
+  Vaccine({
+    required this.id,
+    required this.birdId,
+    required this.vaccineTypeId,
+    required this.dateAdministered,
+    required this.nextDueDate,
+    required this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.bird,
+    required this.vaccineType,
+  });
+
+  factory Vaccine.fromJson(Map<String, dynamic> json) {
+    return Vaccine(
+      id: json['id'] as int?,
+      birdId: int.tryParse(json['bird_id'] ?? ''),
+      vaccineTypeId: int.tryParse(json['vaccine_type_id'] ?? ''),
+      dateAdministered: DateTime.tryParse(json['date_administered'] ?? ''),
+      nextDueDate: DateTime.tryParse(json['next_due_date'] ?? ''),
+      notes: json['notes'] as String?,
+      createdAt: DateTime.tryParse(json['created_at'] ?? ''),
+      updatedAt: DateTime.tryParse(json['updated_at'] ?? ''),
+      bird: json['bird'] != null ? Bird.fromJson(json['bird']) : null,
+      vaccineType: json['vaccine_type'] != null ? VaccineType.fromJson(json['vaccine_type']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bird_id': birdId?.toString(),
+      'vaccine_type_id': vaccineTypeId?.toString(),
+      'date_administered': dateAdministered?.toIso8601String(),
+      'next_due_date': nextDueDate?.toIso8601String(),
+      'notes': notes,
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
+      'bird': bird?.toJson(),
+      'vaccine_type': vaccineType?.toJson(),
+    };
+  }
+
+  // ✅ copyWith
+  Vaccine copyWith({
+    int? id,
+    int? birdId,
+    int? vaccineTypeId,
+    DateTime? dateAdministered,
+    DateTime? nextDueDate,
+    String? notes,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Bird? bird,
+    VaccineType? vaccineType,
+  }) {
+    return Vaccine(
+      id: id ?? this.id,
+      birdId: birdId ?? this.birdId,
+      vaccineTypeId: vaccineTypeId ?? this.vaccineTypeId,
+      dateAdministered: dateAdministered ?? this.dateAdministered,
+      nextDueDate: nextDueDate ?? this.nextDueDate,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      bird: bird ?? this.bird,
+      vaccineType: vaccineType ?? this.vaccineType,
+    );
+  }
+
+  // ✅ defaultObj
+  static Vaccine defaultObj() {
+    return Vaccine(
+      id: null,
+      birdId: null,
+      vaccineTypeId: null,
+      dateAdministered: DateTime.now(),
+      nextDueDate: DateTime.now().add(const Duration(days: 180)),
+      // افتراضي: 6 أشهر
+      notes: 'Vaccination administered',
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+      bird: null,
+      vaccineType: null,
+    );
+  }
+
+  @override
+  String toString() {
+    return 'VaccinationRecord{id: $id, birdId: $birdId, dateAdministered: $dateAdministered, nextDueDate: $nextDueDate}';
+  }
+}
+
+class VaccineType {
+  final int? id;
+  final Map<String, String> name;
+  final Map<String, String> description;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  VaccineType({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory VaccineType.fromJson(Map<String, dynamic> json) {
+    return VaccineType(
+      id: json['id'] as int?,
+      name: {
+        'en': (json['name']?['en'] as String?) ?? '',
+        'ar': (json['name']?['ar'] as String?) ?? '',
+      },
+      description: {
+        'en': (json['description']?['en'] as String?) ?? '',
+        'ar': (json['description']?['ar'] as String?) ?? '',
+      },
+      createdAt: DateTime.tryParse(json['created_at'] ?? ''),
+      updatedAt: DateTime.tryParse(json['updated_at'] ?? ''),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'description': description,
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
+    };
+  }
+
+  // ✅ copyWith
+  VaccineType copyWith({
+    int? id,
+    Map<String, String>? name,
+    Map<String, String>? description,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return VaccineType(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  // ✅ defaultObj
+  static VaccineType defaultObj() {
+    return VaccineType(
+      id: null,
+      name: {},
+      description: {},
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+  }
+}

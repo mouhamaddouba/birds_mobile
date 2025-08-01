@@ -1,0 +1,118 @@
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
+import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
+import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
+
+import '../../model/vaccine.dart';
+import '../providers/vaccines_controller_provider.dart';
+import '../providers/vaccines_index_provider.dart';
+
+class VaccineWidget extends ConsumerWidget {
+  const VaccineWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final viewModels = ref.watch(
+      vaccinesControllerProvider.select(
+        (value) => value.viewModels,
+      ),
+    );
+
+    final index = ref.watch(
+      vaccinesIndexProvider,
+    );
+
+    final viewModel = viewModels[index];
+    final name = viewModel.data.bird?.ringNumber ?? '';
+
+    return AppRippleWidget(
+      child: AppListTileWidget(
+        title: name,
+      ),
+      onLongPress: () {
+        _deleteAndEdit(
+          context: context,
+          ref: ref,
+          vaccine: viewModel.data,
+        );
+      },
+    );
+  }
+
+  Future<void> _deleteAndEdit({
+    required BuildContext context,
+    required WidgetRef ref,
+    required Vaccine vaccine,
+  }) async {
+    final result = await context.showAppModalBottomSheet(
+      isScrollControlled: false,
+      widget: GeneralOperationSheetView(
+        withEdit: true,
+        withDelete: true,
+        onDelete: () async {
+          context.pop();
+
+          await context.showAlertDialog(
+            message: context.localization.areYouSureYouWantToDelete,
+            dialogTypeEnum: DialogTypeEnum.danger,
+            textOk: context.localization.delete,
+            onCancel: () {
+              context.pop();
+            },
+            onOk: () async {
+              context.pop();
+
+              final controller = ref.read(
+                vaccinesControllerProvider.notifier,
+              );
+              await controller.delete(
+                id: vaccine.id,
+                onFailure: (
+                  String message,
+                  DialogTypeEnum dialogTypeEnum,
+                ) async {
+                  await context.showAlertDialog(
+                    message: message,
+                    dialogTypeEnum: dialogTypeEnum,
+                  );
+                },
+              );
+            },
+          );
+        },
+        onEdit: () async {
+          context.pop();
+
+          await context.toVaccineUpsert(
+            vaccine: vaccine,
+          );
+
+          final controller = ref.read(
+            vaccinesControllerProvider.notifier,
+          );
+          controller.refresh(
+            onFailure: (
+              message,
+              dialogTypeEnum,
+            ) async {
+              await context.showAlertDialog(
+                message: message,
+                dialogTypeEnum: dialogTypeEnum,
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}

@@ -96,6 +96,39 @@ class Bird {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bird_id': birdId,
+      'user_id': userId,
+      'sire_id': sireId,
+      'dam_id': damId,
+      'color_id': colorId,
+      'hatch_year': hatchYear,
+      'ring_number': ringNumber,
+      'sex': sex,
+      'status': status,
+      'remarks': remarks,
+      'is_foster': isFoster,
+      'cage_number': cageNumber,
+      'male_ring_number': maleRingNumber,
+      'hen_ring_number': henRingNumber,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'deleted_at': deletedAt,
+
+      // Nested objects
+      'markings': markings.map((e) => e.toJson()).toList(),
+      'primary_image': primaryImage?.toJson(),
+      'color': color.toJson(),
+      'images': images.map((e) => e.toJson()).toList(),
+
+      // Parents (sire/dam)
+      'sire': sire?.toJson(),
+      'dam': dam?.toJson(),
+    };
+  }
+
   // 🔁 copyWith method
   Bird copyWith({
     int? id,
@@ -204,6 +237,16 @@ class Marking {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name, // Map<String, String>
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'pivot': pivot, // Map<String, dynamic>
+    };
+  }
+
   Marking copyWith({
     int? id,
     Map<String, String>? name,
@@ -270,6 +313,18 @@ class Image {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bird_id': birdId,
+      'image_path': imagePath,
+      'is_primary': isPrimary,
+      'display_order': displayOrder,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+    };
+  }
+
   Image copyWith({
     int? id,
     String? birdId,
@@ -324,6 +379,16 @@ class Color {
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name, // Map<String, String>
+      'is_active': isActive,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+    };
   }
 
   Color copyWith({

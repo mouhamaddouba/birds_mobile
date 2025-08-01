@@ -1,4 +1,7 @@
 enum DashboardPageEnum {
+  health(
+    key: 'health',
+  ),
   birds(
     key: 'birds',
   ),

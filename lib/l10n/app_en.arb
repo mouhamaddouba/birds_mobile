@@ -40,5 +40,19 @@
   "image": "Image",
   "addBirdImages": "Add bird images",
   "maximumImagesAllowed": "Maximum 5 images allowed",
-  "chooseMarking": "Choose marking"
+  "chooseMarking": "Choose marking",
+  "delete": "Delete",
+  "areYouSureYouWantToDelete": "Are you sure you want to delete?",
+  "vaccines": "Vaccines",
+  "vaccineInfo": "Vaccine info",
+  "healthManagement": "Health Management",
+  "activeDiseases": "Active Diseases",
+  "totalPrevention": "Total prevention",
+  "totalVaccinations": "Total Vaccinations",
+  "totalBirds": "Total Birds",
+  "quickActions": "Quick Actions",
+  "addDiseaseRecord": "Add Disease Record",
+  "addPreventionRecord": "Add prevention Record",
+  "addVaccinationRecord": "Add Vaccination Record",
+  "dueDate": "Due Date"
 }

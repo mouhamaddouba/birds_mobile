@@ -130,4 +130,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseMarking => 'اختر العلامة';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get areYouSureYouWantToDelete => 'هل أنت متأكد أنك تريد الحذف؟';
+
+  @override
+  String get vaccines => 'اللقاحات';
+
+  @override
+  String get vaccineInfo => 'معلومات اللقاح';
+
+  @override
+  String get healthManagement => 'إدارة الصحة';
+
+  @override
+  String get activeDiseases => 'الأمراض النشطة';
+
+  @override
+  String get totalPrevention => 'إجمالي الوقايات';
+
+  @override
+  String get totalVaccinations => 'إجمالي اللقاحات';
+
+  @override
+  String get totalBirds => 'إجمالي الطيور';
+
+  @override
+  String get quickActions => 'إجراءات سريعة';
+
+  @override
+  String get addDiseaseRecord => 'إضافة سجل مرض';
+
+  @override
+  String get addPreventionRecord => 'إضافة سجل وقاية';
+
+  @override
+  String get addVaccinationRecord => 'إضافة سجل لقاح';
+
+  @override
+  String get dueDate => 'تاريخ الاستحقاق';
 }

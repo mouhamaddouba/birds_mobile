@@ -80,6 +80,88 @@ abstract class AppUrls {
 
   /// endregion Articles
 
+  ///region Vaccines
+
+  static String get vaccineUpsert => 'health/vaccines/upsert';
+
+  static String vaccineGet(
+    int? id,
+  ) =>
+      'health/vaccines/get?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String deleteVaccine(
+    int? id,
+  ) =>
+      'health/vaccines/delete?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String vaccineGetAll(
+    int? perPage,
+    int? id,
+    int? birdId,
+  ) =>
+      'health/vaccines/getAll?'
+      '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${id != null ? '&id=$id' : ''}'
+      '${birdId != null ? '&bird_id=$birdId' : ''}';
+
+  ///endregion Vaccines
+
+  ///region Disease
+
+  static String get diseaseUpsert => 'health/diseases/upsert';
+
+  static String diseaseGet(
+    int? id,
+  ) =>
+      'health/diseases/get?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String deleteDisease(
+    int? id,
+  ) =>
+      'health/diseases/delete?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String diseaseGetAll(
+    int? perPage,
+    int? birdId,
+  ) =>
+      'health/diseases/getAll?'
+      '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${birdId != null ? '&birdId=$birdId' : ''}';
+
+  ///endregion Disease
+
+  ///region Prevention
+
+  static String get preventionsUpsert => 'health/preventions/upsert';
+
+  static String preventionGet(
+    int? id,
+  ) =>
+      'health/preventions/get?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String deletePrevention(
+    int? id,
+  ) =>
+      'health/preventions/delete?'
+      '${id != null ? 'id=$id' : ''}';
+
+  static String preventionsGetAll(
+    int? perPage,
+    int? id,
+    int? birdId,
+  ) =>
+      'health/preventions/getAll?'
+      '${perPage != null ? 'per_page=$perPage' : ''}'
+      '${id != null ? '&id=$id' : ''}'
+      '${birdId != null ? '&birdId=$birdId' : ''}';
+
+  ///endregion Prevention
+
   static String get colors => 'birds/colors/getAll';
 
   static String get markings => 'birds/markings/getAll';

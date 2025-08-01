@@ -340,6 +340,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose marking'**
   String get chooseMarking;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @areYouSureYouWantToDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete?'**
+  String get areYouSureYouWantToDelete;
+
+  /// No description provided for @vaccines.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccines'**
+  String get vaccines;
+
+  /// No description provided for @vaccineInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccine info'**
+  String get vaccineInfo;
+
+  /// No description provided for @healthManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Management'**
+  String get healthManagement;
+
+  /// No description provided for @activeDiseases.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Diseases'**
+  String get activeDiseases;
+
+  /// No description provided for @totalPrevention.
+  ///
+  /// In en, this message translates to:
+  /// **'Total prevention'**
+  String get totalPrevention;
+
+  /// No description provided for @totalVaccinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Vaccinations'**
+  String get totalVaccinations;
+
+  /// No description provided for @totalBirds.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Birds'**
+  String get totalBirds;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @addDiseaseRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Disease Record'**
+  String get addDiseaseRecord;
+
+  /// No description provided for @addPreventionRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add prevention Record'**
+  String get addPreventionRecord;
+
+  /// No description provided for @addVaccinationRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Vaccination Record'**
+  String get addVaccinationRecord;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get dueDate;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

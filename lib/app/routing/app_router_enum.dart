@@ -49,11 +49,19 @@ enum AppRouterEnum {
     name: 'articleDetails',
   ),
 
+
+
+  // Account Update
+  vaccineUpsert(
+    path: '/vaccineUpsert',
+    name: 'vaccineUpsert',
+  ),
   // Account Update
   accountUpdate(
     path: '/accountUpdate',
     name: 'accountUpdate',
   ),
+
 
   // Password Update
   passwordUpdate(

@@ -33,13 +33,11 @@ class BirdCardWidget extends HookConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     final viewModels = ref.watch(
       birdsControllerProvider.select(
-        (value) => value.viewModels,
+            (value) => value.viewModels,
       ),
     );
 
@@ -49,14 +47,16 @@ class BirdCardWidget extends HookConsumerWidget {
 
     final localeKey = ref
         .read(
-          appStorageProvider,
-        )
+      appStorageProvider,
+    )
         .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+      key: AppStorageKeys.localeKey,
+      defaultValue: AppLocalization.arabicLocale,
+    );
 
-    final locale = localeKey.split('_').first;
+    final locale = localeKey
+        .split('_')
+        .first;
 
     return AppRippleWidget(
       onTap: () async {
@@ -87,10 +87,8 @@ class BirdCardWidget extends HookConsumerWidget {
                 final controller = ref.read(birdsControllerProvider.notifier);
                 controller.delete(
                   id: bird.id,
-                  onFailure: (
-                    message,
-                    dialogTypeEnum,
-                  ) async {
+                  onFailure: (message,
+                      dialogTypeEnum,) async {
                     context.showAlertDialog(
                       message: message,
                       dialogTypeEnum: dialogTypeEnum,
@@ -109,10 +107,12 @@ class BirdCardWidget extends HookConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
             /// List before expanded
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 /// Image
                 AppImageWidget(
                   path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
@@ -147,7 +147,7 @@ class BirdCardWidget extends HookConsumerWidget {
                             AppTextWidget(
                               bird.status.toString(),
                               textColor:
-                                  bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
+                              bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
                               backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
                                   ? AppColors.red01
                                   : AppColors.green07,
@@ -228,11 +228,11 @@ class BirdCardWidget extends HookConsumerWidget {
                               bird.markings.isEmpty
                                   ? context.localization.noFound
                                   : bird.markings
-                                      .map(
-                                        (e) => e.name[locale],
-                                      )
-                                      .toList()
-                                      .join('_'),
+                                  .map(
+                                    (e) => e.name[locale],
+                              )
+                                  .toList()
+                                  .join('_'),
                               textColor: AppColors.black03,
                               fontSize: AppDimensions.fontSize14,
                               fontWeight: FontWeight.w700,

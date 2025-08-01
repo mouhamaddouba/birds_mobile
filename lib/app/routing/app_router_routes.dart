@@ -13,6 +13,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
 import '../features/@application/splash/presentation/splash/splash_page.dart';
+import '../features/@application/vaccines/presentaion/model/vaccine.dart';
+import '../features/@application/vaccines/presentaion/vaccine_upsert/vaccine_upsert_page.dart';
 import '../global_widgets/app_error_widget.dart';
 import 'app_router_keys.dart';
 
@@ -131,6 +133,30 @@ abstract class AppRouterRoutes {
 
           return ArticleDetailsPage(
             id: id,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    /// Vaccine upsert
+    GoRoute(
+      path: AppRouterEnum.vaccineUpsert.path,
+      name: AppRouterEnum.vaccineUpsert.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final vaccine = extra[AppRouterKeys.vaccine] as Vaccine?;
+
+          return VaccineUpsertPage(
+            vaccine: vaccine,
           );
         }
 

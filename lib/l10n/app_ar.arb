@@ -40,5 +40,19 @@
   "image": "الصورة",
   "addBirdImages": "إضافة صور للطائر ",
   "maximumImagesAllowed": "حد أقصى 5 صور",
-  "chooseMarking": "اختر العلامة"
+  "chooseMarking": "اختر العلامة",
+  "delete": "حذف",
+  "areYouSureYouWantToDelete": "هل أنت متأكد أنك تريد الحذف؟",
+  "vaccines": "اللقاحات",
+  "vaccineInfo": "معلومات اللقاح",
+  "healthManagement": "إدارة الصحة",
+  "activeDiseases": "الأمراض النشطة",
+  "totalPrevention": "إجمالي الوقايات",
+  "totalVaccinations": "إجمالي اللقاحات",
+  "totalBirds": "إجمالي الطيور",
+  "quickActions": "إجراءات سريعة",
+  "addDiseaseRecord": "إضافة سجل مرض",
+  "addPreventionRecord": "إضافة سجل وقاية",
+  "addVaccinationRecord": "إضافة سجل لقاح",
+  "dueDate": "تاريخ الاستحقاق"
 }

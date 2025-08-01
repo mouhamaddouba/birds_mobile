@@ -130,4 +130,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseMarking => 'Choose marking';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get areYouSureYouWantToDelete => 'Are you sure you want to delete?';
+
+  @override
+  String get vaccines => 'Vaccines';
+
+  @override
+  String get vaccineInfo => 'Vaccine info';
+
+  @override
+  String get healthManagement => 'Health Management';
+
+  @override
+  String get activeDiseases => 'Active Diseases';
+
+  @override
+  String get totalPrevention => 'Total prevention';
+
+  @override
+  String get totalVaccinations => 'Total Vaccinations';
+
+  @override
+  String get totalBirds => 'Total Birds';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get addDiseaseRecord => 'Add Disease Record';
+
+  @override
+  String get addPreventionRecord => 'Add prevention Record';
+
+  @override
+  String get addVaccinationRecord => 'Add Vaccination Record';
+
+  @override
+  String get dueDate => 'Due Date';
 }
