@@ -27,6 +27,7 @@ class GeneralOperationsSheetOperationWidget extends StatelessWidget {
       title,
       fontSize: AppDimensions.fontSize16,
       textColor: color ?? context.theme.textTheme.titleMedium!.color,
+      isCenterVertical: true,
       prefix: AppIconWidget(
         iconData: iconData,
         size: AppDimensions.iconSize22,

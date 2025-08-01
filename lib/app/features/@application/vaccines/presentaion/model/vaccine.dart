@@ -88,20 +88,14 @@ class Vaccine {
       id: null,
       birdId: null,
       vaccineTypeId: null,
-      dateAdministered: DateTime.now(),
-      nextDueDate: DateTime.now().add(const Duration(days: 180)),
-      // افتراضي: 6 أشهر
-      notes: 'Vaccination administered',
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      dateAdministered: null,
+      nextDueDate: null,
+      notes: '',
+      createdAt: null,
+      updatedAt: null,
       bird: null,
       vaccineType: null,
     );
-  }
-
-  @override
-  String toString() {
-    return 'VaccinationRecord{id: $id, birdId: $birdId, dateAdministered: $dateAdministered, nextDueDate: $nextDueDate}';
   }
 }
 

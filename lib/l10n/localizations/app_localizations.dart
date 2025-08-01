@@ -311,6 +311,12 @@ abstract class AppLocalizations {
   /// **'Add bird'**
   String get addBird;
 
+  /// No description provided for @birdInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird info'**
+  String get birdInfo;
+
   /// No description provided for @images.
   ///
   /// In en, this message translates to:
@@ -424,6 +430,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Due Date'**
   String get dueDate;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @administeredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Administered at'**
+  String get administeredAt;
+
+  /// No description provided for @nextDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Due Date'**
+  String get nextDueDate;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

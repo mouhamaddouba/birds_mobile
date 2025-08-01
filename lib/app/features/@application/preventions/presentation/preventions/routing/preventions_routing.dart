@@ -7,11 +7,11 @@ extension PreventionsRouting on BuildContext {
   // Future<dynamic> toPreventionUpsert({
   //   required String? id,
   // }) {
-  //   return pushNamed(
-  //     AppRouterEnum.preventionUpsert.name,
-  //     extra: {
-  //       AppRouterKeys.preventionId: id,
-  //     },
-  //   );
+    // return pushNamed(
+    //   AppRouterEnum.preventionUpsert.name,
+    //   extra: {
+    //     AppRouterKeys.preventionId: id,
+    //   },
+    // );
   // }
 }

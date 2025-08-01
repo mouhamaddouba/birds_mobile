@@ -117,6 +117,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addBird => 'Add bird';
 
   @override
+  String get birdInfo => 'Bird info';
+
+  @override
   String get images => 'Images';
 
   @override
@@ -172,4 +175,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dueDate => 'Due Date';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get administeredAt => 'Administered at';
+
+  @override
+  String get nextDueDate => 'Next Due Date';
+
+  @override
+  String get edit => 'Edit';
 }

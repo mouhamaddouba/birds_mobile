@@ -1,12 +1,13 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds_sheet/widgets/choose_birds_widget.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/providers/vaccine_upsert_controller_provider.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/providers/vaccines_controller_provider.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_administered_at_view.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_choose_birds_view.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_next_due_date_view.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_notes_field_view.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'widgets/views/vaccine_upsert_submit_view.dart';
-import 'widgets/views/vaccineupsert_name_level_field_view.dart';
 
 class VaccineUpsertContent extends ConsumerWidget {
   const VaccineUpsertContent({
@@ -24,26 +25,32 @@ class VaccineUpsertContent extends ConsumerWidget {
         Expanded(
           child: Column(
             children: [
-              ChooseBirdsWidget(
-                isEnabled: true,
-                onChanged: (bird) {
-                  final vaccine = ref
-                      .read(
-                        vaccineUpsertControllerProvider,
-                      )
-                      .vaccine;
+              // Birds
+              VaccineUpsertChooseBirdsView(),
 
-                  final controller = ref.read(
-                    vaccineUpsertControllerProvider.notifier,
-                  );
-                  controller.updateVaccine(
-                    value: vaccine.copyWith(
-                      bird: bird,
-                    ),
-                  );
-                },
+              // Space
+              Gap(
+                AppDimensions.marginOrPadding10,
               ),
-              VaccineUpsertNameVaccineFieldView(),
+
+              // AdministeredAt
+              VaccineUpsertAdministeredAtView(),
+
+              // Space
+              Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+              // NextDueDate
+              VaccineUpsertNextDueDateView(),
+
+              // Space
+              Gap(
+                AppDimensions.marginOrPadding10,
+              ),
+
+              // Notes
+              VaccineUpsertNotesFieldView(),
             ],
           ),
         ),
