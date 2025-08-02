@@ -67,37 +67,35 @@ class QuickAction extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Expanded(
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius08,
-            ),
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            AppDimensions.radius08,
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppIconWidget(
-              iconData: icon,
-              color: Colors.white,
-            ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AppIconWidget(
+            iconData: icon,
+            color: Colors.white,
+          ),
 
-            // Space
-            Gap(
-              AppDimensions.marginOrPadding08,
-            ),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding08,
+          ),
 
-            //
-            AppTextWidget(
-              text,
-              textColor: Colors.white,
-            ),
-          ],
-        ),
+          //
+          AppTextWidget(
+            text,
+            textColor: Colors.white,
+          ),
+        ],
       ),
     );
   }

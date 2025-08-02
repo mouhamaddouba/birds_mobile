@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../core/values/app_dimensions.dart';
 
+
 class HealthDashboardContent extends ConsumerWidget {
   const HealthDashboardContent({
     super.key,
@@ -17,18 +18,17 @@ class HealthDashboardContent extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Statistics
         HealthDashboardStatisticsView(),
 
-        // Space
+        // // Space
         Gap(
           AppDimensions.marginOrPadding20,
         ),
 
         //
-        // HealthDashboardQuickActionsView(),
+        HealthDashboardQuickActionsView(),
       ],
     );
   }

@@ -1,9 +1,11 @@
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:bird_matching_app/app/global_widgets/app_back_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 
 class HealthDashboardStatisticsView extends ConsumerWidget {
@@ -22,6 +24,7 @@ class HealthDashboardStatisticsView extends ConsumerWidget {
       ),
       scrollDirection: Axis.horizontal,
       child: Wrap(
+        direction: Axis.horizontal,
         spacing: AppDimensions.marginOrPadding10,
         children: [
           StatisticCard(
@@ -72,52 +75,50 @@ class StatisticCard extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Expanded(
-      child: Container(
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radius08,
+    return Container(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(
+          AppDimensions.radius08,
+        ),
+      ),
+      padding: EdgeInsets.all(
+        AppDimensions.marginOrPadding16,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AppIconWidget(
+            iconData: icon,
+            color: Colors.white,
+            size: AppDimensions.iconSize32,
           ),
-        ),
-        padding: EdgeInsets.all(
-          AppDimensions.marginOrPadding16,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppIconWidget(
-              iconData: icon,
-              color: Colors.white,
-              size: AppDimensions.iconSize32,
-            ),
 
-            // Space
-            Gap(
-              AppDimensions.marginOrPadding08,
-            ),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding08,
+          ),
 
-            //
-            AppTextWidget(
-              title,
-              textColor: Colors.white,
-              fontSize: AppDimensions.fontSize16,
-              fontWeight: FontWeight.bold,
-            ),
+          //
+          AppTextWidget(
+            title,
+            textColor: Colors.white,
+            fontSize: AppDimensions.fontSize16,
+            fontWeight: FontWeight.bold,
+          ),
 
-            // Space
-            Gap(
-              AppDimensions.marginOrPadding08,
-            ),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding08,
+          ),
 
-            AppTextWidget(
-              value,
-              textColor: Colors.white,
-              fontSize: AppDimensions.fontSize16,
-              fontWeight: FontWeight.bold,
-            ),
-          ],
-        ),
+          AppTextWidget(
+            value,
+            textColor: Colors.white,
+            fontSize: AppDimensions.fontSize16,
+            fontWeight: FontWeight.bold,
+          ),
+        ],
       ),
     );
   }
