@@ -38,13 +38,13 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
               )
               .vaccine;
 
-
           final controller = ref.read(
             vaccineUpsertControllerProvider.notifier,
           );
           controller.updateVaccine(
             value: vaccine.copyWith(
               bird: bird,
+              clearBird: bird == null,
             ),
           );
         },

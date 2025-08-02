@@ -32,8 +32,11 @@ class PreventionUpsertSubmitView extends HookConsumerWidget {
       ),
     );
 
-    final preventionNameIsEmpty = prevention.bird.ringNumber.isEmpty == true;
-    final buttonIsDisabled = preventionNameIsEmpty;
+    final vaccineNameIsNull = prevention.bird == null;
+    final nextDueDateIsNull = prevention.nextDueDate == null;
+    final administeredAtIsNull = prevention.administeredAt == null;
+    final notesIsNull = prevention.notes == null || prevention.notes?.isEmpty == true;
+    final buttonIsDisabled = vaccineNameIsNull || nextDueDateIsNull || administeredAtIsNull || notesIsNull;
 
     return AppButtonWidget(
       text: context.localization.save,

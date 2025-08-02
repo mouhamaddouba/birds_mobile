@@ -33,7 +33,7 @@ class PreventionWidget extends ConsumerWidget {
     );
 
     final viewModel = viewModels[index];
-    final name = viewModel.data.bird.ringNumber ?? '';
+    final name = viewModel.data.bird?.ringNumber ?? '';
 
     return AppRippleWidget(
       child: AppListTileWidget(

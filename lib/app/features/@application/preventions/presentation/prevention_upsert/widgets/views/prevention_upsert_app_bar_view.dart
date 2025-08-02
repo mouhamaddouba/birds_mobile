@@ -18,6 +18,17 @@ class PreventionUpsertAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+
+    final isLoading = ref.watch(
+      preventionUpsertControllerProvider.select(
+            (value) => value.isLoading,
+      ),
+    );
+
+    if (isLoading) {
+      return SizedBox.shrink();
+    }
+
     final isEditingMode = ref.watch(
       preventionUpsertControllerProvider.select(
         (value) => value.isEditingMode,
@@ -51,6 +62,7 @@ class PreventionUpsertAppBarView extends ConsumerWidget {
             maxLines: 1,
           ),
         ),
+
 
         if (!clearEditingMode)
           AppIconWidget(

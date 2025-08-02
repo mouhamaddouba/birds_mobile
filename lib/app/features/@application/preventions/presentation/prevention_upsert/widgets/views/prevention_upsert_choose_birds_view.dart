@@ -32,7 +32,7 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
         isEnabled: isEditingMode,
         bird: prevention.bird,
         onChanged: (bird) {
-          final prevention = ref
+          prevention = ref
               .read(
                 preventionUpsertControllerProvider,
               )
@@ -44,6 +44,7 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
           controller.updatePrevention(
             value: prevention.copyWith(
               bird: bird,
+              clearBird: bird == null,
             ),
           );
         },

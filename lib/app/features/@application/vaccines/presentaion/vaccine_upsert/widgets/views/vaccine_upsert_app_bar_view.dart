@@ -17,6 +17,22 @@ class VaccineUpsertAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final clearEditingMode = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.clearEditingMode,
+      ),
+    );
+
+    final isLoading = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+
+    if (isLoading) {
+      return SizedBox.shrink();
+    }
+
     final isEditingMode = ref.watch(
       vaccineUpsertControllerProvider.select(
         (value) => value.isEditingMode,
@@ -33,7 +49,6 @@ class VaccineUpsertAppBarView extends ConsumerWidget {
           width: AppDimensions.width16,
         ),
 
-
         // Title
         Expanded(
           child: AppTextWidget(
@@ -46,17 +61,18 @@ class VaccineUpsertAppBarView extends ConsumerWidget {
           ),
         ),
 
-        AppIconWidget(
-          iconData: isEditingMode ? Icons.edit_off_rounded : Icons.edit,
-          color: context.theme.colorScheme.primary,
-          onTap: () {
-            final controller = ref.read(
-              vaccineUpsertControllerProvider.notifier,
-            );
+        if (!clearEditingMode)
+          AppIconWidget(
+            iconData: isEditingMode ? Icons.edit_off_rounded : Icons.edit,
+            color: context.theme.colorScheme.primary,
+            onTap: () {
+              final controller = ref.read(
+                vaccineUpsertControllerProvider.notifier,
+              );
 
-            controller.toggleIsEditingMode();
-          },
-        )
+              controller.toggleIsEditingMode();
+            },
+          )
       ],
     );
   }

@@ -14,10 +14,9 @@ class PreventionUpsertAdministeredAtView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-
     final isEditingMode = ref.watch(
       preventionUpsertControllerProvider.select(
-            (value) => value.isEditingMode,
+        (value) => value.isEditingMode,
       ),
     );
 
@@ -49,6 +48,7 @@ class PreventionUpsertAdministeredAtView extends ConsumerWidget {
           controller.updatePrevention(
             value: prevention.copyWith(
               administeredAt: dateTime,
+              clearAdministeredAt: dateTime == null,
             ),
           );
         },

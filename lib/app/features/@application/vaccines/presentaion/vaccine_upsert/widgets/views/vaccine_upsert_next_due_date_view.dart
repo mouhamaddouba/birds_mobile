@@ -16,7 +16,7 @@ class VaccineUpsertNextDueDateView extends ConsumerWidget {
   ) {
     final isEditingMode = ref.watch(
       vaccineUpsertControllerProvider.select(
-            (value) => value.isEditingMode,
+        (value) => value.isEditingMode,
       ),
     );
 
@@ -29,8 +29,7 @@ class VaccineUpsertNextDueDateView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.nextDueDate,
       valueWidget: AppDateTimePickWidget(
-
-        isEnabled:isEditingMode ,
+        isEnabled: isEditingMode,
         dateTime: vaccine.nextDueDate,
         withDate: true,
         withTime: false,
@@ -49,6 +48,7 @@ class VaccineUpsertNextDueDateView extends ConsumerWidget {
           controller.updateVaccine(
             value: vaccine.copyWith(
               nextDueDate: dateTime,
+              clearNextDueDate: dateTime == null,
             ),
           );
         },

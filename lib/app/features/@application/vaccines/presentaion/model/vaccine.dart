@@ -43,7 +43,6 @@ class Vaccine {
     );
   }
 
-
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -65,23 +64,26 @@ class Vaccine {
     int? birdId,
     int? vaccineTypeId,
     DateTime? dateAdministered,
+    bool clearDateAdministered = false,
     DateTime? nextDueDate,
+    bool clearNextDueDate = false,
     String? notes,
     DateTime? createdAt,
     DateTime? updatedAt,
     Bird? bird,
+    bool clearBird = false,
     VaccineType? vaccineType,
   }) {
     return Vaccine(
       id: id ?? this.id,
       birdId: birdId ?? this.birdId,
       vaccineTypeId: vaccineTypeId ?? this.vaccineTypeId,
-      dateAdministered: dateAdministered ?? this.dateAdministered,
-      nextDueDate: nextDueDate ?? this.nextDueDate,
+      dateAdministered: clearDateAdministered ? null : dateAdministered ?? this.dateAdministered,
+      nextDueDate: clearNextDueDate ? null : nextDueDate ?? this.nextDueDate,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      bird: bird ?? this.bird,
+      bird: clearBird ? null : bird ?? this.bird,
       vaccineType: vaccineType ?? this.vaccineType,
     );
   }
@@ -94,7 +96,7 @@ class Vaccine {
       vaccineTypeId: null,
       dateAdministered: null,
       nextDueDate: null,
-      notes: '',
+      notes: null,
       createdAt: null,
       updatedAt: null,
       bird: null,

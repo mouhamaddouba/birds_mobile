@@ -18,7 +18,6 @@ class Bird {
   final String updatedAt;
   final String? deletedAt;
 
-  // Nested objects
   final List<Marking> markings;
   final Image? primaryImage;
   final Color color;
@@ -60,37 +59,28 @@ class Bird {
       birdId: json['bird_id'] ?? '',
       userId: json['user_id'] ?? '',
       sireId: json['sire_id'],
-      // int? ← آمن
       damId: json['dam_id'],
-      // int? ← آمن
       colorId: json['color_id'] ?? 1,
       hatchYear: json['hatch_year'] ?? DateTime.now().year,
       ringNumber: json['ring_number'] ?? '',
       sex: json['sex'] ?? '',
       status: json['status'] ?? '',
       remarks: json['remarks'],
-      // String? ← آمن
       isFoster: json['is_foster'] ?? false,
       cageNumber: json['cage_number'],
-      // int? ← آمن
       maleRingNumber: json['male_ring_number'],
       henRingNumber: json['hen_ring_number'],
       createdAt: json['created_at'] ?? DateTime.now().toIso8601String(),
       updatedAt: json['updated_at'] ?? DateTime.now().toIso8601String(),
       deletedAt: json['deleted_at'],
 
-      // القوائم
       markings: (json['markings'] as List?)?.map((e) => Marking.fromJson(e)).toList() ?? [],
 
-      // الصورة
       primaryImage: json['primary_image'] != null ? Image.fromJson(json['primary_image']) : null,
 
-      // اللون (يجب أن يكون غير null دائمًا)
       color: json['color'] != null ? Color.fromJson(json['color']) : Color.defaultObj,
       images: json['images'] != null ? (json['images'] as List).map((e) => Image.fromJson(e)).toList() : [],
-      // ← استخدم القيمة الافتراضية
 
-      // الآباء
       sire: json['sire'] != null ? Bird.fromJson(json['sire']) : null,
       dam: json['dam'] != null ? Bird.fromJson(json['dam']) : null,
     );
@@ -117,13 +107,11 @@ class Bird {
       'updated_at': updatedAt,
       'deleted_at': deletedAt,
 
-      // Nested objects
       'markings': markings.map((e) => e.toJson()).toList(),
       'primary_image': primaryImage?.toJson(),
       'color': color.toJson(),
       'images': images.map((e) => e.toJson()).toList(),
 
-      // Parents (sire/dam)
       'sire': sire?.toJson(),
       'dam': dam?.toJson(),
     };

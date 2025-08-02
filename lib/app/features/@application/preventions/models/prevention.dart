@@ -10,7 +10,7 @@ class Prevention {
   final String? notes;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final Bird bird;
+  final Bird? bird;
   final PreventionType preventionType;
 
   Prevention({
@@ -54,7 +54,7 @@ class Prevention {
       'notes': notes,
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
-      'bird': bird.toJson(),
+      'bird': bird?.toJson(),
       'prevention_type': preventionType.toJson(),
     };
   }
@@ -64,25 +64,28 @@ class Prevention {
     int? birdId,
     int? preventionTypeId,
     DateTime? administeredAt,
+    bool clearAdministeredAt = false,
     DateTime? nextDueDate,
+    bool clearNextDueDate = false,
     String? dosage,
     String? notes,
     DateTime? createdAt,
     DateTime? updatedAt,
     Bird? bird,
+    bool clearBird = false,
     PreventionType? preventionType,
   }) {
     return Prevention(
       id: id ?? this.id,
       birdId: birdId ?? this.birdId,
       preventionTypeId: preventionTypeId ?? this.preventionTypeId,
-      administeredAt: administeredAt ?? this.administeredAt,
-      nextDueDate: nextDueDate ?? this.nextDueDate,
+      administeredAt: clearAdministeredAt ? null : administeredAt ?? this.administeredAt,
+      nextDueDate: clearNextDueDate ? null : nextDueDate ?? this.nextDueDate,
       dosage: dosage ?? this.dosage,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      bird: bird ?? this.bird,
+      bird: clearBird ? null : bird ?? this.bird,
       preventionType: preventionType ?? this.preventionType,
     );
   }
@@ -98,7 +101,7 @@ class Prevention {
       notes: null,
       createdAt: null,
       updatedAt: null,
-      bird: Bird.defaultObj(),
+      bird: null,
       preventionType: PreventionType.defaultObj(),
     );
   }

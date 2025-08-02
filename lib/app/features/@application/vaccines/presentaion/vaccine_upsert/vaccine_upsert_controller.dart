@@ -60,7 +60,8 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
     state = state.copyWith(
       isLoading: vaccine?.id == null && vaccine != null ? true : false,
       vaccine: vaccine,
-      // isEditingMode: vaccine == null,
+      isEditingMode: vaccine == null,
+      clearEditingMode: vaccine == null,
     );
   }
 

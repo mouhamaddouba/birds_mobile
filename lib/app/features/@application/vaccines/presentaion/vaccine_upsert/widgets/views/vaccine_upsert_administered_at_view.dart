@@ -48,6 +48,7 @@ class VaccineUpsertAdministeredAtView extends ConsumerWidget {
           controller.updateVaccine(
             value: vaccine.copyWith(
               dateAdministered: dateTime,
+              clearDateAdministered: dateTime == null,
             ),
           );
         },
