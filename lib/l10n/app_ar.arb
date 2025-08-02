@@ -63,5 +63,7 @@
   "typeOfVaccine": "نوع اللقاح",
   "viewAll": "عرض الكل",
   "upcomingVaccines": "اللقاحات القادمة",
-  "upcomingPreventiveCare": "الوقايات القادمة"
+  "upcomingPreventiveCare": "الوقايات القادمة",
+  "preventionInfo": "معلومات الوقاية",
+  "preventions": "الوقايات"
 }

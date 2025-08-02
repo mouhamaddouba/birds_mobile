@@ -1,3 +1,5 @@
+import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+
 import '../../../birds/birds/models/bird.dart';
 
 class Vaccine {
@@ -30,15 +32,17 @@ class Vaccine {
       id: json['id'] as int?,
       birdId: int.tryParse(json['bird_id'] ?? ''),
       vaccineTypeId: int.tryParse(json['vaccine_type_id'] ?? ''),
-      dateAdministered: DateTime.tryParse(json['date_administered'] ?? ''),
-      nextDueDate: DateTime.tryParse(json['next_due_date'] ?? ''),
+      // dateAdministered: DateTime.tryParse(json['date_administered'] ?? ''),
+      dateAdministered: json['date_administered'] == null ? null : (json['date_administered'] as String).parseToDateTime,
+      nextDueDate: json['next_due_date'] == null ? null : (json['next_due_date'] as String).parseToDateTime,
       notes: json['notes'] as String?,
-      createdAt: DateTime.tryParse(json['created_at'] ?? ''),
-      updatedAt: DateTime.tryParse(json['updated_at'] ?? ''),
+      createdAt: json['created_at'] == null ? null : (json['created_at'] as String).parseToDateTime,
+      updatedAt: json['updated_at'] == null ? null : (json['updated_at'] as String).parseToDateTime,
       bird: json['bird'] != null ? Bird.fromJson(json['bird']) : null,
       vaccineType: json['vaccine_type'] != null ? VaccineType.fromJson(json['vaccine_type']) : null,
     );
   }
+
 
   Map<String, dynamic> toJson() {
     return {

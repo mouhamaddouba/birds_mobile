@@ -54,6 +54,7 @@ class _PreventionsPageState extends ConsumerState<PreventionsPage> {
     return AppBasePage(
       appBar: PreventionsAppBarView(),
       content: PreventionsContent(),
+      withHorizontalPadding: false,
     );
   }
 }

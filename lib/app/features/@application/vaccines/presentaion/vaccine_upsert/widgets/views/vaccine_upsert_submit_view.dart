@@ -16,6 +16,16 @@ class VaccineUpsertSubmitView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    if (!isEditingMode) {
+      return SizedBox.shrink();
+    }
+
     final vaccine = ref.watch(
       vaccineUpsertControllerProvider.select(
         (value) => value.vaccine,

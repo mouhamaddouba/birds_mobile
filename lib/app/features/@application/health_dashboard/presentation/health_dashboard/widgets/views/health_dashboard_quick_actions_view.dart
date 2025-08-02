@@ -42,7 +42,11 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
             text: context.localization.addPreventionRecord,
             icon: Icons.shield,
             color: Colors.cyan,
-            onPressed: () {},
+            onPressed: () {
+              context.healthDashboardToPreventionUpsert(
+                prevention: null,
+              );
+            },
           ),
 
           // Add Disease Record

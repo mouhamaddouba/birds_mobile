@@ -67,20 +67,12 @@ class _VaccineUpsertNotesHookState extends HookState<TextEditingController, _Vac
   }
 
   void listener() {
-    var vaccine = hook.ref
-        .read(
-          vaccineUpsertControllerProvider,
-        )
-        .vaccine;
-
     hook.ref
         .read(
           vaccineUpsertControllerProvider.notifier,
         )
-        .updateVaccine(
-          value: vaccine.copyWith(
-            notes: _vaccineUpsertNotesTextEditingController.text,
-          ),
+        .updateNotes(
+          value: _vaccineUpsertNotesTextEditingController.text,
         );
   }
 }

@@ -65,83 +65,13 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
+
     getAll(
       onFailure: onFailure,
     );
   }
 
-  // void getAll({
-  //   required Future<void> Function(
-  //     String message,
-  //     DialogTypeEnum dialogTypeEnum,
-  //   ) onFailure,
-  // }) async {
-  //
-  //
-  //   state = state.copyWith(
-  //     isLoading: !state.isPaging,
-  //   );
-  //
-  //   final result = await vaccinesGetAllUseCase.call(
-  //     get_all_use_case.Params(
-  //       pageSize: state.paging.pageSize,
-  //       pageNumber: state.paging.pageNumber,
-  //       withPaging: state.paging.withPaging,
-  //       search: state.search,
-  //     ),
-  //   );
-  //
-  //   result.fold(
-  //     (Failure failure) async {
-  //       state = state.copyWith(
-  //           isLoading: false,
-  //           isPaging: false,
-  //          );
-  //
-  //       await onFailure(
-  //         failure.message,
-  //         DialogTypeEnum.error,
-  //       );
-  //     },
-  //     (DataState<List<Vaccine>> dataState) async {
-  //       if (dataState.failure != null) {
-  //         await onFailure(
-  //           dataState.failure?.message ?? '',
-  //           DialogTypeEnum.warning,
-  //         );
-  //       }
-  //
-  //       if (dataState is DoneState) {
-  //         List<VaccineViewModel> newDataList = [];
-  //
-  //         if (state.paging.nextPage != -1) {
-  //           newDataList = state.viewModels;
-  //         }
-  //
-  //         final newViewModels = <VaccineViewModel>[];
-  //
-  //         for (final vaccine in dataState.data) {
-  //           newViewModels.add(
-  //             VaccineViewModel(
-  //               data: vaccine,
-  //             ),
-  //           );
-  //         }
-  //
-  //         newDataList.addAll(
-  //           newViewModels,
-  //         );
-  //
-  //         state = state.copyWith(
-  //           viewModels: newDataList,
-  //           paging: dataState.paging,
-  //           isLoading: false,
-  //           isPaging: false,
-  //         );
-  //       }
-  //     },
-  //   );
-  // }
+
 
   Future<void> getAll({
     required Future<void> Function(

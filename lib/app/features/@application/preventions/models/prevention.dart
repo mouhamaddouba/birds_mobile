@@ -4,12 +4,12 @@ class Prevention {
   final int id;
   final int birdId;
   final int preventionTypeId;
-  final DateTime administeredAt;
-  final DateTime nextDueDate;
+  final DateTime? administeredAt;
+  final DateTime? nextDueDate;
   final String dosage;
   final String? notes;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
   final Bird bird;
   final PreventionType preventionType;
 
@@ -48,18 +48,17 @@ class Prevention {
       'id': id,
       'bird_id': birdId.toString(),
       'prevention_type_id': preventionTypeId.toString(),
-      'administered_at': administeredAt.toIso8601String(),
-      'next_due_date': nextDueDate.toIso8601String(),
+      'administered_at': administeredAt?.toIso8601String(),
+      'next_due_date': nextDueDate?.toIso8601String(),
       'dosage': dosage,
       'notes': notes,
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
       'bird': bird.toJson(),
       'prevention_type': preventionType.toJson(),
     };
   }
 
-  // ✅ copyWith
   Prevention copyWith({
     int? id,
     int? birdId,
@@ -88,18 +87,17 @@ class Prevention {
     );
   }
 
-// ✅ defaultObj
   static Prevention defaultObj() {
     return Prevention(
       id: 0,
       birdId: 1,
       preventionTypeId: 1,
-      administeredAt: DateTime.now(),
-      nextDueDate: DateTime.now().add(Duration(days: 60)),
+      administeredAt: null,
+      nextDueDate: null,
       dosage: '',
       notes: null,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: null,
+      updatedAt: null,
       bird: Bird.defaultObj(),
       preventionType: PreventionType.defaultObj(),
     );
@@ -173,7 +171,6 @@ class PreventionType {
         'updated_at': updatedAt.toIso8601String(),
       };
 
-  // ✅ copyWith
   PreventionType copyWith({
     int? id,
     Map<String, String>? name,
@@ -190,7 +187,6 @@ class PreventionType {
     );
   }
 
-// ✅ defaultObj
   static PreventionType defaultObj() {
     return PreventionType(
       id: 0,

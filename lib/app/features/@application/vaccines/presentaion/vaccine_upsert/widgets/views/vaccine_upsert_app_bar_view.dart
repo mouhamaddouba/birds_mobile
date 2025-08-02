@@ -1,11 +1,13 @@
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/providers/vaccine_upsert_controller_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../../global_widgets/app_back_widget.dart';
+import '../../../../../../../global_widgets/app_icon_widget.dart';
 import '../../../../../../../global_widgets/app_text_widget.dart';
 
-class VaccineUpsertAppBarView extends StatelessWidget {
+class VaccineUpsertAppBarView extends ConsumerWidget {
   const VaccineUpsertAppBarView({
     super.key,
   });
@@ -13,7 +15,14 @@ class VaccineUpsertAppBarView extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
+    WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
     return Row(
       children: [
         // Back widget
@@ -23,6 +32,7 @@ class VaccineUpsertAppBarView extends StatelessWidget {
         const SizedBox(
           width: AppDimensions.width16,
         ),
+
 
         // Title
         Expanded(
@@ -35,6 +45,18 @@ class VaccineUpsertAppBarView extends StatelessWidget {
             maxLines: 1,
           ),
         ),
+
+        AppIconWidget(
+          iconData: isEditingMode ? Icons.edit_off_rounded : Icons.edit,
+          color: context.theme.colorScheme.primary,
+          onTap: () {
+            final controller = ref.read(
+              vaccineUpsertControllerProvider.notifier,
+            );
+
+            controller.toggleIsEditingMode();
+          },
+        )
       ],
     );
   }

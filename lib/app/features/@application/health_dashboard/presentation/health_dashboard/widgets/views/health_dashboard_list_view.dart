@@ -35,7 +35,9 @@ class HealthDashboardListView extends ConsumerWidget {
           EmptyList(
             title: context.localization.upcomingPreventiveCare,
             message: context.localization.noFound,
-            onPressed: () {},
+            onPressed: () {
+              context.healthDashboardToPreventions();
+            },
           ),
 
           // Upcoming active diseases

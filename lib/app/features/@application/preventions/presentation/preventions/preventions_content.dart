@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'widgets/views/preventions_list_view.dart';
+
 class PreventionsContent extends ConsumerWidget {
   const PreventionsContent({
     super.key,
@@ -11,9 +13,6 @@ class PreventionsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [],
-    );
+    return const PreventionsListView();
   }
 }

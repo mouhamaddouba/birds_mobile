@@ -49,14 +49,11 @@ enum AppRouterEnum {
     name: 'articleDetails',
   ),
 
-
-
   // Vaccines Upsert
   vaccineUpsert(
     path: '/vaccineUpsert',
     name: 'vaccineUpsert',
   ),
-
 
   // Vaccines
   vaccines(
@@ -64,12 +61,23 @@ enum AppRouterEnum {
     name: 'vaccines',
   ),
 
+  // Prevention Upsert
+  preventionUpsert(
+    path: '/preventionUpsert',
+    name: 'preventionUpsert',
+  ),
+
+  // Preventions
+  preventions(
+    path: '/preventions',
+    name: 'preventions',
+  ),
+
   // Account Update
   accountUpdate(
     path: '/accountUpdate',
     name: 'accountUpdate',
   ),
-
 
   // Password Update
   passwordUpdate(

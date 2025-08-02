@@ -63,5 +63,7 @@
   "typeOfVaccine": "Type of vaccine",
   "viewAll": "View all",
   "upcomingVaccines": "Upcoming vaccines",
-  "upcomingPreventiveCare": "Upcoming Preventive Care"
+  "upcomingPreventiveCare": "Upcoming Preventive Care",
+  "preventionInfo": "Prevention info",
+  "preventions": "Preventions"
 }

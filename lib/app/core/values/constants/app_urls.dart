@@ -139,7 +139,7 @@ abstract class AppUrls {
 
   ///region Prevention
 
-  static String get preventionsUpsert => 'health/preventions/upsert';
+  static String get preventionUpsert => 'health/preventions/upsert';
 
   static String preventionGet(
     int? id,

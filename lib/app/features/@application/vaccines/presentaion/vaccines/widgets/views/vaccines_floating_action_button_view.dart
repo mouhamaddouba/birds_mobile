@@ -21,9 +21,9 @@ class VaccinesFloatingActionButtonView extends ConsumerWidget {
       backgroundColor: context.theme.floatingActionButtonTheme.backgroundColor,
       heroTag: 'VaccinesFloatingActionButtonView',
       onPressed: () async {
-        await context.toVaccineUpsert(
-          vaccine: null,
-        );
+        // await context.toVaccineUpsert(
+        //   vaccine: null,
+        // );
 
         final controller = ref.read(
           vaccinesControllerProvider.notifier,

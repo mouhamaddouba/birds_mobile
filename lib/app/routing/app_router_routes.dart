@@ -13,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
+import '../features/@application/preventions/models/prevention.dart';
+import '../features/@application/preventions/presentation/prevention_upsert/prevention_upsert_page.dart';
+import '../features/@application/preventions/presentation/preventions/preventions_page.dart';
 import '../features/@application/splash/presentation/splash/splash_page.dart';
 import '../features/@application/vaccines/presentaion/model/vaccine.dart';
 import '../features/@application/vaccines/presentaion/vaccine_upsert/vaccine_upsert_page.dart';
@@ -176,6 +179,42 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const VaccinesPage();
+      },
+    ),
+
+    /// preventions upsert
+    GoRoute(
+      path: AppRouterEnum.preventionUpsert.path,
+      name: AppRouterEnum.preventionUpsert.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final prevention = extra[AppRouterKeys.prevention] as Prevention?;
+
+          return PreventionUpsertPage(
+            prevention: prevention,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    /// Vaccine upsert
+    GoRoute(
+      path: AppRouterEnum.preventions.path,
+      name: AppRouterEnum.preventions.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const PreventionsPage();
       },
     ),
 

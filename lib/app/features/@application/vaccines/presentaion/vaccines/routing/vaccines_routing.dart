@@ -6,7 +6,7 @@ import 'package:bird_matching_app/app/routing/app_router_routes.dart';
 import '../../model/vaccine.dart';
 
 extension VaccineRouting on BuildContext {
-  Future<dynamic> toVaccineUpsert({
+  Future<dynamic> vaccineToVaccineUpsert({
     required Vaccine? vaccine,
   }) async {
     return pushNamed(

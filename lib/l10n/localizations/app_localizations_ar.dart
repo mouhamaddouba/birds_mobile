@@ -199,4 +199,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upcomingPreventiveCare => 'الوقايات القادمة';
+
+  @override
+  String get preventionInfo => 'معلومات الوقاية';
+
+  @override
+  String get preventions => 'الوقايات';
 }

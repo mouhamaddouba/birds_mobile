@@ -77,4 +77,5 @@ abstract class AppRouterKeys {
   static const id = 'id';
   static const bird = 'bird';
   static const vaccine = 'vaccine';
+  static const prevention = 'prevention';
 }

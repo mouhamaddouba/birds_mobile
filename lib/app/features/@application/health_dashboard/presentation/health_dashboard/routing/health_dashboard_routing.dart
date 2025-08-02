@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:bird_matching_app/app/routing/app_router_keys.dart';
 import 'package:bird_matching_app/app/routing/app_router_routes.dart';
 
+import '../../../../preventions/models/prevention.dart';
 import '../../../../vaccines/presentaion/model/vaccine.dart';
 
 extension HealthDashboardRouting on BuildContext {
@@ -20,6 +21,23 @@ extension HealthDashboardRouting on BuildContext {
   Future<dynamic> healthDashboardToVaccines() async {
     return pushNamed(
       AppRouterEnum.vaccines.name,
+    );
+  }
+
+  Future<dynamic> healthDashboardToPreventionUpsert({
+    required Prevention? prevention,
+  }) {
+    return pushNamed(
+      AppRouterEnum.preventionUpsert.name,
+      extra: {
+        AppRouterKeys.prevention: prevention,
+      },
+    );
+  }
+
+  Future<dynamic> healthDashboardToPreventions() async {
+    return pushNamed(
+      AppRouterEnum.preventions.name,
     );
   }
 }

@@ -1,6 +1,13 @@
+import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/view_models/prevention_view_model.dart';
+import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
+import '../../../../../core/network/api_caller_provider.dart';
+import '../../../../../core/network_response/network_response.dart';
+import '../../../../../core/values/constants/app_urls.dart';
+import '../../../auth/providers/auth_service_provider.dart';
+import '../../models/prevention.dart';
 import 'ui/preventions_ui_state.dart';
 
 class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
@@ -51,12 +58,171 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
-  }) {}
+  }) {
+    getAll(
+      onFailure: onFailure,
+    );
+  }
 
   void updateState({
     required PreventionsUiState newState,
   }) {
     state = newState;
+  }
+
+  Future<void> getAll({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.preventionsGetAll(
+        null,
+        null,
+        null,
+      ),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<Prevention>(
+          data,
+          Prevention.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          viewModels: networkResponse.dataList!
+              .map(
+                (element) => PreventionViewModel(
+                  data: element,
+                ),
+              )
+              .toList(),
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  void refresh({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      paging: state.paging.copyWith(
+        pageNumber: 1,
+        nextPage: -1,
+      ),
+      isPaging: false,
+    );
+
+    getAll(
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> delete({
+    required int? id,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.delete(
+      url: AppUrls.deleteVaccine(id),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<Unit>(
+          data,
+          null,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        getAll(onFailure: onFailure);
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   ///endregion Events

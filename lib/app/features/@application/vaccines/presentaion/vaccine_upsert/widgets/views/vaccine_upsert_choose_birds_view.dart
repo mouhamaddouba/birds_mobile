@@ -14,16 +14,30 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
+    var vaccine = ref
+        .read(
+          vaccineUpsertControllerProvider,
+        )
+        .vaccine;
+
     return AppLabelValueWidget(
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
-        isEnabled: true,
+        bird: vaccine.bird,
+        isEnabled: isEditingMode,
         onChanged: (bird) {
-          final vaccine = ref
+          vaccine = ref
               .read(
                 vaccineUpsertControllerProvider,
               )
               .vaccine;
+
 
           final controller = ref.read(
             vaccineUpsertControllerProvider.notifier,

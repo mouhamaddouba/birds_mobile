@@ -58,7 +58,9 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
     required Vaccine? vaccine,
   }) {
     state = state.copyWith(
+      isLoading: vaccine?.id == null && vaccine != null ? true : false,
       vaccine: vaccine,
+      // isEditingMode: vaccine == null,
     );
   }
 
@@ -150,6 +152,22 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
   }) {
     state = state.copyWith(
       vaccine: value,
+    );
+  }
+
+  void updateNotes({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      vaccine: state.vaccine.copyWith(
+        notes: value,
+      ),
+    );
+  }
+
+  void toggleIsEditingMode() {
+    state = state.copyWith(
+      isEditingMode: !state.isEditingMode,
     );
   }
 

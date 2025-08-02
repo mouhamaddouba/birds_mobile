@@ -18,11 +18,17 @@ class VaccineUpsertNotesFieldView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final vaccine = ref.watch(
+    final isEditingMode = ref.watch(
       vaccineUpsertControllerProvider.select(
-        (value) => value.vaccine,
+        (value) => value.isEditingMode,
       ),
     );
+
+    final vaccine = ref
+        .read(
+          vaccineUpsertControllerProvider,
+        )
+        .vaccine;
 
     final notes = vaccine.notes;
 
@@ -31,19 +37,11 @@ class VaccineUpsertNotesFieldView extends HookConsumerWidget {
       ref: ref,
     );
 
-    useEffect(
-      () {
-        if (notesTextEditingController.text != notes) {
-          notesTextEditingController.text = notes ?? '';
-        }
-
-        return () {};
-      },
-    );
 
     return AppLabelValueWidget(
       label: context.localization.notes,
       valueWidget: AppTextFieldWidget(
+        isEnabled: isEditingMode,
         textAlign: TextAlign.start,
         enableSuggestions: false,
         autocorrect: false,

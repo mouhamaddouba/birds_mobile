@@ -14,6 +14,12 @@ class VaccineUpsertAdministeredAtView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isEditingMode = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isEditingMode,
+      ),
+    );
+
     var vaccine = ref
         .read(
           vaccineUpsertControllerProvider,
@@ -23,6 +29,7 @@ class VaccineUpsertAdministeredAtView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.administeredAt,
       valueWidget: AppDateTimePickWidget(
+        isEnabled: isEditingMode,
         dateTime: vaccine.dateAdministered,
         withDate: true,
         withTime: false,

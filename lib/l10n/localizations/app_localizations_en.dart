@@ -199,4 +199,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upcomingPreventiveCare => 'Upcoming Preventive Care';
+
+  @override
+  String get preventionInfo => 'Prevention info';
+
+  @override
+  String get preventions => 'Preventions';
 }

@@ -46,3 +46,25 @@ extension StringExtension on String {
     return this;
   }
 }
+
+extension StringNullableExtension on String? {
+  DateTime? get parseToDateTime {
+    try {
+      if (this != null) {
+        final dataTime = Jiffy.parse(
+          this!,
+          isUtc: true,
+        ).dateTime;
+
+        return dataTime;
+      }
+    } catch (exception, stackTrace) {
+      AppLogUtils.errorLog(
+        exception: exception,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+}

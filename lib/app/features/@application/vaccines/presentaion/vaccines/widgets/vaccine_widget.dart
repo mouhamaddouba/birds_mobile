@@ -46,6 +46,11 @@ class VaccineWidget extends ConsumerWidget {
           vaccine: viewModel.data,
         );
       },
+      onTap: () async {
+        await context.vaccineToVaccineUpsert(
+          vaccine: viewModel.data,
+        );
+      },
     );
   }
 
@@ -93,7 +98,7 @@ class VaccineWidget extends ConsumerWidget {
         onEdit: () async {
           context.pop();
 
-          await context.toVaccineUpsert(
+          await context.vaccineToVaccineUpsert(
             vaccine: vaccine,
           );
 

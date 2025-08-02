@@ -478,6 +478,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upcoming Preventive Care'**
   String get upcomingPreventiveCare;
+
+  /// No description provided for @preventionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevention info'**
+  String get preventionInfo;
+
+  /// No description provided for @preventions.
+  ///
+  /// In en, this message translates to:
+  /// **'Preventions'**
+  String get preventions;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

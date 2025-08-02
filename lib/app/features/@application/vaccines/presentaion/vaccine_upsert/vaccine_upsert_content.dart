@@ -1,8 +1,9 @@
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/providers/vaccine_upsert_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_administered_at_view.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_choose_birds_view.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_next_due_date_view.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_notes_field_view.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_vaccine_type_view.dart';
+import 'package:bird_matching_app/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -20,6 +21,16 @@ class VaccineUpsertContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isLoading = ref.watch(
+      vaccineUpsertControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+
+    if (isLoading) {
+      return AppProgressWidget();
+    }
+
     return Column(
       children: [
         // // Field
