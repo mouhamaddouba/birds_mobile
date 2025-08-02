@@ -17,30 +17,15 @@ class HealthDashboardAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return Row(
-      children: [
-        // Back widget
-        AppBackWidget(
-          onTap: () async {
-            context.pop();
-          },
-        ),
-
-        // Space
-        const Gap(
-          AppDimensions.marginOrPadding10,
-        ),
-
-        Expanded(
-          child: AppTextWidget(
-            context.localization.healthManagement,
-            textAlign: TextAlign.start,
-            fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
-            textColor: context.theme.textTheme.headlineSmall!.color,
-            fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
-          ),
-        ),
-      ],
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: AppTextWidget(
+        context.localization.healthManagement,
+        textAlign: TextAlign.start,
+        fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
+        textColor: context.theme.textTheme.headlineSmall!.color,
+        fontWeight: context.theme.textTheme.headlineSmall!.fontWeight!,
+      ),
     );
   }
 }

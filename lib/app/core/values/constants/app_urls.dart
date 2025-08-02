@@ -80,6 +80,9 @@ abstract class AppUrls {
 
   /// endregion Articles
 
+  /// Get Health Dashboard
+  static String healthDashboardGetAll() => 'health/getAll';
+
   ///region Vaccines
 
   static String get vaccineUpsert => 'health/vaccines/upsert';

@@ -190,4 +190,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get typeOfVaccine => 'نوع اللقاح';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get upcomingVaccines => 'اللقاحات القادمة';
+
+  @override
+  String get upcomingPreventiveCare => 'الوقايات القادمة';
 }

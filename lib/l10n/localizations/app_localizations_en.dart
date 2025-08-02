@@ -190,4 +190,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get typeOfVaccine => 'Type of vaccine';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get upcomingVaccines => 'Upcoming vaccines';
+
+  @override
+  String get upcomingPreventiveCare => 'Upcoming Preventive Care';
 }

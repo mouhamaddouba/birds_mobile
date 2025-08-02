@@ -1,0 +1,184 @@
+import '../../birds/birds/models/bird.dart';
+
+class Disease {
+  final int id;
+  final int birdId;
+  final int diseaseTypeId;
+  final DateTime diagnosedAt;
+  final String symptoms;
+  final String treatment;
+  final DateTime nextCheckupAt;
+  final String? notes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final Bird bird;
+  final DiseaseType diseaseType;
+
+  Disease({
+    required this.id,
+    required this.birdId,
+    required this.diseaseTypeId,
+    required this.diagnosedAt,
+    required this.symptoms,
+    required this.treatment,
+    required this.nextCheckupAt,
+    required this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.bird,
+    required this.diseaseType,
+  });
+
+  factory Disease.fromJson(Map<String, dynamic> json) {
+    return Disease(
+      id: json['id'] is int ? json['id'] : (int.tryParse('${json['id']}') ?? 0),
+      birdId: int.tryParse('${json['bird_id']}') ?? 0,
+      diseaseTypeId: int.tryParse('${json['disease_type_id']}') ?? 0,
+      diagnosedAt: DateTime.tryParse(json['diagnosed_at']) ?? DateTime.now(),
+      symptoms: json['symptoms'] ?? '',
+      treatment: json['treatment'] ?? '',
+      nextCheckupAt: DateTime.tryParse(json['next_checkup_at']) ?? DateTime.now(),
+      notes: json['notes'] as String?,
+      createdAt: DateTime.tryParse(json['created_at']) ?? DateTime.now(),
+      updatedAt: DateTime.tryParse(json['updated_at']) ?? DateTime.now(),
+      bird: json['bird'] != null ? Bird.fromJson(json['bird']) : Bird.defaultObj(),
+      diseaseType: json['disease_type'] != null ? DiseaseType.fromJson(json['disease_type']) : DiseaseType.defaultObj(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bird_id': birdId.toString(),
+      'disease_type_id': diseaseTypeId.toString(),
+      'diagnosed_at': diagnosedAt.toIso8601String(),
+      'symptoms': symptoms,
+      'treatment': treatment,
+      'next_checkup_at': nextCheckupAt.toIso8601String(),
+      'notes': notes,
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
+      'bird': bird.toJson(),
+      'disease_type': diseaseType.toJson(),
+    };
+  }
+
+  // ✅ copyWith
+  Disease copyWith({
+    int? id,
+    int? birdId,
+    int? diseaseTypeId,
+    DateTime? diagnosedAt,
+    String? symptoms,
+    String? treatment,
+    DateTime? nextCheckupAt,
+    String? notes,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Bird? bird,
+    DiseaseType? diseaseType,
+  }) {
+    return Disease(
+      id: id ?? this.id,
+      birdId: birdId ?? this.birdId,
+      diseaseTypeId: diseaseTypeId ?? this.diseaseTypeId,
+      diagnosedAt: diagnosedAt ?? this.diagnosedAt,
+      symptoms: symptoms ?? this.symptoms,
+      treatment: treatment ?? this.treatment,
+      nextCheckupAt: nextCheckupAt ?? this.nextCheckupAt,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      bird: bird ?? this.bird,
+      diseaseType: diseaseType ?? this.diseaseType,
+    );
+  }
+
+  // ✅ defaultObj
+  static Disease defaultObj() {
+    return Disease(
+      id: 0,
+      birdId: 1,
+      diseaseTypeId: 1,
+      diagnosedAt: DateTime.now(),
+      symptoms: '',
+      treatment: '',
+      nextCheckupAt: DateTime.now().add(Duration(days: 7)),
+      notes: null,
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+      bird: Bird.defaultObj(),
+      diseaseType: DiseaseType.defaultObj(),
+    );
+  }
+}
+
+class DiseaseType {
+  final int id;
+  final Map<String, String> name;
+  final Map<String, String> description;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  DiseaseType({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory DiseaseType.fromJson(Map<String, dynamic> json) {
+    return DiseaseType(
+      id: json['id'] ?? 0,
+      name: {
+        'en': (json['name']?['en'] as String?) ?? '',
+        'ar': (json['name']?['ar'] as String?) ?? '',
+      },
+      description: {
+        'en': (json['description']?['en'] as String?) ?? '',
+        'ar': (json['description']?['ar'] as String?) ?? '',
+      },
+      createdAt: DateTime.parse(json['created_at']),
+      updatedAt: DateTime.parse(json['updated_at']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'description': description,
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
+    };
+  }
+
+  // ✅ copyWith
+  DiseaseType copyWith({
+    int? id,
+    Map<String, String>? name,
+    Map<String, String>? description,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return DiseaseType(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  // ✅ defaultObj
+  static DiseaseType defaultObj() {
+    return DiseaseType(
+      id: 0,
+      name: {},
+      description: {},
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+  }
+}

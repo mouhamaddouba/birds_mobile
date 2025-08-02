@@ -1,6 +1,11 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
+import '../../../../../core/network/api_caller_provider.dart';
+import '../../../../../core/network_response/network_response.dart';
+import '../../../../../core/values/constants/app_urls.dart';
+import '../../../auth/providers/auth_service_provider.dart';
+import '../../models/health_dashboard.dart';
 import 'ui/health_dashboard_ui_state.dart';
 
 class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiState> {
@@ -51,12 +56,82 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
-  }) {}
+  }) {
+    getAll(
+      onFailure: onFailure,
+    );
+  }
 
   void updateState({
     required HealthDashboardUiState newState,
   }) {
     state = newState;
+  }
+
+  Future<void> getAll({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.healthDashboardGetAll(),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<HealthDashboard>(
+          data,
+          HealthDashboard.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          statistics: networkResponse.data?.statistics,
+          upcomingVaccines: networkResponse.data?.upcomingVaccines,
+          upcomingPreventions: networkResponse.data?.upcomingPreventions,
+          activeDiseases: networkResponse.data?.activeDiseases,
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   ///endregion Events

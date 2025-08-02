@@ -60,5 +60,8 @@
   "administeredAt": "تاريخ الإعطاء",
   "nextDueDate": "تاريخ الجرعة التالية",
   "edit": "تعديل",
-  "typeOfVaccine": "نوع اللقاح"
+  "typeOfVaccine": "نوع اللقاح",
+  "viewAll": "عرض الكل",
+  "upcomingVaccines": "اللقاحات القادمة",
+  "upcomingPreventiveCare": "الوقايات القادمة"
 }

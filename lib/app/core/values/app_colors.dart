@@ -48,6 +48,8 @@ abstract class AppColors {
   static const green06 = Color(0xFF8BC34A);
   static const green07 = Color(0xFF0B9A06);
 
+  static const blue = Color(0xFF2196F3);
+
   static const orange01 = Color(0xFFFCAF2C);
   static const orange02 = Color(0xFFFC8D2C);
   static const orange03 = Color(0xFFE57C27);

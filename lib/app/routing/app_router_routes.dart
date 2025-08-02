@@ -8,6 +8,7 @@ import 'package:bird_matching_app/app/features/@application/auth/presentation/fo
 import 'package:bird_matching_app/app/features/@application/auth/presentation/login/login_page.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/register_page.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -163,6 +164,18 @@ abstract class AppRouterRoutes {
         return const AppErrorWidget(
           message: 'Extra error',
         );
+      },
+    ),
+
+    /// Vaccine upsert
+    GoRoute(
+      path: AppRouterEnum.vaccines.path,
+      name: AppRouterEnum.vaccines.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const VaccinesPage();
       },
     ),
 

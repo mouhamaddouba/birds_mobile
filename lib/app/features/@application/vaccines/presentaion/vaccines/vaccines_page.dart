@@ -11,7 +11,6 @@ import 'providers/vaccines_controller_provider.dart';
 import 'widgets/views/vaccines_app_bar_view.dart';
 
 class VaccinesPage extends ConsumerStatefulWidget {
-
   const VaccinesPage({
     super.key,
   });
@@ -53,10 +52,10 @@ class _VaccinesPageState extends ConsumerState<VaccinesPage> {
     BuildContext context,
   ) {
     return AppBasePage(
-      appBar:  VaccinesAppBarView() ,
+      appBar: VaccinesAppBarView(),
       content: VaccinesContent(),
       withHorizontalPadding: false,
-      floatingActionButton: VaccinesFloatingActionButtonView(),
+      // floatingActionButton: VaccinesFloatingActionButtonView(),
     );
   }
 }

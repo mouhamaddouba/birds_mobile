@@ -8,7 +8,6 @@ import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:bird_matching_app/app/global_widgets/app_tab_bar_widget.dart';
 import '../../../account/presentation/account/account_page.dart';
 import '../../../articles/presentation/articles/articles_page.dart';
-import '../../../health_dashboard/presentaion/health_dashboard_page.dart';
 import '../../../health_dashboard/presentation/health_dashboard/health_dashboard_page.dart';
 import '../../core/values/enums/dashboard_page_enum.dart';
 import 'providers/dashboard_controller_provider.dart';

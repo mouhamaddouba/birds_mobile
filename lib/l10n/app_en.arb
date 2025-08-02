@@ -60,5 +60,8 @@
   "administeredAt": "Administered at",
   "nextDueDate": "Next Due Date",
   "edit": "Edit",
-  "typeOfVaccine": "Type of vaccine"
+  "typeOfVaccine": "Type of vaccine",
+  "viewAll": "View all",
+  "upcomingVaccines": "Upcoming vaccines",
+  "upcomingPreventiveCare": "Upcoming Preventive Care"
 }

@@ -8,6 +8,8 @@ import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_back_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 
+import '../../providers/health_dashboard_controller_provider.dart';
+
 class HealthDashboardStatisticsView extends ConsumerWidget {
   const HealthDashboardStatisticsView({
     super.key,
@@ -18,6 +20,8 @@ class HealthDashboardStatisticsView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final statistics = ref.read(healthDashboardControllerProvider).statistics;
+
     return SingleChildScrollView(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: AppDimensions.marginOrPadding10,
@@ -27,29 +31,36 @@ class HealthDashboardStatisticsView extends ConsumerWidget {
         direction: Axis.horizontal,
         spacing: AppDimensions.marginOrPadding10,
         children: [
+          // Total Birds
           StatisticCard(
-            title: context.localization.activeDiseases,
-            value: '0',
-            color: Colors.orange,
-            icon: Icons.warning_amber_outlined,
+            title: context.localization.totalBirds,
+            value: statistics.totalBirds.toString(),
+            color: Colors.blue,
+            icon: Icons.pets,
           ),
-          StatisticCard(
-            title: context.localization.totalPrevention,
-            value: '0',
-            color: Colors.cyan,
-            icon: Icons.shield,
-          ),
+
+          // Total Vaccinations
           StatisticCard(
             title: context.localization.totalVaccinations,
-            value: '1',
+            value: statistics.totalVaccines.toString(),
             color: Colors.green,
             icon: Icons.vaccines,
           ),
+
+          // Total Prevention
           StatisticCard(
-            title: context.localization.totalBirds,
-            value: '5',
-            color: Colors.blue,
-            icon: Icons.pets,
+            title: context.localization.totalPrevention,
+            value: statistics.totalPreventions.toString(),
+            color: Colors.cyan,
+            icon: Icons.shield,
+          ),
+
+          // Active Diseases
+          StatisticCard(
+            title: context.localization.activeDiseases,
+            value: statistics.activeDiseases.toString(),
+            color: Colors.orange,
+            icon: Icons.warning_amber_outlined,
           ),
         ],
       ),
