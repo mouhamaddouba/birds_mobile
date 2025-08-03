@@ -205,4 +205,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get preventions => 'الوقايات';
+
+  @override
+  String get diseaseInfo => 'معلومات المرض';
+
+  @override
+  String get diagnosedAt => 'تاريخ التشخيص';
+
+  @override
+  String get nextCheckupAt => 'تاريخ الفحص التالي';
+
+  @override
+  String get diseases => 'الأمراض';
 }

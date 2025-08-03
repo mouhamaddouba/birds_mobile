@@ -205,4 +205,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preventions => 'Preventions';
+
+  @override
+  String get diseaseInfo => 'Disease info';
+
+  @override
+  String get diagnosedAt => 'Diagnosed At';
+
+  @override
+  String get nextCheckupAt => 'Next Checkup At';
+
+  @override
+  String get diseases => 'Diseases';
 }

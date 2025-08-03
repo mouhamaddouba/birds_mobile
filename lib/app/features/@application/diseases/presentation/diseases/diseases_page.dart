@@ -54,6 +54,7 @@ class _DiseasesPageState extends ConsumerState<DiseasesPage> {
     return AppBasePage(
       appBar: DiseasesAppBarView(),
       content: DiseasesContent(),
+      withHorizontalPadding: false,
     );
   }
 }

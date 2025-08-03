@@ -1,18 +1,18 @@
 import '../../birds/birds/models/bird.dart';
 
 class Disease {
-  final int id;
-  final int birdId;
-  final int diseaseTypeId;
-  final DateTime diagnosedAt;
-  final String symptoms;
-  final String treatment;
-  final DateTime nextCheckupAt;
+  final int? id;
+  final int? birdId;
+  final int? diseaseTypeId;
+  final DateTime? diagnosedAt;
+  final String? symptoms;
+  final String? treatment;
+  final DateTime? nextCheckupAt;
   final String? notes;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final Bird bird;
-  final DiseaseType diseaseType;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final Bird? bird;
+  final DiseaseType? diseaseType;
 
   Disease({
     required this.id,
@@ -51,15 +51,15 @@ class Disease {
       'id': id,
       'bird_id': birdId.toString(),
       'disease_type_id': diseaseTypeId.toString(),
-      'diagnosed_at': diagnosedAt.toIso8601String(),
+      'diagnosed_at': diagnosedAt?.toIso8601String(),
       'symptoms': symptoms,
       'treatment': treatment,
-      'next_checkup_at': nextCheckupAt.toIso8601String(),
+      'next_checkup_at': nextCheckupAt?.toIso8601String(),
       'notes': notes,
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
-      'bird': bird.toJson(),
-      'disease_type': diseaseType.toJson(),
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
+      'bird': bird?.toJson(),
+      'disease_type': diseaseType?.toJson(),
     };
   }
 
@@ -69,27 +69,30 @@ class Disease {
     int? birdId,
     int? diseaseTypeId,
     DateTime? diagnosedAt,
+    bool clearDiagnosedAt = false,
     String? symptoms,
     String? treatment,
     DateTime? nextCheckupAt,
+    bool clearCheckupAt = false,
     String? notes,
     DateTime? createdAt,
     DateTime? updatedAt,
     Bird? bird,
+    bool clearBird = false,
     DiseaseType? diseaseType,
   }) {
     return Disease(
       id: id ?? this.id,
       birdId: birdId ?? this.birdId,
       diseaseTypeId: diseaseTypeId ?? this.diseaseTypeId,
-      diagnosedAt: diagnosedAt ?? this.diagnosedAt,
+      diagnosedAt: clearDiagnosedAt ? null : diagnosedAt ?? this.diagnosedAt,
       symptoms: symptoms ?? this.symptoms,
       treatment: treatment ?? this.treatment,
-      nextCheckupAt: nextCheckupAt ?? this.nextCheckupAt,
+      nextCheckupAt: clearCheckupAt ? null : nextCheckupAt ?? this.nextCheckupAt,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      bird: bird ?? this.bird,
+      bird: clearBird ? null : bird ?? this.bird,
       diseaseType: diseaseType ?? this.diseaseType,
     );
   }
@@ -97,18 +100,18 @@ class Disease {
   // ✅ defaultObj
   static Disease defaultObj() {
     return Disease(
-      id: 0,
-      birdId: 1,
-      diseaseTypeId: 1,
-      diagnosedAt: DateTime.now(),
-      symptoms: '',
-      treatment: '',
-      nextCheckupAt: DateTime.now().add(Duration(days: 7)),
+      id: null,
+      birdId: null,
+      diseaseTypeId: null,
+      diagnosedAt: null,
+      symptoms: null,
+      treatment: null,
+      nextCheckupAt: null,
       notes: null,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
-      bird: Bird.defaultObj(),
-      diseaseType: DiseaseType.defaultObj(),
+      createdAt: null,
+      updatedAt: null,
+      bird: null,
+      diseaseType: null,
     );
   }
 }

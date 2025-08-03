@@ -5,12 +5,14 @@ class PreventionUpsertUiState {
   final Prevention prevention;
   final bool isEditingMode;
   final bool clearEditingMode;
+  final List<PreventionType> preventionTypes;
 
   PreventionUpsertUiState({
     required this.isLoading,
     required this.prevention,
     required this.isEditingMode,
     required this.clearEditingMode,
+    required this.preventionTypes,
   });
 
   PreventionUpsertUiState.defaultObj()
@@ -19,6 +21,7 @@ class PreventionUpsertUiState {
           prevention: Prevention.defaultObj(),
           isEditingMode: false,
           clearEditingMode: false,
+    preventionTypes: [],
         );
 
   PreventionUpsertUiState copyWith({
@@ -26,11 +29,13 @@ class PreventionUpsertUiState {
     Prevention? prevention,
     bool? isEditingMode,
     bool? clearEditingMode,
+    List<PreventionType>? preventionTypes,
   }) =>
       PreventionUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
         prevention: prevention ?? this.prevention,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         clearEditingMode: clearEditingMode ?? this.clearEditingMode,
+        preventionTypes: preventionTypes ?? this.preventionTypes,
       );
 }

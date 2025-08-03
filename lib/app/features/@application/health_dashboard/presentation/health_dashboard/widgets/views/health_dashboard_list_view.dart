@@ -44,7 +44,9 @@ class HealthDashboardListView extends ConsumerWidget {
           EmptyList(
             title: context.localization.activeDiseases,
             message: context.localization.noFound,
-            onPressed: () {},
+            onPressed: () {
+              context.healthDashboardToDiseases();
+            },
           ),
         ],
       ),

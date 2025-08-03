@@ -33,7 +33,7 @@ class DiseasesAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-           ' context.localization.diseases,',
+            context.localization.diseases,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

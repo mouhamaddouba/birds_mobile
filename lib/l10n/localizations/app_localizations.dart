@@ -490,6 +490,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preventions'**
   String get preventions;
+
+  /// No description provided for @diseaseInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease info'**
+  String get diseaseInfo;
+
+  /// No description provided for @diagnosedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosed At'**
+  String get diagnosedAt;
+
+  /// No description provided for @nextCheckupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Checkup At'**
+  String get nextCheckupAt;
+
+  /// No description provided for @diseases.
+  ///
+  /// In en, this message translates to:
+  /// **'Diseases'**
+  String get diseases;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

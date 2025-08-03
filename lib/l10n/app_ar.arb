@@ -65,5 +65,9 @@
   "upcomingVaccines": "اللقاحات القادمة",
   "upcomingPreventiveCare": "الوقايات القادمة",
   "preventionInfo": "معلومات الوقاية",
-  "preventions": "الوقايات"
+  "preventions": "الوقايات",
+  "diseaseInfo": "معلومات المرض",
+  "diagnosedAt": "تاريخ التشخيص",
+  "nextCheckupAt": "تاريخ الفحص التالي",
+  "diseases": "الأمراض"
 }

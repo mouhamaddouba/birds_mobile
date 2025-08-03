@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/routing/health_dashboard_routing.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
@@ -31,8 +32,17 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
             icon: Icons.vaccines,
             color: Colors.green,
             onPressed: () {
+              final state = ref.read(
+                healthDashboardControllerProvider,
+              );
+
               context.healthDashboardToVaccineUpsert(
                 vaccine: null,
+                vaccineTypes: state.upcomingVaccines
+                    .map(
+                      (e) => e.vaccineType,
+                    )
+                    .toList(),
               );
             },
           ),
@@ -43,8 +53,17 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
             icon: Icons.shield,
             color: Colors.cyan,
             onPressed: () {
+              final state = ref.read(
+                healthDashboardControllerProvider,
+              );
+
               context.healthDashboardToPreventionUpsert(
                 prevention: null,
+                preventionTypes: state.upcomingPreventions
+                    .map(
+                      (e) => e.preventionType,
+                    )
+                    .toList(),
               );
             },
           ),
@@ -54,7 +73,20 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
             text: context.localization.addDiseaseRecord,
             icon: Icons.medical_services,
             color: Colors.amber,
-            onPressed: () {},
+            onPressed: () {
+              final state = ref.read(
+                healthDashboardControllerProvider,
+              );
+
+              context.healthDashboardToDiseaseUpsert(
+                disease: null,
+                diseaseTypes: state.activeDiseases
+                    .map(
+                      (e) => e.diseaseType,
+                    )
+                    .toList(),
+              );
+            },
           ),
         ],
       ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'widgets/views/diseases_list_view.dart';
+
 class DiseasesContent extends ConsumerWidget {
   const DiseasesContent({
     super.key,
@@ -11,9 +13,6 @@ class DiseasesContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [],
-    );
+    return const DiseasesListView();
   }
 }

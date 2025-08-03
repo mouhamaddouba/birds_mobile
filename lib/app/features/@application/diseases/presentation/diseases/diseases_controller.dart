@@ -1,7 +1,14 @@
+import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
+import '../../../../../core/network/api_caller_provider.dart';
+import '../../../../../core/network_response/network_response.dart';
+import '../../../../../core/values/constants/app_urls.dart';
+import '../../../auth/providers/auth_service_provider.dart';
+import '../../models/disease.dart';
 import 'ui/diseases_ui_state.dart';
+import 'view_models/disease_view_model.dart';
 
 class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
   @override
@@ -51,12 +58,170 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
-  }) {}
+  }) {
+    getAll(
+      onFailure: onFailure,
+    );
+  }
 
   void updateState({
     required DiseasesUiState newState,
   }) {
     state = newState;
+  }
+
+  Future<void> getAll({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.diseaseGetAll(
+        null,
+        null,
+      ),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<Disease>(
+          data,
+          Disease.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          viewModels: networkResponse.dataList!
+              .map(
+                (element) => DiseaseViewModel(
+                  data: element,
+                ),
+              )
+              .toList(),
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  void refresh({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      paging: state.paging.copyWith(
+        pageNumber: 1,
+        nextPage: -1,
+      ),
+      isPaging: false,
+    );
+
+    getAll(
+      onFailure: onFailure,
+    );
+  }
+
+  Future<void> delete({
+    required int? id,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.delete(
+      url: AppUrls.deleteDisease(id),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<Unit>(
+          data,
+          null,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        getAll(onFailure: onFailure);
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   ///endregion Events

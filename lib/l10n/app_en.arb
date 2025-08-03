@@ -65,5 +65,9 @@
   "upcomingVaccines": "Upcoming vaccines",
   "upcomingPreventiveCare": "Upcoming Preventive Care",
   "preventionInfo": "Prevention info",
-  "preventions": "Preventions"
+  "preventions": "Preventions",
+  "diseaseInfo": "Disease info",
+  "diagnosedAt": "Diagnosed At",
+  "nextCheckupAt": "Next Checkup At",
+  "diseases": "Diseases"
 }

@@ -13,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
+import '../features/@application/diseases/models/disease.dart';
+import '../features/@application/diseases/presentation/diseases/diseases_page.dart';
+import '../features/@application/diseases/presentation/diseases_upsert/diseases_upsert_page.dart';
 import '../features/@application/preventions/models/prevention.dart';
 import '../features/@application/preventions/presentation/prevention_upsert/prevention_upsert_page.dart';
 import '../features/@application/preventions/presentation/preventions/preventions_page.dart';
@@ -158,9 +161,11 @@ abstract class AppRouterRoutes {
           final extra = state.extra as Map<String, dynamic>;
 
           final vaccine = extra[AppRouterKeys.vaccine] as Vaccine?;
+          final vaccineTypes = extra[AppRouterKeys.vaccineTypes] as List<VaccineType>;
 
           return VaccineUpsertPage(
             vaccine: vaccine,
+            vaccineTypes: vaccineTypes,
           );
         }
 
@@ -194,9 +199,11 @@ abstract class AppRouterRoutes {
           final extra = state.extra as Map<String, dynamic>;
 
           final prevention = extra[AppRouterKeys.prevention] as Prevention?;
+          final preventionTypes = extra[AppRouterKeys.preventionTypes] as List<PreventionType>;
 
           return PreventionUpsertPage(
             prevention: prevention,
+            preventionTypes: preventionTypes,
           );
         }
 
@@ -215,6 +222,44 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return const PreventionsPage();
+      },
+    ),
+
+    /// Disease upsert
+    GoRoute(
+      path: AppRouterEnum.diseaseUpsert.path,
+      name: AppRouterEnum.diseaseUpsert.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final disease = extra[AppRouterKeys.disease] as Disease?;
+          final diseaseTypes = extra[AppRouterKeys.diseaseTypes] as List<DiseaseType>;
+
+          return DiseaseUpsertPage(
+            disease: disease,
+            diseaseTypes: diseaseTypes,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    /// Diseases
+    GoRoute(
+      path: AppRouterEnum.diseases.path,
+      name: AppRouterEnum.diseases.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const DiseasesPage();
       },
     ),
 

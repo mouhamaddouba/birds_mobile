@@ -10,10 +10,12 @@ import 'widgets/views/vaccine_upsert_app_bar_view.dart';
 
 class VaccineUpsertPage extends ConsumerStatefulWidget {
   final Vaccine? vaccine;
+  final List<VaccineType> vaccineTypes;
 
   const VaccineUpsertPage({
     super.key,
     required this.vaccine,
+    required this.vaccineTypes,
   });
 
   @override
@@ -33,6 +35,7 @@ class _VaccineUpsertPageState extends ConsumerState<VaccineUpsertPage> {
 
         controller.afterViewReady(
           vaccine: widget.vaccine,
+          vaccineTypes: widget.vaccineTypes,
         );
       },
     );

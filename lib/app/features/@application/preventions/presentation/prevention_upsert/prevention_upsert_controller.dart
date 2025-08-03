@@ -56,12 +56,15 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
 
   void afterViewReady({
     required Prevention? prevention,
+    required  List<PreventionType> preventionTypes,
   }) {
     state = state.copyWith(
-        prevention: prevention,
-        isLoading: prevention?.id == null && prevention != null ? true : false,
-        isEditingMode: prevention == null,
-        clearEditingMode: prevention == null);
+      prevention: prevention,
+      preventionTypes: preventionTypes,
+      isLoading: prevention?.id == null && prevention != null ? true : false,
+      isEditingMode: prevention == null,
+      clearEditingMode: prevention == null,
+    );
   }
 
   Future<void> upsert({

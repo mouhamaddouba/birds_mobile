@@ -5,12 +5,14 @@ class VaccineUpsertUiState {
   final Vaccine vaccine;
   final bool isEditingMode;
   final bool clearEditingMode;
+  final List<VaccineType> vaccineTypes;
 
   VaccineUpsertUiState({
     required this.isLoading,
     required this.vaccine,
     required this.isEditingMode,
     required this.clearEditingMode,
+    required this.vaccineTypes,
   });
 
   VaccineUpsertUiState.defaultObj()
@@ -19,6 +21,7 @@ class VaccineUpsertUiState {
           vaccine: Vaccine.defaultObj(),
           isEditingMode: false,
           clearEditingMode: false,
+          vaccineTypes: [],
         );
 
   VaccineUpsertUiState copyWith({
@@ -26,11 +29,13 @@ class VaccineUpsertUiState {
     Vaccine? vaccine,
     bool? isEditingMode,
     bool? clearEditingMode,
+    List<VaccineType>? vaccineTypes,
   }) =>
       VaccineUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
         vaccine: vaccine ?? this.vaccine,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         clearEditingMode: clearEditingMode ?? this.clearEditingMode,
+        vaccineTypes: vaccineTypes ?? this.vaccineTypes,
       );
 }

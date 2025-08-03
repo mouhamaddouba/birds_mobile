@@ -73,6 +73,19 @@ enum AppRouterEnum {
     name: 'preventions',
   ),
 
+
+  // Disease Upsert
+  diseaseUpsert(
+    path: '/diseaseUpsert',
+    name: 'diseaseUpsert',
+  ),
+
+  // Diseases
+  diseases(
+    path: '/diseases',
+    name: 'diseases',
+  ),
+
   // Account Update
   accountUpdate(
     path: '/accountUpdate',

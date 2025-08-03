@@ -10,10 +10,12 @@ import 'widgets/views/prevention_upsert_app_bar_view.dart';
 
 class PreventionUpsertPage extends ConsumerStatefulWidget {
   final Prevention? prevention;
+  final List<PreventionType> preventionTypes;
 
   const PreventionUpsertPage({
     super.key,
     required this.prevention,
+    required this.preventionTypes,
   });
 
   @override
@@ -33,6 +35,7 @@ class _PreventionUpsertPageState extends ConsumerState<PreventionUpsertPage> {
 
         controller.afterViewReady(
           prevention: widget.prevention,
+          preventionTypes: widget.preventionTypes,
         );
       },
     );
