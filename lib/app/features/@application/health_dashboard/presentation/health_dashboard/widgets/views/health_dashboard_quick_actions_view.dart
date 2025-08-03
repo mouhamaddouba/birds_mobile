@@ -35,7 +35,6 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
               final state = ref.read(
                 healthDashboardControllerProvider,
               );
-
               context.healthDashboardToVaccineUpsert(
                 vaccine: null,
                 vaccineTypes: state.healthInfo.vaccineTypes,
@@ -52,7 +51,6 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
               final state = ref.read(
                 healthDashboardControllerProvider,
               );
-
               context.healthDashboardToPreventionUpsert(
                 prevention: null,
                 preventionTypes: state.healthInfo.preventionTypes,
@@ -64,12 +62,11 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
           QuickAction(
             text: context.localization.addDiseaseRecord,
             icon: Icons.medical_services,
-            color: Colors.amber,
+            color: Colors.orange,
             onPressed: () {
               final state = ref.read(
                 healthDashboardControllerProvider,
               );
-
               context.healthDashboardToDiseaseUpsert(
                 disease: null,
                 diseaseTypes: state.healthInfo.diseaseTypes,

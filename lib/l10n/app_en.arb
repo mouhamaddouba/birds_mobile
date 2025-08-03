@@ -73,5 +73,7 @@
   "vaccineType": "Vaccine type",
   "preventionType": "Prevention type",
   "diseaseType": "Disease type",
-  "dosage": "Dosage"
+  "dosage": "Dosage",
+  "symptoms": "Symptoms",
+  "treatment": "Treatment"
 }

@@ -102,14 +102,14 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
           )
           .token,
       data: DiseaseRequest(
-        birdIds: [],
-        id: null,
-        diseaseTypeId: null,
-        diagnosedAt: null,
-        symptoms: null,
-        treatment: null,
-        nextCheckupAt: null,
-        notes: null,
+        birdIds: [state.disease.birdId ?? 0],
+        id: state.disease.id,
+        diseaseTypeId: state.disease.diseaseTypeId,
+        diagnosedAt: state.disease.diagnosedAt?.toIso8601String(),
+        symptoms: state.disease.symptoms,
+        treatment: state.disease.treatment,
+        nextCheckupAt: state.disease.nextCheckupAt?.toIso8601String(),
+        notes: state.disease.notes,
       ).toJson(),
       onSuccess: (
         dynamic data,
@@ -168,6 +168,26 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
     state = state.copyWith(
       disease: state.disease.copyWith(
         notes: value,
+      ),
+    );
+  }
+
+  void updateSymptoms({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      disease: state.disease.copyWith(
+        symptoms: value,
+      ),
+    );
+  }
+
+  void updateTreatment({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      disease: state.disease.copyWith(
+        treatment: value,
       ),
     );
   }

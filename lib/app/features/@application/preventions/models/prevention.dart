@@ -13,7 +13,7 @@ class Prevention {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final Bird? bird;
-  final PreventionType preventionType;
+  final PreventionType? preventionType;
 
   Prevention({
     required this.id,
@@ -57,7 +57,7 @@ class Prevention {
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
       'bird': bird?.toJson(),
-      'prevention_type': preventionType.toJson(),
+      'prevention_type': preventionType?.toJson(),
     };
   }
 
@@ -104,7 +104,7 @@ class Prevention {
       createdAt: null,
       updatedAt: null,
       bird: null,
-      preventionType: PreventionType.defaultObj(),
+      preventionType: null,
     );
   }
 }

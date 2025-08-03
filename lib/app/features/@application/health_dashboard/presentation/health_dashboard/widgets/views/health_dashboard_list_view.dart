@@ -1,4 +1,6 @@
+import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/routing/health_dashboard_routing.dart';
+import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -72,21 +74,23 @@ class EmptyList extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          AppDimensions.radius08,
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(
-          AppDimensions.marginOrPadding16,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return AppRippleWidget(
+      onTap: onPressed,
+      child: SizedBox(
+        width: context.width,
+        child: Card(
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              AppDimensions.radius08,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(
+              AppDimensions.marginOrPadding16,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppTextWidget(
                   title,
@@ -94,49 +98,9 @@ class EmptyList extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
 
-                //
-                Spacer(),
-
-                //
-                ElevatedButton(
-                  onPressed: onPressed,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.blue,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.radius08,
-                      ),
-                    ),
-                  ),
-                  child: AppTextWidget(
-                    context.localization.viewAll,
-                    textColor: context.theme.colorScheme.onPrimary,
-                  ),
-                ),
               ],
             ),
-
-            //
-            Gap(
-              AppDimensions.marginOrPadding16,
-            ),
-
-            //
-            // AppTextWidget(
-            //   message,
-            // ),
-
-            //
-            if (additionalInfo != null)
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: AppDimensions.marginOrPadding08,
-                ),
-                child: AppTextWidget(
-                  additionalInfo ?? '',
-                ),
-              ),
-          ],
+          ),
         ),
       ),
     );

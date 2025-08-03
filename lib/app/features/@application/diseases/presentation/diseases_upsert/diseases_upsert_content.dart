@@ -2,6 +2,9 @@ import 'package:bird_matching_app/app/features/@application/diseases/presentatio
 import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_diagnosed_at_view.dart';
 import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_next_checkup_at_view.dart';
 import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_notes_field_view.dart';
+import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_symptoms_field_view.dart';
+import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_treatment_field_view.dart';
+import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_vaccine_type_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -35,38 +38,61 @@ class DiseaseUpsertContent extends ConsumerWidget {
       children: [
         // // Field
         Expanded(
-          child: Column(
-            children: [
-              // Birds
-              DiseaseUpsertChooseBirdsView(),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                // Birds
+                DiseaseUpsertChooseBirdsView(),
 
-              // Disease
-              // DiseaseUpsertDiseaseTypeView(),
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
 
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+                // Disease
+                DiseaseUpsertDiseaseTypeView(),
 
-              // Diagnosed at
-              DiseasesUpsertDiagnosedAtView(),
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
 
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+                // Diagnosed at
+                DiseasesUpsertDiagnosedAtView(),
 
-              // Next checkup at
-              DiseasesUpsertNextCheckupAtView(),
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
 
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
+                // Symptoms
+                DiseaseUpsertSymptomsFieldView(),
 
-              // Notes
-              DiseaseUpsertNotesFieldView(),
-            ],
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // Treatment
+                DiseaseUpsertTreatmentFieldView(),
+
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // Next checkup at
+                DiseasesUpsertNextCheckupAtView(),
+
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // Notes
+                DiseaseUpsertNotesFieldView(),
+              ],
+            ),
           ),
         ),
 

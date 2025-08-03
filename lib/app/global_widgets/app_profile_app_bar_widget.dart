@@ -5,7 +5,6 @@ import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
-import 'app_notifications_widget.dart';
 import 'app_profile_info_widget.dart';
 
 class AppProfileAppBarWidget extends StatelessWidget {
@@ -34,7 +33,7 @@ class AppProfileAppBarWidget extends StatelessWidget {
             ),
 
             // Notifications
-            if (withNotifications) AppNotificationsWidget(),
+            // if (withNotifications) AppNotificationsWidget(),
           ],
         ),
 

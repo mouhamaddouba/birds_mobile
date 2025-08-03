@@ -73,5 +73,7 @@
   "vaccineType": "نوع اللقاح",
   "preventionType": "نوع وقاية",
   "diseaseType": "نوع المرض",
-  "dosage": "الجرعة"
+  "dosage": "الجرعة",
+  "symptoms": "الأعراض",
+  "treatment": "العلاج"
 }

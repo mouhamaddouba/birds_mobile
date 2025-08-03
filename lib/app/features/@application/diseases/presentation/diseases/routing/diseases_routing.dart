@@ -6,11 +6,13 @@ import '../../../models/disease.dart';
 
 extension DiseasesRouting on BuildContext {
   Future<dynamic> diseasesToDiseaseUpsert({
+    required List<DiseaseType> diseaseTypes,
     required Disease? disease,
   }) {
     return pushNamed(
       AppRouterEnum.diseaseUpsert.name,
       extra: {
+        AppRouterKeys.diseaseTypes: diseaseTypes,
         AppRouterKeys.disease: disease,
       },
     );

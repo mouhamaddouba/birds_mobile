@@ -7,6 +7,10 @@ import 'package:bird_matching_app/app/features/generic/general_operations_sheet/
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../core/storage/app_storage.dart';
+import '../../../../../../core/storage/app_storage_provider.dart';
+import '../../../../health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import '../../../models/disease.dart';
 import '../providers/diseases_controller_provider.dart';
 import '../providers/diseases_index_provider.dart';
@@ -31,12 +35,25 @@ class DiseaseWidget extends ConsumerWidget {
       diseasesIndexProvider,
     );
 
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
+    final diseaseType = viewModel.data.diseaseType?.name[locale] ?? '';
 
     return AppRippleWidget(
       child: AppListTileWidget(
         title: name,
+        subtitle: diseaseType,
       ),
       onLongPress: () {
         _deleteAndEdit(
@@ -46,8 +63,28 @@ class DiseaseWidget extends ConsumerWidget {
         );
       },
       onTap: () async {
+        final healthInfo = ref
+            .read(
+              healthDashboardControllerProvider,
+            )
+            .healthInfo;
+
         await context.diseasesToDiseaseUpsert(
           disease: viewModel.data,
+          diseaseTypes: healthInfo.diseaseTypes,
+        );
+
+        final controller = ref.read(
+          diseasesControllerProvider.notifier,
+        );
+
+        controller.refresh(
+          onFailure: (message, dialogTypeEnum) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
     );

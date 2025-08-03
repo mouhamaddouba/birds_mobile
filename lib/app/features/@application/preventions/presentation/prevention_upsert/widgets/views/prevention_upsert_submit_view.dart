@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_button_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import '../../../../../../../routing/app_router_utils.dart';
 import '../../providers/prevention_upsert_controller_provider.dart';
 
 class PreventionUpsertSubmitView extends HookConsumerWidget {
@@ -36,7 +37,10 @@ class PreventionUpsertSubmitView extends HookConsumerWidget {
     final nextDueDateIsNull = prevention.nextDueDate == null;
     final administeredAtIsNull = prevention.administeredAt == null;
     final notesIsNull = prevention.notes == null || prevention.notes?.isEmpty == true;
-    final buttonIsDisabled = vaccineNameIsNull || nextDueDateIsNull || administeredAtIsNull || notesIsNull;
+    final dosageIsNull = prevention.dosage.isEmpty == true;
+    final preventionTypeIsNull = prevention.preventionType == null;
+
+    final buttonIsDisabled = vaccineNameIsNull || preventionTypeIsNull || dosageIsNull || nextDueDateIsNull || administeredAtIsNull || notesIsNull;
 
     return AppButtonWidget(
       text: context.localization.save,
@@ -62,8 +66,8 @@ class PreventionUpsertSubmitView extends HookConsumerWidget {
               message: message,
               dialogTypeEnum: DialogTypeEnum.success,
               onOk: () {
-                context.pop();
-                context.pop();
+                AppRouterUtils.router.pop();
+                AppRouterUtils.router.pop();
               },
             );
           },

@@ -36,43 +36,45 @@ class VaccineUpsertContent extends ConsumerWidget {
       children: [
         // // Field
         Expanded(
-          child: Column(
-            children: [
-              // Birds
-              VaccineUpsertChooseBirdsView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Vaccine type
-              VaccineUpsertVaccineTypeView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // AdministeredAt
-              VaccineUpsertAdministeredAtView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // NextDueDate
-              VaccineUpsertNextDueDateView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Notes
-              VaccineUpsertNotesFieldView(),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                // Birds
+                VaccineUpsertChooseBirdsView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // Vaccine type
+                VaccineUpsertVaccineTypeView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // AdministeredAt
+                VaccineUpsertAdministeredAtView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // NextDueDate
+                VaccineUpsertNextDueDateView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // Notes
+                VaccineUpsertNotesFieldView(),
+              ],
+            ),
           ),
         ),
 

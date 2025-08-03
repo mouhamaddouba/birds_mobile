@@ -229,4 +229,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dosage => 'الجرعة';
+
+  @override
+  String get symptoms => 'الأعراض';
+
+  @override
+  String get treatment => 'العلاج';
 }

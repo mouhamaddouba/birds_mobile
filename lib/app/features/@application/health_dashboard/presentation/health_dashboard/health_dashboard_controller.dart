@@ -202,6 +202,21 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
     );
   }
 
+  void refresh({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    getAll(
+      onFailure: onFailure,
+    );
+
+    getAllInfo(
+      onFailure: onFailure,
+    );
+  }
+
   ///endregion Events
 
   ///region Private functions

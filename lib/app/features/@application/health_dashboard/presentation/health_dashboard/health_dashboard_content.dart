@@ -29,32 +29,35 @@ class HealthDashboardContent extends ConsumerWidget {
       return AppProgressWidget();
     }
 
-    return Column(
-      children: [
-        // Statistics
-        HealthDashboardStatisticsView(),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Statistics
+          HealthDashboardStatisticsView(),
 
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding20,
-        ),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding20,
+          ),
 
-        // QuickActions
-        HealthDashboardQuickActionsView(),
+          // QuickActions
+          HealthDashboardQuickActionsView(),
 
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding20,
-        ),
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding20,
+          ),
 
-        // List
-        HealthDashboardListView(),
+          // List
+          HealthDashboardListView(),
 
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding20,
-        ),
-      ],
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding20,
+          ),
+        ],
+      ),
     );
   }
 }

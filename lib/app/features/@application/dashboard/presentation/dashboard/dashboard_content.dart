@@ -1,5 +1,4 @@
 import 'package:bird_matching_app/app/features/@application/birds/birds/birds_page.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
@@ -16,7 +15,7 @@ class DashboardContent extends ConsumerWidget {
   final employeeItems = [
     AppTabBarItem(
       key: DashboardPageEnum.health.key,
-      iconPath: AppAssets.bird,
+      iconData: Icons.health_and_safety_outlined,
     ),
     AppTabBarItem(
       key: DashboardPageEnum.birds.key,

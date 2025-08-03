@@ -44,7 +44,7 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
     final itemState = useState<PreventionType?>(
       PreventionType.fromKey(
         preventionTypes,
-        prevention.preventionType.id ,
+        prevention.preventionType?.id,
       ),
     );
 
@@ -65,7 +65,6 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
         isEnabled: isEditingMode,
         value: itemState.value,
         items: preventionTypes,
-        // isEnabled: isEditingMode,
         builder: (
           BuildContext context,
           int index,

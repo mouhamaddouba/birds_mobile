@@ -177,7 +177,9 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
       apiCallerProvider,
     );
     await apiCaller.delete(
-      url: AppUrls.deleteVaccine(id),
+      url: AppUrls.deletePrevention(
+        id,
+      ),
       token: await ref
           .read(
             authServiceProvider,

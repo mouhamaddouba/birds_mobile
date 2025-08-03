@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 import '../../birds/birds/models/bird.dart';
 
 class Disease {
@@ -184,4 +186,13 @@ class DiseaseType {
       updatedAt: DateTime.now(),
     );
   }
+
+  factory DiseaseType.fromKey(
+    List<DiseaseType> diseaseTypes,
+    int id,
+  ) =>
+      diseaseTypes.firstWhereOrNull(
+        (element) => element.id == id,
+      ) ??
+      DiseaseType.defaultObj();
 }

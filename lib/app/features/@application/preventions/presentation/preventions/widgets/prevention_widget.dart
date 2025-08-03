@@ -8,6 +8,9 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../core/storage/app_storage.dart';
+import '../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import '../../../models/prevention.dart';
 import '../providers/prevention_index_provider.dart';
@@ -33,18 +36,32 @@ class PreventionWidget extends ConsumerWidget {
       preventionIndexProvider,
     );
 
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
+    final preventionType = viewModel.data.preventionType?.name[locale] ?? '';
 
     return AppRippleWidget(
       child: AppListTileWidget(
         title: name,
+        subtitle: preventionType,
       ),
       onLongPress: () {
         _deleteAndEdit(
           context: context,
           ref: ref,
           prevention: viewModel.data,
+
         );
       },
       onTap: () async {

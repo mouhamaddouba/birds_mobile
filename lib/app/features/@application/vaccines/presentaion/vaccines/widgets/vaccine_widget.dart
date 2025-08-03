@@ -9,6 +9,9 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../core/storage/app_storage.dart';
+import '../../../../../../core/storage/app_storage_provider.dart';
 import '../../model/vaccine.dart';
 import '../providers/vaccines_controller_provider.dart';
 import '../providers/vaccines_index_provider.dart';
@@ -33,12 +36,26 @@ class VaccineWidget extends ConsumerWidget {
       vaccinesIndexProvider,
     );
 
+    final localeKey = ref
+        .read(
+          appStorageProvider,
+        )
+        .read(
+          key: AppStorageKeys.localeKey,
+          defaultValue: AppLocalization.arabicLocale,
+        );
+
+    final locale = localeKey.split('_').first;
+
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
+    final vaccineType = viewModel.data.vaccineType?.name[locale] ?? '';
+
 
     return AppRippleWidget(
       child: AppListTileWidget(
         title: name,
+        subtitle: vaccineType ?? '',
       ),
       onLongPress: () {
         _deleteAndEdit(
