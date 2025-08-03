@@ -7,11 +7,13 @@ import '../../../models/prevention.dart';
 
 extension PreventionsRouting on BuildContext {
   Future<dynamic> preventionsToPreventionUpsert({
+    required List<PreventionType> preventionTypes,
     required Prevention? prevention,
   }) {
     return pushNamed(
       AppRouterEnum.preventionUpsert.name,
       extra: {
+        AppRouterKeys.preventionTypes: preventionTypes,
         AppRouterKeys.prevention: prevention,
       },
     );

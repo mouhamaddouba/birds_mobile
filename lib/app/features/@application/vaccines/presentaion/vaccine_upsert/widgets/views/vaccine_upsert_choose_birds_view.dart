@@ -44,6 +44,7 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
           controller.updateVaccine(
             value: vaccine.copyWith(
               bird: bird,
+              birdId: bird?.id,
               clearBird: bird == null,
             ),
           );

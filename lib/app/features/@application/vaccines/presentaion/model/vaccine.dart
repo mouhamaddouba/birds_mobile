@@ -1,4 +1,5 @@
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:collection/collection.dart';
 
 import '../../../birds/birds/models/bird.dart';
 
@@ -173,4 +174,13 @@ class VaccineType {
       updatedAt: DateTime.now(),
     );
   }
+
+  factory VaccineType.fromKey(
+    List<VaccineType> vaccineTypes,
+    int? id,
+  ) =>
+      vaccineTypes.firstWhereOrNull(
+        (element) => element.id == id,
+      ) ??
+      VaccineType.defaultObj();
 }

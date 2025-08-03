@@ -10,7 +10,7 @@ import 'widgets/views/vaccine_upsert_app_bar_view.dart';
 
 class VaccineUpsertPage extends ConsumerStatefulWidget {
   final Vaccine? vaccine;
-  final List<VaccineType> vaccineTypes;
+  final List<VaccineType>? vaccineTypes;
 
   const VaccineUpsertPage({
     super.key,

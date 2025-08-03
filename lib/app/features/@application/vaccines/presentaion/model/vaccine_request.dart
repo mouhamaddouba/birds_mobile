@@ -1,6 +1,7 @@
 // vaccination_request.dart
 
 class VaccineRequest {
+  final int? id;
   final List<int> birdIds;
   final int vaccineTypeId;
   final DateTime administeredAt;
@@ -8,17 +9,19 @@ class VaccineRequest {
   final String? notes;
 
   VaccineRequest({
+    required this.id,
     required this.birdIds,
     required this.vaccineTypeId,
     required this.administeredAt,
     required this.nextDueDate,
-    this.notes,
+    required this.notes,
   });
 
   // Factory from JSON
   factory VaccineRequest.fromJson(Map<String, dynamic> json) {
     final birdIdsList = json['bird_ids'] as List?;
     return VaccineRequest(
+      id: json['id'],
       birdIds: birdIdsList?.map((e) => e as int).toList() ?? [],
       vaccineTypeId: json['vaccine_type_id'] as int,
       administeredAt: DateTime.parse(json['administered_at'] as String),
@@ -30,16 +33,22 @@ class VaccineRequest {
   // Convert to JSON (Map)
   Map<String, dynamic> toJson() {
     return {
-      'bird_ids': birdIds,
+      'id': id,
+      'bird_ids': birdIds
+          .map(
+            (e) => e,
+          )
+          .toList(),
       'vaccine_type_id': vaccineTypeId,
-      'administered_at': administeredAt.toIso8601String().split('T').first, // فقط التاريخ بدون وقت
-      'next_due_date': nextDueDate.toIso8601String().split('T').first,
+      'administered_at': administeredAt.toIso8601String(),
+      'next_due_date': nextDueDate.toIso8601String(),
       'notes': notes,
     };
   }
 
   // Copy with
   VaccineRequest copyWith({
+    int? id,
     List<int>? birdIds,
     int? vaccineTypeId,
     DateTime? administeredAt,
@@ -47,32 +56,12 @@ class VaccineRequest {
     String? notes,
   }) {
     return VaccineRequest(
+      id: id ?? this.id,
       birdIds: birdIds ?? this.birdIds,
       vaccineTypeId: vaccineTypeId ?? this.vaccineTypeId,
       administeredAt: administeredAt ?? this.administeredAt,
       nextDueDate: nextDueDate ?? this.nextDueDate,
       notes: notes ?? this.notes,
     );
-  }
-
-  @override
-  String toString() {
-    return 'VaccinationRequest{birdIds: $birdIds, vaccineTypeId: $vaccineTypeId, administeredAt: $administeredAt, nextDueDate: $nextDueDate, notes: $notes}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is VaccineRequest &&
-        birdIds == other.birdIds &&
-        vaccineTypeId == other.vaccineTypeId &&
-        administeredAt == other.administeredAt &&
-        nextDueDate == other.nextDueDate &&
-        notes == other.notes;
-  }
-
-  @override
-  int get hashCode {
-    return Object.hash(birdIds, vaccineTypeId, administeredAt, nextDueDate, notes);
   }
 }

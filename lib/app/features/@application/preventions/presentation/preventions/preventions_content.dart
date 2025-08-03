@@ -13,6 +13,8 @@ class PreventionsContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+
+
     return const PreventionsListView();
   }
 }

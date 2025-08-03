@@ -8,6 +8,7 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 
+import '../../../../health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import '../../../models/prevention.dart';
 import '../providers/prevention_index_provider.dart';
 import '../providers/preventions_controller_provider.dart';
@@ -47,8 +48,28 @@ class PreventionWidget extends ConsumerWidget {
         );
       },
       onTap: () async {
+        final healthInfo = ref
+            .read(
+              healthDashboardControllerProvider,
+            )
+            .healthInfo;
+
         await context.preventionsToPreventionUpsert(
           prevention: viewModel.data,
+          preventionTypes: healthInfo.preventionTypes,
+        );
+
+        final controller = ref.read(
+          preventionsControllerProvider.notifier,
+        );
+
+        controller.refresh(
+          onFailure: (message, dialogTypeEnum) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
     );

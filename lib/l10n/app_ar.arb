@@ -69,5 +69,9 @@
   "diseaseInfo": "معلومات المرض",
   "diagnosedAt": "تاريخ التشخيص",
   "nextCheckupAt": "تاريخ الفحص التالي",
-  "diseases": "الأمراض"
+  "diseases": "الأمراض",
+  "vaccineType": "نوع اللقاح",
+  "preventionType": "نوع وقاية",
+  "diseaseType": "نوع المرض",
+  "dosage": "الجرعة"
 }

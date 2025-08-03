@@ -217,4 +217,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get diseases => 'الأمراض';
+
+  @override
+  String get vaccineType => 'نوع اللقاح';
+
+  @override
+  String get preventionType => 'نوع وقاية';
+
+  @override
+  String get diseaseType => 'نوع المرض';
+
+  @override
+  String get dosage => 'الجرعة';
 }

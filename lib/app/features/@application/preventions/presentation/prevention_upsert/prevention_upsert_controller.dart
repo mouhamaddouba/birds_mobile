@@ -56,7 +56,7 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
 
   void afterViewReady({
     required Prevention? prevention,
-    required  List<PreventionType> preventionTypes,
+    required List<PreventionType> preventionTypes,
   }) {
     state = state.copyWith(
       prevention: prevention,
@@ -102,11 +102,15 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
           )
           .token,
       data: PreventionRequest(
-        birdIds: [],
-        preventionTypeId: 0,
-        administeredAt: DateTime.now(),
-        nextDueDate: DateTime.now(),
-        dosage: '',
+        id: state.prevention.id,
+        birdIds: [
+          state.prevention.birdId,
+        ],
+        preventionTypeId: state.prevention.preventionTypeId,
+        administeredAt: state.prevention.administeredAt ?? DateTime.now(),
+        nextDueDate: state.prevention.nextDueDate ?? DateTime.now(),
+        dosage: state.prevention.dosage,
+        notes: state.prevention.notes,
       ).toJson(),
       onSuccess: (
         dynamic data,

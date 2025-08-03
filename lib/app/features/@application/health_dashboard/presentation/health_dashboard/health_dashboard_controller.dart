@@ -6,6 +6,7 @@ import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../auth/providers/auth_service_provider.dart';
 import '../../models/health_dashboard.dart';
+import '../../models/health_info.dart';
 import 'ui/health_dashboard_ui_state.dart';
 
 class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiState> {
@@ -58,6 +59,10 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
     ) onFailure,
   }) {
     getAll(
+      onFailure: onFailure,
+    );
+
+    getAllInfo(
       onFailure: onFailure,
     );
   }
@@ -116,6 +121,69 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
           upcomingVaccines: networkResponse.data?.upcomingVaccines,
           upcomingPreventions: networkResponse.data?.upcomingPreventions,
           activeDiseases: networkResponse.data?.activeDiseases,
+        );
+      },
+      onError: (
+        key,
+        errorMessage,
+      ) async {
+        state = state.copyWith(
+          isLoading: false,
+        );
+
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
+  }
+
+  Future<void> getAllInfo({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    await apiCaller.get(
+      url: AppUrls.healthPredefinedItems(),
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: {},
+      onSuccess: (
+        dynamic data,
+      ) async {
+        final networkResponse = NetworkResponse.fromJson<HealthInfo>(
+          data,
+          HealthInfo.fromJson,
+        );
+
+        if (!networkResponse.isSuccess) {
+          state = state.copyWith(
+            isLoading: false,
+          );
+
+          onFailure(
+            networkResponse.message,
+            DialogTypeEnum.error,
+          );
+
+          return;
+        }
+
+        state = state.copyWith(
+          isLoading: false,
+          healthInfo: networkResponse.data,
         );
       },
       onError: (

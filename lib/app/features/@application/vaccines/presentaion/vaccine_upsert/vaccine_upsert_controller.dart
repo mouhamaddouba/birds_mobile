@@ -56,7 +56,7 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
 
   void afterViewReady({
     required Vaccine? vaccine,
-    required List<VaccineType> vaccineTypes,
+    required List<VaccineType>? vaccineTypes,
   }) {
     state = state.copyWith(
       isLoading: vaccine?.id == null && vaccine != null ? true : false,
@@ -102,10 +102,12 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
           )
           .token,
       data: VaccineRequest(
-        birdIds: [],
-        vaccineTypeId: 0,
-        administeredAt: DateTime.now(),
-        nextDueDate: DateTime.now(),
+        id: state.vaccine.id,
+        birdIds: [state.vaccine.birdId ?? 0],
+        vaccineTypeId: state.vaccine.vaccineTypeId ?? 0,
+        administeredAt: state.vaccine.dateAdministered ?? DateTime.now(),
+        nextDueDate: state.vaccine.nextDueDate ?? DateTime.now(),
+        notes: state.vaccine.notes,
       ).toJson(),
       onSuccess: (
         dynamic data,

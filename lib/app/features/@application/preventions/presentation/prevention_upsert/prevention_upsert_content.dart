@@ -1,4 +1,6 @@
 import 'package:bird_matching_app/app/features/@application/preventions/presentation/prevention_upsert/widgets/views/prevention_upsert_administered_at_view.dart';
+import 'package:bird_matching_app/app/features/@application/preventions/presentation/prevention_upsert/widgets/views/prevention_upsert_dosage_field_view.dart';
+import 'package:bird_matching_app/app/features/@application/preventions/presentation/prevention_upsert/widgets/views/prevention_upsert_vaccine_type_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -35,38 +37,53 @@ class PreventionUpsertContent extends ConsumerWidget {
       children: [
         // // Field
         Expanded(
-          child: Column(
-            children: [
-              // Birds
-              PreventionUpsertChooseBirdsView(),
-
-              // Prevention
-              // PreventionUpsertPreventionTypeView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // AdministeredAt
-              PreventionUpsertAdministeredAtView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // NextDueDate
-              PreventionUpsertNextDueDateView(),
-
-              // Space
-              Gap(
-                AppDimensions.marginOrPadding10,
-              ),
-
-              // Notes
-              PreventionUpsertNotesFieldView(),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                // Birds
+                PreventionUpsertChooseBirdsView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // Prevention type
+                PreventionUpsertPreventionTypeView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // Dosage
+                PreventionUpsertDosageFieldView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // AdministeredAt
+                PreventionUpsertAdministeredAtView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // NextDueDate
+                PreventionUpsertNextDueDateView(),
+            
+                // Space
+                Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+            
+                // Notes
+                PreventionUpsertNotesFieldView(),
+              ],
+            ),
           ),
         ),
 

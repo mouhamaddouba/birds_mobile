@@ -1,7 +1,9 @@
+import 'package:collection/collection.dart';
+
 import '../../birds/birds/models/bird.dart';
 
 class Prevention {
-  final int id;
+  final int? id;
   final int birdId;
   final int preventionTypeId;
   final DateTime? administeredAt;
@@ -29,7 +31,7 @@ class Prevention {
 
   factory Prevention.fromJson(Map<String, dynamic> json) {
     return Prevention(
-      id: json['id'] ?? 0,
+      id: json['id'],
       birdId: int.tryParse(json['bird_id'] ?? '') ?? 0,
       preventionTypeId: int.tryParse(json['prevention_type_id'] ?? '') ?? 0,
       administeredAt: DateTime.parse(json['administered_at']),
@@ -92,7 +94,7 @@ class Prevention {
 
   static Prevention defaultObj() {
     return Prevention(
-      id: 0,
+      id: null,
       birdId: 1,
       preventionTypeId: 1,
       administeredAt: null,
@@ -193,10 +195,19 @@ class PreventionType {
   static PreventionType defaultObj() {
     return PreventionType(
       id: 0,
-      name: {'en': 'New Prevention', 'ar': 'وقاية جديدة'},
-      description: {'en': '', 'ar': ''},
+      name: {},
+      description: {},
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );
   }
+
+  factory PreventionType.fromKey(
+    List<PreventionType> preventionType,
+    int? id,
+  ) =>
+      preventionType.firstWhereOrNull(
+        (element) => element.id == id,
+      ) ??
+      PreventionType.defaultObj();
 }

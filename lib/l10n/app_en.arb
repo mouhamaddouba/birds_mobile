@@ -69,5 +69,9 @@
   "diseaseInfo": "Disease info",
   "diagnosedAt": "Diagnosed At",
   "nextCheckupAt": "Next Checkup At",
-  "diseases": "Diseases"
+  "diseases": "Diseases",
+  "vaccineType": "Vaccine type",
+  "preventionType": "Prevention type",
+  "diseaseType": "Disease type",
+  "dosage": "Dosage"
 }

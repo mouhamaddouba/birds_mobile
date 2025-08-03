@@ -82,6 +82,7 @@ abstract class AppUrls {
 
   /// Get Health Dashboard
   static String healthDashboardGetAll() => 'health/getAll';
+  static String healthPredefinedItems() => 'health/predefined-items';
 
   ///region Vaccines
 

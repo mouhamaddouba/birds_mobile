@@ -44,6 +44,7 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
           controller.updatePrevention(
             value: prevention.copyWith(
               bird: bird,
+              birdId: bird?.id,
               clearBird: bird == null,
             ),
           );

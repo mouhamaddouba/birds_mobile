@@ -1,4 +1,5 @@
 class PreventionRequest {
+  final int? id;
   final List<int> birdIds;
   final int preventionTypeId;
   final DateTime administeredAt;
@@ -7,17 +8,19 @@ class PreventionRequest {
   final String? notes;
 
   PreventionRequest({
+    required this.id,
     required this.birdIds,
     required this.preventionTypeId,
     required this.administeredAt,
     required this.nextDueDate,
     required this.dosage,
-    this.notes,
+    required this.notes,
   });
 
   factory PreventionRequest.fromJson(Map<String, dynamic> json) {
     final birdIdsList = json['bird_ids'] as List?;
     return PreventionRequest(
+      id: json['id'],
       birdIds: birdIdsList?.map((e) => e as int).toList() ?? [],
       preventionTypeId: json['prevention_type_id'] as int,
       administeredAt: DateTime.parse(json['administered_at'] as String),
@@ -29,16 +32,22 @@ class PreventionRequest {
 
   Map<String, dynamic> toJson() {
     return {
-      'bird_ids': birdIds,
+      'id': id,
+      'bird_ids': birdIds
+          .map(
+            (e) => e,
+          )
+          .toList(),
       'prevention_type_id': preventionTypeId,
-      'administered_at': administeredAt.toIso8601String().split('T').first,
-      'next_due_date': nextDueDate.toIso8601String().split('T').first,
+      'administered_at': administeredAt.toIso8601String(),
+      'next_due_date': nextDueDate.toIso8601String(),
       'dosage': dosage,
       'notes': notes,
     };
   }
 
   PreventionRequest copyWith({
+    int? id,
     List<int>? birdIds,
     int? preventionTypeId,
     DateTime? administeredAt,
@@ -47,6 +56,7 @@ class PreventionRequest {
     String? notes,
   }) {
     return PreventionRequest(
+      id: id ?? this.id,
       birdIds: birdIds ?? this.birdIds,
       preventionTypeId: preventionTypeId ?? this.preventionTypeId,
       administeredAt: administeredAt ?? this.administeredAt,

@@ -148,8 +148,8 @@ class Statistics {
 
 class UpcomingVaccine {
   final int id;
-  final int birdId;
-  final int vaccineTypeId;
+  final String birdId;
+  final String vaccineTypeId;
   final DateTime dateAdministered;
   final DateTime nextDueDate;
   final String? notes;
@@ -174,8 +174,8 @@ class UpcomingVaccine {
   factory UpcomingVaccine.fromJson(Map<String, dynamic> json) {
     return UpcomingVaccine(
       id: json['id'] ?? 0,
-      birdId: json['bird_id'] ?? 0,
-      vaccineTypeId: json['vaccine_type_id'] ?? 0,
+      birdId: json['bird_id'] as String,
+      vaccineTypeId: json['vaccine_type_id'] as String,
       dateAdministered: DateTime.parse(
         json['date_administered'],
       ),
@@ -216,8 +216,8 @@ class UpcomingVaccine {
   // ✅ copyWith
   UpcomingVaccine copyWith({
     int? id,
-    int? birdId,
-    int? vaccineTypeId,
+    String? birdId,
+    String? vaccineTypeId,
     DateTime? dateAdministered,
     DateTime? nextDueDate,
     String? notes,
@@ -244,8 +244,8 @@ class UpcomingVaccine {
   static UpcomingVaccine defaultObj() {
     return UpcomingVaccine(
       id: 0,
-      birdId: 1,
-      vaccineTypeId: 1,
+      birdId: '',
+      vaccineTypeId: '',
       dateAdministered: DateTime.now().subtract(Duration(days: 30)),
       nextDueDate: DateTime.now().add(Duration(days: 150)),
       notes: 'Routine vaccination',
@@ -259,8 +259,8 @@ class UpcomingVaccine {
 
 class UpcomingPrevention {
   final int id;
-  final int birdId;
-  final int preventionTypeId;
+  final String birdId;
+  final String preventionTypeId;
   final DateTime administeredAt;
   final DateTime nextDueDate;
   final String? notes;
@@ -285,8 +285,8 @@ class UpcomingPrevention {
   factory UpcomingPrevention.fromJson(Map<String, dynamic> json) {
     return UpcomingPrevention(
       id: json['id'] ?? 0,
-      birdId: json['bird_id'] ?? 0,
-      preventionTypeId: json['prevention_type_id'] ?? 0,
+      birdId: json['bird_id'] ?? '',
+      preventionTypeId: json['prevention_type_id'] ?? '',
       administeredAt: DateTime.parse(json['administered_at']),
       nextDueDate: DateTime.parse(json['next_due_date']),
       notes: json['notes'],
@@ -315,8 +315,8 @@ class UpcomingPrevention {
   // ✅ copyWith
   UpcomingPrevention copyWith({
     int? id,
-    int? birdId,
-    int? preventionTypeId,
+    String? birdId,
+    String? preventionTypeId,
     DateTime? administeredAt,
     DateTime? nextDueDate,
     String? notes,
@@ -343,8 +343,8 @@ class UpcomingPrevention {
   static UpcomingPrevention defaultObj() {
     return UpcomingPrevention(
       id: 0,
-      birdId: 1,
-      preventionTypeId: 1,
+      birdId: '',
+      preventionTypeId: '',
       administeredAt: DateTime.now().subtract(Duration(days: 10)),
       nextDueDate: DateTime.now().add(Duration(days: 90)),
       notes: 'Routine prevention',
@@ -456,10 +456,18 @@ class ActiveDisease {
       id: 0,
       birdId: '',
       diseaseTypeId: '',
-      diagnosedAt: DateTime.now().subtract(Duration(days: 5)),
+      diagnosedAt: DateTime.now().subtract(
+        Duration(
+          days: 5,
+        ),
+      ),
       symptoms: '',
       treatment: '',
-      nextCheckupAt: DateTime.now().add(Duration(days: 7)),
+      nextCheckupAt: DateTime.now().add(
+        Duration(
+          days: 7,
+        ),
+      ),
       notes: '',
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),

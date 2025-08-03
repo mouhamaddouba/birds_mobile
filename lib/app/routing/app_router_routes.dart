@@ -161,7 +161,7 @@ abstract class AppRouterRoutes {
           final extra = state.extra as Map<String, dynamic>;
 
           final vaccine = extra[AppRouterKeys.vaccine] as Vaccine?;
-          final vaccineTypes = extra[AppRouterKeys.vaccineTypes] as List<VaccineType>;
+          final vaccineTypes = extra[AppRouterKeys.vaccineTypes] as List<VaccineType>?;
 
           return VaccineUpsertPage(
             vaccine: vaccine,

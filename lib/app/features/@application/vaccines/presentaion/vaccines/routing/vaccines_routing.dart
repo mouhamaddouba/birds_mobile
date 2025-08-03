@@ -8,11 +8,13 @@ import '../../model/vaccine.dart';
 extension VaccineRouting on BuildContext {
   Future<dynamic> vaccineToVaccineUpsert({
     required Vaccine? vaccine,
+    required List<VaccineType> vaccineTypes,
   }) async {
     return pushNamed(
       AppRouterEnum.vaccineUpsert.name,
       extra: {
         AppRouterKeys.vaccine: vaccine,
+        AppRouterKeys.vaccineTypes: vaccineTypes,
       },
     );
   }

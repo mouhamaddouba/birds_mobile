@@ -38,11 +38,7 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
 
               context.healthDashboardToVaccineUpsert(
                 vaccine: null,
-                vaccineTypes: state.upcomingVaccines
-                    .map(
-                      (e) => e.vaccineType,
-                    )
-                    .toList(),
+                vaccineTypes: state.healthInfo.vaccineTypes,
               );
             },
           ),
@@ -59,11 +55,7 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
 
               context.healthDashboardToPreventionUpsert(
                 prevention: null,
-                preventionTypes: state.upcomingPreventions
-                    .map(
-                      (e) => e.preventionType,
-                    )
-                    .toList(),
+                preventionTypes: state.healthInfo.preventionTypes,
               );
             },
           ),
@@ -80,11 +72,7 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
 
               context.healthDashboardToDiseaseUpsert(
                 disease: null,
-                diseaseTypes: state.activeDiseases
-                    .map(
-                      (e) => e.diseaseType,
-                    )
-                    .toList(),
+                diseaseTypes: state.healthInfo.diseaseTypes,
               );
             },
           ),

@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -47,8 +48,30 @@ class VaccineWidget extends ConsumerWidget {
         );
       },
       onTap: () async {
+        final healthInfo = ref
+            .read(
+              healthDashboardControllerProvider,
+            )
+            .healthInfo;
+
         await context.vaccineToVaccineUpsert(
           vaccine: viewModel.data,
+          vaccineTypes: healthInfo.vaccineTypes,
+        );
+
+        final controller = ref.watch(
+          vaccinesControllerProvider.notifier,
+        );
+        controller.refresh(
+          onFailure: (
+            message,
+            dialogTypeEnum,
+          ) async {
+            context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
         );
       },
     );
