@@ -45,10 +45,10 @@ class AppProfileInfoWidget extends ConsumerWidget {
           // Profile
           AppImageWidget(
             path: AppAssets.profileTest,
-            width: AppDimensions.width60,
-            height: AppDimensions.height60,
+            width: AppDimensions.width50,
+            height: AppDimensions.width50,
             isCircle: true,
-            radius: AppDimensions.height60,
+            radius: AppDimensions.width50,
             border: Border.all(
               color: context.theme.colorScheme.primary,
               width: AppDimensions.thickness03,
@@ -76,17 +76,17 @@ class AppProfileInfoWidget extends ConsumerWidget {
               ),
 
               // Space
-              const Gap(
-                AppDimensions.marginOrPadding04,
-              ),
+              // const Gap(
+              //   AppDimensions.marginOrPadding04,
+              // ),
 
               // Role
-              AppTextWidget(
-                user?.role == AuthRolesEnum.employee.key ? 'موظف المستودع'.hardcoded : 'مسؤول الفرع'.hardcoded,
-                textColor: context.theme.colorScheme.primary,
-                fontSize: AppDimensions.fontSize14,
-                fontWeight: FontWeight.w500,
-              ),
+              // AppTextWidget(
+              //   user?.role == AuthRolesEnum.employee.key ? 'موظف المستودع'.hardcoded : 'مسؤول الفرع'.hardcoded,
+              //   textColor: context.theme.colorScheme.primary,
+              //   fontSize: AppDimensions.fontSize14,
+              //   fontWeight: FontWeight.w500,
+              // ),
             ],
           )
         ],

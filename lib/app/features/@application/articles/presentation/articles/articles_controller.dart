@@ -1,10 +1,9 @@
-import 'package:bird_matching_app/app/core/data/data_state.dart';
-import 'package:bird_matching_app/app/core/error/failures.dart';
 import 'package:bird_matching_app/app/features/@application/articles/model/artical.dart';
 import 'package:bird_matching_app/app/features/@application/articles/presentation/articles/view_models/category_view_model.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:collection/collection.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
@@ -98,20 +97,24 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
             .toList();
 
         newViewModel?.insert(
-            0,
-            CategoryViewModel(
-              data: Category(
-                id: 0,
-                name: {'ar': 'الكل', 'en': 'All'},
-                slug: '',
-                description: {},
-                articlesCount: '',
-                publishedArticlesCount: '',
-                createdAt: '',
-                updatedAt: '',
-              ),
-              isSelected: true,
-            ));
+          0,
+          CategoryViewModel(
+            data: Category(
+              id: 0,
+              name: {
+                'ar': 'الكل',
+                'en': 'All',
+              },
+              slug: '',
+              description: {},
+              articlesCount: '',
+              publishedArticlesCount: '',
+              createdAt: '',
+              updatedAt: '',
+            ),
+            isSelected: true,
+          ),
+        );
 
         if (!networkResponse.isSuccess) {
           state = state.copyWith(
@@ -166,13 +169,15 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
       isLoading: true,
     );
 
+    final categoryId = state.categorySelect.id == 0 ? null : state.categorySelect.id;
+
     final apiCaller = ref.read(
       apiCallerProvider,
     );
     await apiCaller.get(
       url: AppUrls.articlesGetAll(
         perPage: 1,
-        categoryId: state.categorySelect.id,
+        categoryId: categoryId,
       ),
       token: await ref
           .read(
@@ -220,43 +225,46 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
           isLoading: false,
         );
 
-        state = state.copyWith(isLoading: false, viewModels: [
-          ArticleViewModel(
-            data: Article(
-              id: 4,
-              title: {'ar': "نصائح للعناية بالطيور", 'en': "Tips for Bird Care"},
-              slug: "tips-for-bird-care",
-              content: {
-                'ar':
-                    "تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك",
-                'en':
-                    "Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home"
-              },
-              excerpt: {
-                'ar': "تعرف على أهم النصائح للعناية بالطيور في منزلك",
-                'en': "Learn the most important tips for taking care of birds at home"
-              },
-              imageUrl: "https://example.com/bird-care.jpg",
-              isPublished: true,
-              category: Category(
-                id: 1,
-                name: {'ar': "الرعاية", 'en': "Care"},
-                slug: "care",
-                createdAt: '',
-                description: {'ar': "وصف", 'en': "description"},
-                articlesCount: '',
-                publishedArticlesCount: '',
-                updatedAt: '',
-              ),
-              author: Author(
-                id: 1,
-                name: "أحمد محمد",
-              ),
-              createdAt: "2025-06-22T10:30:00.000000Z",
-              updatedAt: "2025-06-22T10:30:00.000000Z",
-            ),
-          ),
-        ]);
+        state = state.copyWith(
+          isLoading: false,
+          // viewModels: [
+          //   ArticleViewModel(
+          //     data: Article(
+          //       id: 4,
+          //       title: {'ar': "نصائح للعناية بالطيور", 'en': "Tips for Bird Care"},
+          //       slug: "tips-for-bird-care",
+          //       content: {
+          //         'ar':
+          //             "تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك  تعرف على أهم النصائح للعناية بالطيور في منزلك",
+          //         'en':
+          //             "Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home Learn the most important tips for taking care of birds at home"
+          //       },
+          //       excerpt: {
+          //         'ar': "تعرف على أهم النصائح للعناية بالطيور في منزلك",
+          //         'en': "Learn the most important tips for taking care of birds at home"
+          //       },
+          //       imageUrl: "https://example.com/bird-care.jpg",
+          //       isPublished: true,
+          //       category: Category(
+          //         id: 1,
+          //         name: {'ar': "الرعاية", 'en': "Care"},
+          //         slug: "care",
+          //         createdAt: '',
+          //         description: {'ar': "وصف", 'en': "description"},
+          //         articlesCount: '',
+          //         publishedArticlesCount: '',
+          //         updatedAt: '',
+          //       ),
+          //       author: Author(
+          //         id: 1,
+          //         name: "أحمد محمد",
+          //       ),
+          //       createdAt: "2025-06-22T10:30:00.000000Z",
+          //       updatedAt: "2025-06-22T10:30:00.000000Z",
+          //     ),
+          //   ),
+          // ],
+        );
 
         onFailure(
           errorMessage,
@@ -394,7 +402,9 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
       categorySelect: viewModel?.data,
       viewModels: [],
     );
-    getAll(onFailure: onFailure);
+    getAll(
+      onFailure: onFailure,
+    );
   }
 
   ///endregion Events

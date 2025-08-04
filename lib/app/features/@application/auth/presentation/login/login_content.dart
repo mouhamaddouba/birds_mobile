@@ -81,6 +81,7 @@ class LoginContent extends ConsumerWidget {
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize16,
                     fontWeight: FontWeight.w500,
+                    textAlign: TextAlign.center,
                   ),
                 ),
 
