@@ -1,13 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/data/data_state.dart';
-import 'package:bird_matching_app/app/core/error/failures.dart';
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:bird_matching_app/l10n/providers/app_localizations_provider.dart';
-
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
@@ -65,13 +58,10 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-
     getAll(
       onFailure: onFailure,
     );
   }
-
-
 
   Future<void> getAll({
     required Future<void> Function(
@@ -90,7 +80,7 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
       url: AppUrls.vaccineGetAll(
         null,
         null,
-        null,
+        state.birdIdFilter,
       ),
       token: await ref
           .read(
@@ -165,13 +155,12 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
     );
   }
 
-
   Future<void> delete({
     required int? id,
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isLoading: true,
@@ -184,13 +173,13 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
       url: AppUrls.deleteVaccine(id),
       token: await ref
           .read(
-        authServiceProvider,
-      )
+            authServiceProvider,
+          )
           .token,
       data: {},
       onSuccess: (
-          dynamic data,
-          ) async {
+        dynamic data,
+      ) async {
         final networkResponse = NetworkResponse.fromJson<Unit>(
           data,
           null,
@@ -214,9 +203,9 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
         getAll(onFailure: onFailure);
       },
       onError: (
-          key,
-          errorMessage,
-          ) async {
+        key,
+        errorMessage,
+      ) async {
         state = state.copyWith(
           isLoading: false,
         );
@@ -229,7 +218,22 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
     );
   }
 
+  void updateBirdFilter({
+    required int? birdId,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      birdIdFilter: birdId,
+      clearBirdIdFilter: birdId == null,
+    );
 
+    getAll(
+      onFailure: onFailure,
+    );
+  }
 
   ///endregion Events
 

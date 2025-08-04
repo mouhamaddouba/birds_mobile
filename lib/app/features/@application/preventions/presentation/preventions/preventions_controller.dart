@@ -87,7 +87,7 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
       url: AppUrls.preventionsGetAll(
         null,
         null,
-        null,
+        state.birdIdFilter,
       ),
       token: await ref
           .read(
@@ -224,6 +224,23 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
           DialogTypeEnum.error,
         );
       },
+    );
+  }
+
+  void updateBirdFilter({
+    required int? birdId,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      birdIdFilter: birdId,
+      clearBirdIdFilter: birdId == null,
+    );
+
+    getAll(
+      onFailure: onFailure,
     );
   }
 

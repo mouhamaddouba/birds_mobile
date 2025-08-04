@@ -17,7 +17,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
   final bool isSingleSelectionMode;
   final List<Bird>? birds;
   final void Function(
-    List<Bird>? bird,
+    List<Bird>? birds,
   )? onChanged;
   final bool isEnabled;
 
@@ -37,13 +37,13 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final birdState = useState<List<Bird>?>(
+    final birdsState = useState<List<Bird>?>(
       birds,
     );
 
     useEffect(
       () {
-        birdState.value = birds;
+        birdsState.value = birds;
 
         return () {};
       },
@@ -53,7 +53,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     );
 
     return AppTextWidget(
-      birdState.value
+      birdsState.value
               ?.map(
                 (e) => e.ringNumber,
               )
@@ -63,7 +63,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,
-      suffix: birdState.value == null
+      suffix: birdsState.value == null
           ? SizedBox.shrink()
           : AppIconWidget(
               iconData: Icons.clear,
@@ -72,10 +72,10 @@ class ChooseBirdsWidget extends HookConsumerWidget {
               onTap: !isEnabled
                   ? null
                   : () {
-                      birdState.value = null;
+                      birdsState.value = null;
 
                       onChanged?.call(
-                        birdState.value,
+                        birdsState.value,
                       );
                     },
             ),
@@ -96,10 +96,10 @@ class ChooseBirdsWidget extends HookConsumerWidget {
               if (resultNotNullCondition) {
                 final selectedBird = result[AppRouterKeys.birds] as List<Bird>;
 
-                birdState.value = selectedBird;
+                birdsState.value = selectedBird;
 
                 onChanged!.call(
-                  birdState.value,
+                  birdsState.value,
                 );
               }
             },

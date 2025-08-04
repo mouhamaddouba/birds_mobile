@@ -562,6 +562,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Birds management'**
   String get birdsManagement;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @theBird.
+  ///
+  /// In en, this message translates to:
+  /// **'The bird'**
+  String get theBird;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

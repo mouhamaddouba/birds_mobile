@@ -11,6 +11,7 @@ class PreventionsUiState {
   final Paging paging;
   final String search;
   final ScrollController scrollController;
+  final int? birdIdFilter;
 
   PreventionsUiState({
     required this.isLoading,
@@ -20,6 +21,7 @@ class PreventionsUiState {
     required this.paging,
     required this.search,
     required this.scrollController,
+    required this.birdIdFilter,
   });
 
   PreventionsUiState.defaultObj()
@@ -33,6 +35,7 @@ class PreventionsUiState {
           ),
           search: '',
           scrollController: ScrollController(),
+          birdIdFilter: null,
         );
 
   PreventionsUiState copyWith({
@@ -44,6 +47,8 @@ class PreventionsUiState {
     Paging? paging,
     String? search,
     ScrollController? scrollController,
+    int? birdIdFilter,
+    bool clearBirdIdFilter = false,
   }) =>
       PreventionsUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -53,5 +58,6 @@ class PreventionsUiState {
         paging: paging ?? this.paging,
         search: search ?? this.search,
         scrollController: scrollController ?? this.scrollController,
+        birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
       );
 }

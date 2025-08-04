@@ -241,4 +241,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get birdsManagement => 'إدارة الطيور';
+
+  @override
+  String get filter => 'فلترة';
+
+  @override
+  String get theBird => 'الطائر';
 }

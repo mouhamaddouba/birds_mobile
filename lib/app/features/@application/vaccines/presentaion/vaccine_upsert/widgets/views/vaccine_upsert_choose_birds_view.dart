@@ -31,7 +31,7 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
         isSingleSelectionMode: false,
-        birds: [
+        birds:  vaccine.bird==null?null: [
           vaccine.bird ?? Bird.defaultObj(),
         ],
         isEnabled: isEditingMode,

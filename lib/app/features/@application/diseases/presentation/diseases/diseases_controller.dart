@@ -86,7 +86,7 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
     await apiCaller.get(
       url: AppUrls.diseaseGetAll(
         null,
-        null,
+        state.birdIdFilter,
       ),
       token: await ref
           .read(
@@ -191,6 +191,7 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
           null,
         );
 
+
         if (!networkResponse.isSuccess) {
           state = state.copyWith(
             isLoading: false,
@@ -221,6 +222,23 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
           DialogTypeEnum.error,
         );
       },
+    );
+  }
+
+  void updateBirdFilter({
+    required int? birdId,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      birdIdFilter: birdId,
+      clearBirdIdFilter: birdId == null,
+    );
+
+    getAll(
+      onFailure: onFailure,
     );
   }
 

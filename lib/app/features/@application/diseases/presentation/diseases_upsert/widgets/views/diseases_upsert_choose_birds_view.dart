@@ -31,9 +31,11 @@ class DiseaseUpsertChooseBirdsView extends ConsumerWidget {
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
         isSingleSelectionMode: false,
-        birds: [
-          disease.bird ?? Bird.defaultObj(),
-        ],
+        birds: disease.bird == null
+            ? null
+            : [
+                disease.bird ?? Bird.defaultObj(),
+              ],
         isEnabled: isEditingMode,
         onChanged: (
           List<Bird>? values,

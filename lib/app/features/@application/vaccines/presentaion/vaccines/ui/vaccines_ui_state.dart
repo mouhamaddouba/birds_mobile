@@ -10,6 +10,7 @@ class VaccinesUiState {
   final Paging paging;
   final String search;
   final ScrollController scrollController;
+  final int? birdIdFilter;
 
   VaccinesUiState({
     required this.isLoading,
@@ -19,6 +20,7 @@ class VaccinesUiState {
     required this.paging,
     required this.search,
     required this.scrollController,
+    required this.birdIdFilter,
   });
 
   VaccinesUiState.defaultObj()
@@ -32,6 +34,7 @@ class VaccinesUiState {
           ),
           search: '',
           scrollController: ScrollController(),
+          birdIdFilter: null,
         );
 
   VaccinesUiState copyWith({
@@ -43,6 +46,8 @@ class VaccinesUiState {
     Paging? paging,
     String? search,
     ScrollController? scrollController,
+    int? birdIdFilter,
+    bool clearBirdIdFilter = false,
   }) =>
       VaccinesUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -52,5 +57,6 @@ class VaccinesUiState {
         paging: paging ?? this.paging,
         search: search ?? this.search,
         scrollController: scrollController ?? this.scrollController,
+        birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
       );
 }

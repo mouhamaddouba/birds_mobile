@@ -32,9 +32,11 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
       valueWidget: ChooseBirdsWidget(
         isSingleSelectionMode: false,
         isEnabled: isEditingMode,
-        birds: [
-          prevention.bird ?? Bird.defaultObj(),
-        ],
+        birds: prevention.bird == null
+            ? null
+            : [
+                prevention.bird ?? Bird.defaultObj(),
+              ],
         onChanged: (
           List<Bird>? values,
         ) {

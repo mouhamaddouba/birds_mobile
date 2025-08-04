@@ -134,7 +134,7 @@ abstract class AppUrls {
   ) =>
       'health/diseases/getAll?'
       '${perPage != null ? 'per_page=$perPage' : ''}'
-      '${birdId != null ? '&birdId=$birdId' : ''}';
+      '${birdId != null ? '&bird_id=$birdId' : ''}';
 
   ///endregion Disease
 
@@ -162,7 +162,7 @@ abstract class AppUrls {
       'health/preventions/getAll?'
       '${perPage != null ? 'per_page=$perPage' : ''}'
       '${id != null ? '&id=$id' : ''}'
-      '${birdId != null ? '&birdId=$birdId' : ''}';
+      '${birdId != null ? '&bird_id=$birdId' : ''}';
 
   ///endregion Prevention
 
