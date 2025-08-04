@@ -9,6 +9,8 @@ class BirdsUiState {
   final int? colorId;
   final int? hatchYear;
   final bool isFoster;
+  final bool showFoster;
+  final bool showBirds;
   final int? markingId;
   final List<BirdViewModel> viewModels;
 
@@ -21,6 +23,8 @@ class BirdsUiState {
     required this.colorId,
     required this.hatchYear,
     required this.isFoster,
+    required this.showFoster,
+    required this.showBirds,
     required this.markingId,
     required this.viewModels,
   });
@@ -35,6 +39,8 @@ class BirdsUiState {
           colorId: null,
           hatchYear: null,
           isFoster: false,
+          showFoster: false,
+          showBirds: false,
           markingId: null,
           viewModels: [],
         );
@@ -48,6 +54,8 @@ class BirdsUiState {
     int? colorId,
     int? hatchYear,
     bool? isFoster,
+    bool? showFoster,
+    bool? showBirds,
     int? markingId,
     List<BirdViewModel>? viewModels,
   }) =>
@@ -59,6 +67,8 @@ class BirdsUiState {
         status: status ?? this.status,
         hatchYear: hatchYear ?? this.hatchYear,
         isFoster: isFoster ?? this.isFoster,
+        showFoster: showFoster ?? this.showFoster,
+        showBirds: showBirds ?? this.showBirds,
         colorId: colorId ?? this.colorId,
         markingId: markingId ?? this.markingId,
         viewModels: viewModels ?? this.viewModels,

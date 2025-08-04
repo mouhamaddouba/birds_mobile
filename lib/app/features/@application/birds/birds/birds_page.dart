@@ -68,9 +68,7 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
       },
       child: AppBasePage(
         withHorizontalPadding: false,
-        appBar: BirdsAppBarView(
-          titleAppBar: 'إدارة الطيور',
-        ),
+        appBar: BirdsAppBarView(),
         content: BirdsContent(),
         floatingActionButton: Padding(
           padding: const EdgeInsets.symmetric(vertical: 60.0),

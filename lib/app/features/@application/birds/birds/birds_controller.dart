@@ -223,14 +223,55 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     );
   }
 
-  void toggleIsFoster(
-      {required bool isFoster,
-      required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-      ) onFailure}) {
+  void toggleIsFoster({
+    required bool isFoster,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
     state = state.copyWith(
       isFoster: isFoster,
+    );
+  }
+
+  bool back() {
+    state = state.copyWith(
+      showFoster: false,
+      showBirds: false,
+    );
+    return true;
+  }
+
+  void showFoster({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      showBirds: true,
+      isFoster: true,
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void showBirds({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      showBirds: true,
+      isFoster: false,
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
     );
   }
 

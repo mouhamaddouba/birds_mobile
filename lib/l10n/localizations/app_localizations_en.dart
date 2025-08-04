@@ -235,4 +235,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treatment => 'Treatment';
+
+  @override
+  String get fosterBirds => 'Foster birds';
+
+  @override
+  String get birdsManagement => 'Birds management';
 }

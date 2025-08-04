@@ -1,4 +1,7 @@
+import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:bird_matching_app/app/core/values/constants/enums/date_time_type_enum.dart';
 import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
+import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -49,19 +52,32 @@ class PreventionWidget extends ConsumerWidget {
 
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
+    final nextDueDate = viewModel.data.nextDueDate?.toIso8601String().toDate(
+          formatType: DateTimeTypeEnum.dateFormat06,
+        );
     final preventionType = viewModel.data.preventionType?.name[locale] ?? '';
 
     return AppRippleWidget(
       child: AppListTileWidget(
-        title: name,
+        // title: name,
         subtitle: preventionType,
+        titleWidget: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            AppTextWidget(
+              name,
+            ),
+            AppTextWidget(
+              nextDueDate ?? '',
+            ),
+          ],
+        ),
       ),
       onLongPress: () {
         _deleteAndEdit(
           context: context,
           ref: ref,
           prevention: viewModel.data,
-
         );
       },
       onTap: () async {

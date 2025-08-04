@@ -75,5 +75,7 @@
   "diseaseType": "Disease type",
   "dosage": "Dosage",
   "symptoms": "Symptoms",
-  "treatment": "Treatment"
+  "treatment": "Treatment",
+  "fosterBirds": "Foster birds",
+  "birdsManagement": "Birds management"
 }

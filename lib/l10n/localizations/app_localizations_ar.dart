@@ -235,4 +235,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get treatment => 'العلاج';
+
+  @override
+  String get fosterBirds => 'الطيور الحاضنة';
+
+  @override
+  String get birdsManagement => 'إدارة الطيور';
 }

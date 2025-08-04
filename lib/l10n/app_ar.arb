@@ -75,5 +75,7 @@
   "diseaseType": "نوع المرض",
   "dosage": "الجرعة",
   "symptoms": "الأعراض",
-  "treatment": "العلاج"
+  "treatment": "العلاج",
+  "fosterBirds": "الطيور الحاضنة",
+  "birdsManagement": "إدارة الطيور"
 }

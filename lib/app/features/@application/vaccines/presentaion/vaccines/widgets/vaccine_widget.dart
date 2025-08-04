@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,8 @@ import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
+import '../../../../../../core/values/constants/enums/date_time_type_enum.dart';
+import '../../../../../../global_widgets/app_text_widget.dart';
 import '../../model/vaccine.dart';
 import '../providers/vaccines_controller_provider.dart';
 import '../providers/vaccines_index_provider.dart';
@@ -50,11 +53,23 @@ class VaccineWidget extends ConsumerWidget {
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
     final vaccineType = viewModel.data.vaccineType?.name[locale] ?? '';
-
+    final nextDueDate = viewModel.data.nextDueDate?.toIso8601String().toDate(
+      formatType: DateTimeTypeEnum.dateFormat06,
+    );
 
     return AppRippleWidget(
       child: AppListTileWidget(
-        title: name,
+        titleWidget: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            AppTextWidget(
+              name,
+            ),
+            AppTextWidget(
+              nextDueDate ?? '',
+            ),
+          ],
+        ),
         subtitle: vaccineType ?? '',
       ),
       onLongPress: () {
