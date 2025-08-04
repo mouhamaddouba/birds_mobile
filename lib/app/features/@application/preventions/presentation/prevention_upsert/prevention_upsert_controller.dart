@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
@@ -87,9 +88,7 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
       return;
     }
 
-    state = state.copyWith(
-      isLoading: true,
-    );
+    ref.showLoading();
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -121,9 +120,7 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
         );
 
         if (!networkResponse.isSuccess) {
-          state = state.copyWith(
-            isLoading: false,
-          );
+          ref.hideLoading();
 
           onFailure(
             networkResponse.message,
@@ -133,9 +130,7 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
           return;
         }
 
-        state = state.copyWith(
-          isLoading: false,
-        );
+        ref.hideLoading();
 
         AppRouterUtils.router.pop();
       },

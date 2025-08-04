@@ -58,6 +58,8 @@ class DiseaseUpsertSubmitView extends HookConsumerWidget {
             );
           },
           onSuccess: (String message) async {
+            // await context.showtost
+
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: DialogTypeEnum.success,

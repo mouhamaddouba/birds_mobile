@@ -76,31 +76,18 @@ class EmptyList extends StatelessWidget {
   ) {
     return AppRippleWidget(
       onTap: onPressed,
-      child: SizedBox(
+      child: Container(
+        padding: EdgeInsetsDirectional.only(
+          start: AppDimensions.marginOrPadding10,
+          end: AppDimensions.marginOrPadding10,
+          bottom: AppDimensions.marginOrPadding10,
+        ),
         width: context.width,
-        child: Card(
-          elevation: 4,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radius08,
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(
-              AppDimensions.marginOrPadding16,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppTextWidget(
-                  title,
-                  fontSize: AppDimensions.fontSize16,
-                  fontWeight: FontWeight.bold,
-                ),
-
-              ],
-            ),
-          ),
+        child: AppTextWidget(
+          title,
+          fontSize: AppDimensions.fontSize16,
+          fontWeight: FontWeight.bold,
+          withBackground: true,
         ),
       ),
     );

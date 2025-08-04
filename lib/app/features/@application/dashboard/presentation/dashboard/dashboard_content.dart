@@ -14,12 +14,12 @@ import 'providers/dashboard_controller_provider.dart';
 class DashboardContent extends ConsumerWidget {
   final employeeItems = [
     AppTabBarItem(
-      key: DashboardPageEnum.health.key,
-      iconData: Icons.health_and_safety_outlined,
-    ),
-    AppTabBarItem(
       key: DashboardPageEnum.birds.key,
       iconPath: AppAssets.bird,
+    ),
+    AppTabBarItem(
+      key: DashboardPageEnum.health.key,
+      iconData: Icons.health_and_safety_outlined,
     ),
     AppTabBarItem(
       key: DashboardPageEnum.article.key,
@@ -32,8 +32,8 @@ class DashboardContent extends ConsumerWidget {
   ];
 
   final employeePages = {
-    DashboardPageEnum.health.key: HealthDashboardPage(),
     DashboardPageEnum.birds.key: BirdsPage(),
+    DashboardPageEnum.health.key: HealthDashboardPage(),
     DashboardPageEnum.article.key: ArticlesPage(),
     DashboardPageEnum.account.key: AccountPage(),
   };

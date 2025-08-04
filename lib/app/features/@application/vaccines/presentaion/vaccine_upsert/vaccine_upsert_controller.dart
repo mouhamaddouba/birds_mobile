@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
@@ -87,9 +88,7 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
       return;
     }
 
-    state = state.copyWith(
-      isLoading: true,
-    );
+    ref.showLoading();
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -130,9 +129,7 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
           return;
         }
 
-        state = state.copyWith(
-          isLoading: false,
-        );
+        ref.hideLoading();
 
         AppRouterUtils.router.pop();
       },
@@ -140,9 +137,7 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
         key,
         errorMessage,
       ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
+        ref.hideLoading();
 
         onFailure(
           errorMessage,
