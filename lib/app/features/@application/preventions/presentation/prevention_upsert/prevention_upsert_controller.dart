@@ -102,9 +102,7 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
           .token,
       data: PreventionRequest(
         id: state.prevention.id,
-        birdIds: [
-          state.prevention.birdId,
-        ],
+        birdIds: state.birdIds,
         preventionTypeId: state.prevention.preventionTypeId,
         administeredAt: state.prevention.administeredAt ?? DateTime.now(),
         nextDueDate: state.prevention.nextDueDate ?? DateTime.now(),
@@ -155,6 +153,14 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
   }) {
     state = state.copyWith(
       prevention: value,
+    );
+  }
+
+  void updateBirdIds({
+    required List<int> value,
+  }) {
+    state = state.copyWith(
+      birdIds: value,
     );
   }
 

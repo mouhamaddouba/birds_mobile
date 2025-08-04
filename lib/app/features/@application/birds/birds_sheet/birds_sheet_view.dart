@@ -13,12 +13,16 @@ class BirdsSheetView extends ConsumerStatefulWidget {
   final String? title;
   final String? sex;
   final bool? isTester;
+  final List<int> selectedIds;
+  final bool isSingleSelectionMode;
 
   const BirdsSheetView({
     super.key,
     this.title,
     this.sex,
     this.isTester,
+    required this.selectedIds,
+    this.isSingleSelectionMode = false,
   });
 
   @override
@@ -47,10 +51,11 @@ class _BirdsSheetViewState extends ConsumerState<BirdsSheetView> {
         final controller = ref.read(
           birdsSheetControllerProvider.notifier,
         );
-
         controller.afterViewReady(
           sex: widget.sex,
           isTester: widget.isTester,
+          selectedIds: widget.selectedIds,
+          isSingleSelectionMode: widget.isSingleSelectionMode,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

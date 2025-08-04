@@ -61,6 +61,8 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
+    required List<int> selectedIds,
+    required bool isSingleSelectionMode,
   }) {
     state = state.copyWith(
       paging: state.paging.copyWith(
@@ -69,6 +71,8 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
       ),
       sex: sex,
       isTester: isTester,
+      selectedIds: selectedIds,
+      isSingleSelectionMode: isSingleSelectionMode,
       isLoading: true,
       viewModels: [],
     );
@@ -297,7 +301,62 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
       viewModels: [],
     );
 
-    getAllBirds(onFailure: onFailure);
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void selectCategory({
+    required BirdViewModel viewModel,
+  }) {
+    final Set<int> updatedSelectedIds = Set<int>.from(
+      state.selectedIds,
+    );
+    final List<BirdViewModel> updatedViewModels = state.viewModels.map(
+      (
+        item,
+      ) {
+        if (item == viewModel) {
+          if (item.isSelected) {
+            updatedSelectedIds.remove(
+              viewModel.data.id,
+            );
+          } else {
+            if (state.isSingleSelectionMode) {
+              updatedSelectedIds.clear();
+            }
+            updatedSelectedIds.add(
+              viewModel.data.id,
+            );
+          }
+
+          return item.copyWith(
+            isSelected: !item.isSelected,
+          );
+        }
+
+        if (state.isSingleSelectionMode && item.isSelected) {
+          return item.copyWith(
+            isSelected: false,
+          );
+        }
+
+        return item;
+      },
+    ).toList();
+
+    final List<BirdViewModel> updatedSelectedViewModels = updatedViewModels
+        .where(
+          (vm) => vm.isSelected,
+        )
+        .toList();
+
+    state = state.copyWith(
+      selectedIds: updatedSelectedIds.toList(),
+      viewModels: updatedViewModels,
+      selectedViewModels: updatedSelectedViewModels,
+      isSelectionModeEnabled: updatedSelectedIds.isNotEmpty,
+    );
   }
 
   ///endregion Events

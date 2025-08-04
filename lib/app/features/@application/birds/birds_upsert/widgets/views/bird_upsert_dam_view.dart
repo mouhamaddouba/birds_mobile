@@ -12,6 +12,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
+import '../../../birds/models/bird.dart';
 import '../../../core/enum/gender_enum.dart';
 import '../../providers/bird_upsert_controller_provider.dart';
 
@@ -40,11 +41,16 @@ class BirdUpsertDamView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.dam,
       valueWidget: ChooseBirdsWidget(
+        isSingleSelectionMode: true,
         title: context.localization.dam,
         sex: GenderEnum.hen.key,
-        bird: bird.dam,
+        birds: [
+          bird.dam ?? Bird.defaultObj(),
+        ],
         isEnabled: isEditingMode,
-        onChanged: (valuee) {
+        onChanged: (
+          List<Bird>? values,
+        ) {
           bird = ref
               .read(
                 birdUpsertControllerProvider,
@@ -56,8 +62,8 @@ class BirdUpsertDamView extends HookConsumerWidget {
           );
           controller.updateBird(
             value: bird.copyWith(
-              damId: valuee?.id,
-              dam: valuee?.dam,
+              damId: values?.firstOrNull?.id,
+              dam: values?.firstOrNull?.dam,
             ),
           );
         },

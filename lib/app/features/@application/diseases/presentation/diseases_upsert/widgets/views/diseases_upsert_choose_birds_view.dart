@@ -3,6 +3,7 @@ import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../birds/birds/models/bird.dart';
 import '../../../../../birds/birds_sheet/widgets/choose_birds_widget.dart';
 import '../../providers/diseases_upsert_controller_provider.dart';
 
@@ -29,9 +30,14 @@ class DiseaseUpsertChooseBirdsView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
-        bird: disease.bird,
+        isSingleSelectionMode: false,
+        birds: [
+          disease.bird ?? Bird.defaultObj(),
+        ],
         isEnabled: isEditingMode,
-        onChanged: (bird) {
+        onChanged: (
+          List<Bird>? values,
+        ) {
           disease = ref
               .read(
                 diseaseUpsertControllerProvider,
@@ -43,10 +49,19 @@ class DiseaseUpsertChooseBirdsView extends ConsumerWidget {
           );
           controller.updateDisease(
             value: disease.copyWith(
-              bird: bird,
-              birdId: bird?.id,
-              clearBird: bird == null,
+              bird: values?.firstOrNull,
+              birdId: values?.firstOrNull?.id,
+              clearBird: values == null,
             ),
+          );
+
+          controller.updateBirdIds(
+            value: values
+                    ?.map(
+                      (e) => e.id,
+                    )
+                    .toList() ??
+                [],
           );
         },
       ),

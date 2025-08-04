@@ -8,6 +8,8 @@ import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:bird_matching_app/app/routing/app_router_keys.dart';
 
+import '../../../../../global_widgets/app_default_dialog_widget.dart';
+import '../../../../../global_widgets/app_icon_widget.dart';
 import '../providers/birds_sheet_controller_provider.dart';
 import '../providers/birds_sheet_user_index_provider.dart';
 
@@ -21,6 +23,12 @@ class BirdWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isSelectionModeEnabled = ref.watch(
+      birdsSheetControllerProvider.select(
+        (value) => value.isSelectionModeEnabled,
+      ),
+    );
+
     final viewModels = ref.watch(
       birdsSheetControllerProvider.select(
         (value) => value.viewModels,
@@ -31,6 +39,10 @@ class BirdWidget extends ConsumerWidget {
       birdsSheetBirdIndexProvider,
     );
 
+    final controller = ref.read(
+      birdsSheetControllerProvider.notifier,
+    );
+
     final viewModel = viewModels[index];
 
     final bird = viewModel.data;
@@ -38,10 +50,8 @@ class BirdWidget extends ConsumerWidget {
 
     return AppRippleWidget(
       onTap: () async {
-        context.pop(
-          {
-            AppRouterKeys.bird: bird,
-          },
+        controller.selectCategory(
+          viewModel: viewModel,
         );
       },
       child: AppContainerWidget(
@@ -58,14 +68,18 @@ class BirdWidget extends ConsumerWidget {
             // Nickname
             AppTextWidget(
               bird.ringNumber,
+              isFlexible: true,
+              prefix: isSelectionModeEnabled
+                  ? AppIconWidget(
+                      iconData: Icons.check,
+                      backgroundColor: viewModel.isSelected ? context.theme.colorScheme.primary : context.theme.scaffoldBackgroundColor,
+                      withBackground: true,
+                      backgroundRadius: AppDimensions.radius05,
+                      color: context.theme.colorScheme.surface,
+                      size: AppDimensions.iconSize20,
+                    )
+                  : null,
             ),
-
-            // Info
-            // if (bird.info.isNotNullOrEmpty)
-            //   AppTextWidget(
-            //     '(${bird.info})',
-            //     textColor: context.theme.colorScheme.primary,
-            //   ),
           ],
         ),
       ),

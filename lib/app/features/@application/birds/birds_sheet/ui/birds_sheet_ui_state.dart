@@ -16,7 +16,7 @@ class BirdsSheetUiState {
   final List<BirdViewModel> selectedViewModels;
   final bool isSelectionModeEnabled;
   final bool isSingleSelectionMode;
-  final List<String> selectedIds;
+  final List<int> selectedIds;
 
   const BirdsSheetUiState({
     required this.isLoading,
@@ -59,7 +59,7 @@ class BirdsSheetUiState {
     List<BirdViewModel>? selectedViewModels,
     bool? isSelectionModeEnabled,
     bool? isSingleSelectionMode,
-    List<String>? selectedIds,
+    List<int>? selectedIds,
   }) =>
       BirdsSheetUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -71,7 +71,7 @@ class BirdsSheetUiState {
         viewModels: viewModels ?? this.viewModels,
         selectedViewModels: selectedViewModels ?? this.selectedViewModels,
         isSelectionModeEnabled: isSelectionModeEnabled ?? this.isSelectionModeEnabled,
-        isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
+          isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
         selectedIds: selectedIds ?? this.selectedIds,
       );
 }

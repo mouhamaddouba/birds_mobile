@@ -102,7 +102,7 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
           .token,
       data: VaccineRequest(
         id: state.vaccine.id,
-        birdIds: [state.vaccine.birdId ?? 0],
+        birdIds: state.birdIds,
         vaccineTypeId: state.vaccine.vaccineTypeId ?? 0,
         administeredAt: state.vaccine.dateAdministered ?? DateTime.now(),
         nextDueDate: state.vaccine.nextDueDate ?? DateTime.now(),
@@ -152,6 +152,14 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
   }) {
     state = state.copyWith(
       vaccine: value,
+    );
+  }
+
+  void updateBirdIds({
+    required List<int> value,
+  }) {
+    state = state.copyWith(
+      birdIds: value,
     );
   }
 

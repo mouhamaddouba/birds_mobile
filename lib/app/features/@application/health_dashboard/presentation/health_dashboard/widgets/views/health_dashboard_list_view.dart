@@ -74,21 +74,18 @@ class EmptyList extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    return AppRippleWidget(
-      onTap: onPressed,
-      child: Container(
-        padding: EdgeInsetsDirectional.only(
-          start: AppDimensions.marginOrPadding10,
-          end: AppDimensions.marginOrPadding10,
-          bottom: AppDimensions.marginOrPadding10,
-        ),
-        width: context.width,
-        child: AppTextWidget(
-          title,
-          fontSize: AppDimensions.fontSize16,
-          fontWeight: FontWeight.bold,
-          withBackground: true,
-        ),
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        start: AppDimensions.marginOrPadding10,
+        end: AppDimensions.marginOrPadding10,
+        bottom: AppDimensions.marginOrPadding10,
+      ),
+      child: AppTextWidget(
+        title,
+        fontSize: AppDimensions.fontSize16,
+        fontWeight: FontWeight.bold,
+        withBackground: true,
+        onWidgetTap: onPressed,
       ),
     );
   }

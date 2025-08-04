@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/birds/birds_sheet/widgets/view/birds_sheet_submit_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -23,85 +24,94 @@ class BirdsSheetContent extends StatelessWidget {
   ) {
     return Column(
       children: [
-        // Search
-        BirdsSheetSearchFieldView(),
+        Expanded(
+          child: Column(
+            children: [
+              // Search
+              BirdsSheetSearchFieldView(),
 
-        // Space
-        Gap(
-          AppDimensions.marginOrPadding16,
-        ),
-
-        // Birds
-        Consumer(
-          builder: (
-            BuildContext context,
-            WidgetRef ref,
-            Widget? widget,
-          ) {
-            final isLoading = ref.watch(
-              birdsSheetControllerProvider.select(
-                (value) => value.isLoading,
+              // Space
+              Gap(
+                AppDimensions.marginOrPadding16,
               ),
-            );
 
-            final isPaging = ref.watch(
-              birdsSheetControllerProvider.select(
-                (value) => value.isPaging,
-              ),
-            );
-
-            if (!isPaging && isLoading) {
-              return const Expanded(
-                child: Center(
-                  child: AppProgressWidget(),
-                ),
-              );
-            }
-
-            final viewModels = ref.watch(
-              birdsSheetControllerProvider.select(
-                (value) => value.viewModels,
-              ),
-            );
-
-            return Expanded(
-              child: Column(
-                children: [
-                  if (viewModels.isEmpty)
-                    AppNoDataFoundWidget(
-                      onRefresh: () {
-                        final controller = ref.read(
-                          birdsSheetControllerProvider.notifier,
-                        );
-
-                        controller.refresh(
-                          onFailure: (
-                            String message,
-                            DialogTypeEnum dialogTypeEnum,
-                          ) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                              onOk: () {
-                                context.pop();
-                              },
-                            );
-                          },
-                        );
-                      },
+              // Birds
+              Consumer(
+                builder: (
+                  BuildContext context,
+                  WidgetRef ref,
+                  Widget? widget,
+                ) {
+                  final isLoading = ref.watch(
+                    birdsSheetControllerProvider.select(
+                      (value) => value.isLoading,
                     ),
+                  );
 
-                  // List view
-                  if (viewModels.isNotEmpty)
-                    Expanded(
-                      child: BirdsSheetListView().addMargin(
-                        bottom: AppDimensions.marginOrPadding16,
+                  final isPaging = ref.watch(
+                    birdsSheetControllerProvider.select(
+                      (value) => value.isPaging,
+                    ),
+                  );
+
+                  if (!isPaging && isLoading) {
+                    return const Expanded(
+                      child: Center(
+                        child: AppProgressWidget(),
                       ),
+                    );
+                  }
+
+                  final viewModels = ref.watch(
+                    birdsSheetControllerProvider.select(
+                      (value) => value.viewModels,
                     ),
-                ],
+                  );
+
+                  return Expanded(
+                    child: Column(
+                      children: [
+                        if (viewModels.isEmpty)
+                          AppNoDataFoundWidget(
+                            onRefresh: () {
+                              final controller = ref.read(
+                                birdsSheetControllerProvider.notifier,
+                              );
+
+                              controller.refresh(
+                                onFailure: (
+                                  String message,
+                                  DialogTypeEnum dialogTypeEnum,
+                                ) async {
+                                  await context.showAlertDialog(
+                                    message: message,
+                                    dialogTypeEnum: dialogTypeEnum,
+                                    onOk: () {
+                                      context.pop();
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                          ),
+
+                        // List view
+                        if (viewModels.isNotEmpty)
+                          Expanded(
+                            child: BirdsSheetListView().addMargin(
+                              bottom: AppDimensions.marginOrPadding16,
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                },
               ),
-            );
-          },
+            ],
+          ),
+        ),
+        BirdsSheetSubmitView().addMargin(
+          bottom: AppDimensions.marginOrPadding16,
         ),
       ],
     );

@@ -6,6 +6,7 @@ class DiseaseUpsertUiState {
   final bool isEditingMode;
   final bool clearEditingMode;
   final List<DiseaseType> diseaseTypes;
+  final List<int> birdIds;
 
   DiseaseUpsertUiState({
     required this.isLoading,
@@ -13,6 +14,7 @@ class DiseaseUpsertUiState {
     required this.isEditingMode,
     required this.clearEditingMode,
     required this.diseaseTypes,
+    required this.birdIds,
   });
 
   DiseaseUpsertUiState.defaultObj()
@@ -22,6 +24,7 @@ class DiseaseUpsertUiState {
           isEditingMode: false,
           clearEditingMode: false,
           diseaseTypes: [],
+    birdIds: [],
         );
 
   DiseaseUpsertUiState copyWith({
@@ -30,6 +33,7 @@ class DiseaseUpsertUiState {
     bool? isEditingMode,
     bool? clearEditingMode,
     List<DiseaseType>? diseaseTypes,
+    List<int>? birdIds,
   }) =>
       DiseaseUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -37,5 +41,6 @@ class DiseaseUpsertUiState {
         isEditingMode: isEditingMode ?? this.isEditingMode,
         clearEditingMode: clearEditingMode ?? this.clearEditingMode,
         diseaseTypes: diseaseTypes ?? this.diseaseTypes,
+        birdIds: birdIds ?? this.birdIds,
       );
 }

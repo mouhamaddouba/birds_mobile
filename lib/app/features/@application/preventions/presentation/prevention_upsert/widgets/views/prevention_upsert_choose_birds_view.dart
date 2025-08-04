@@ -3,6 +3,7 @@ import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../birds/birds/models/bird.dart';
 import '../../../../../birds/birds_sheet/widgets/choose_birds_widget.dart';
 import '../../providers/prevention_upsert_controller_provider.dart';
 
@@ -29,9 +30,14 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
+        isSingleSelectionMode: false,
         isEnabled: isEditingMode,
-        bird: prevention.bird,
-        onChanged: (bird) {
+        birds: [
+          prevention.bird ?? Bird.defaultObj(),
+        ],
+        onChanged: (
+          List<Bird>? values,
+        ) {
           prevention = ref
               .read(
                 preventionUpsertControllerProvider,
@@ -43,10 +49,18 @@ class PreventionUpsertChooseBirdsView extends ConsumerWidget {
           );
           controller.updatePrevention(
             value: prevention.copyWith(
-              bird: bird,
-              birdId: bird?.id,
-              clearBird: bird == null,
+              bird: values?.firstOrNull,
+              birdId: values?.firstOrNull?.id,
+              clearBird: values == null,
             ),
+          );
+          controller.updateBirdIds(
+            value: values
+                    ?.map(
+                      (e) => e.id,
+                    )
+                    .toList() ??
+                [],
           );
         },
       ),

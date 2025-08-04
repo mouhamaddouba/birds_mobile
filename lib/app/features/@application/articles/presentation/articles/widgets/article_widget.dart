@@ -26,12 +26,6 @@ class ArticleWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoading = ref.watch(
-      articlesControllerProvider.select(
-        (value) => value.isLoading,
-      ),
-    );
-
     final viewModels = ref.watch(
       articlesControllerProvider.select(
         (value) => value.viewModels,
@@ -69,7 +63,6 @@ class ArticleWidget extends ConsumerWidget {
         children: [
           AppImageWidget(
             path: path,
-            // path: AppAssets.imageTest,
             width: context.width,
             height: AppDimensions.height150,
             fit: BoxFit.cover,

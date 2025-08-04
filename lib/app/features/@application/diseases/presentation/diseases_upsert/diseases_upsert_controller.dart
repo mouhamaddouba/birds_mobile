@@ -101,7 +101,7 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
           )
           .token,
       data: DiseaseRequest(
-        birdIds: [state.disease.birdId ?? 0],
+        birdIds: state.birdIds,
         id: state.disease.id,
         diseaseTypeId: state.disease.diseaseTypeId,
         diagnosedAt: state.disease.diagnosedAt?.toIso8601String(),
@@ -184,6 +184,14 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
       disease: state.disease.copyWith(
         treatment: value,
       ),
+    );
+  }
+
+  void updateBirdIds({
+    required List<int> value,
+  }) {
+    state = state.copyWith(
+      birdIds: value,
     );
   }
 

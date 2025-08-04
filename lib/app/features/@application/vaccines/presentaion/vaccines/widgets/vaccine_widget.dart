@@ -54,8 +54,8 @@ class VaccineWidget extends ConsumerWidget {
     final name = viewModel.data.bird?.ringNumber ?? '';
     final vaccineType = viewModel.data.vaccineType?.name[locale] ?? '';
     final nextDueDate = viewModel.data.nextDueDate?.toIso8601String().toDate(
-      formatType: DateTimeTypeEnum.dateFormat06,
-    );
+          formatType: DateTimeTypeEnum.dateFormat06,
+        );
 
     return AppRippleWidget(
       child: AppListTileWidget(

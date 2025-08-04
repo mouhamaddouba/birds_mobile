@@ -6,6 +6,7 @@ class PreventionUpsertUiState {
   final bool isEditingMode;
   final bool clearEditingMode;
   final List<PreventionType> preventionTypes;
+  final List<int> birdIds;
 
   PreventionUpsertUiState({
     required this.isLoading,
@@ -13,6 +14,7 @@ class PreventionUpsertUiState {
     required this.isEditingMode,
     required this.clearEditingMode,
     required this.preventionTypes,
+    required this.birdIds,
   });
 
   PreventionUpsertUiState.defaultObj()
@@ -21,7 +23,8 @@ class PreventionUpsertUiState {
           prevention: Prevention.defaultObj(),
           isEditingMode: false,
           clearEditingMode: false,
-    preventionTypes: [],
+          preventionTypes: [],
+          birdIds: [],
         );
 
   PreventionUpsertUiState copyWith({
@@ -30,6 +33,7 @@ class PreventionUpsertUiState {
     bool? isEditingMode,
     bool? clearEditingMode,
     List<PreventionType>? preventionTypes,
+    List<int>? birdIds,
   }) =>
       PreventionUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -37,5 +41,6 @@ class PreventionUpsertUiState {
         isEditingMode: isEditingMode ?? this.isEditingMode,
         clearEditingMode: clearEditingMode ?? this.clearEditingMode,
         preventionTypes: preventionTypes ?? this.preventionTypes,
+        birdIds: birdIds ?? this.birdIds,
       );
 }

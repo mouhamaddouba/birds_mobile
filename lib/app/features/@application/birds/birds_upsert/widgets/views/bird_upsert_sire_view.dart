@@ -12,6 +12,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 
+import '../../../birds/models/bird.dart';
 import '../../../birds_sheet/widgets/choose_birds_widget.dart';
 import '../../providers/bird_upsert_controller_provider.dart';
 
@@ -40,11 +41,16 @@ class BirdUpsertSireView extends HookConsumerWidget {
     return AppLabelValueWidget(
       label: context.localization.sire,
       valueWidget: ChooseBirdsWidget(
+        isSingleSelectionMode: true,
         title: context.localization.sire,
-        bird: bird.sire,
+        birds: [
+          bird.sire ?? Bird.defaultObj(),
+        ],
         sex: GenderEnum.cock.key,
         isEnabled: isEditingMode,
-        onChanged: (valuee) {
+        onChanged: (
+          List<Bird>? values,
+        ) {
           bird = ref
               .read(
                 birdUpsertControllerProvider,
@@ -56,8 +62,8 @@ class BirdUpsertSireView extends HookConsumerWidget {
           );
           controller.updateBird(
             value: bird.copyWith(
-              sireId: valuee?.id,
-              sire: valuee?.sire,
+              sireId: values?.firstOrNull?.id,
+              sire: values?.firstOrNull?.sire,
             ),
           );
         },
