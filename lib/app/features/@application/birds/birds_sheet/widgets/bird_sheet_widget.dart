@@ -114,7 +114,7 @@ class BirdSheetWidget extends ConsumerWidget {
                         children: [
                           Expanded(
                             child: AppTextWidget(
-                              bird.ringNumber.toString(),
+                              bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken,
                               textColor: AppColors.black07,
                               fontSize: AppDimensions.fontSize18,
                               fontWeight: FontWeight.w700,

@@ -145,7 +145,7 @@ class BirdWidget extends HookConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppTextWidget(
-                          bird.ringNumber.toString(),
+                          bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken,
                           textColor: AppColors.black07,
                           fontSize: AppDimensions.fontSize18,
                           fontWeight: FontWeight.w700,
