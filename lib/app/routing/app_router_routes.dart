@@ -113,9 +113,11 @@ abstract class AppRouterRoutes {
           final extra = state.extra as Map<String, dynamic>;
 
           final id = extra[AppRouterKeys.id] as int?;
+          final isFoster = extra[AppRouterKeys.isFoster] as bool;
 
           return BirdUpsertPage(
             id: id,
+            isFoster: isFoster,
           );
         }
 

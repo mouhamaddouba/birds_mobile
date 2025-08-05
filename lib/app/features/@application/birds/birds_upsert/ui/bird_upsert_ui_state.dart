@@ -11,6 +11,7 @@ class BirdUpsertUiState {
   final Bird bird;
   final List<File> imagesToUpload;
   final bool isEditingMode;
+  final bool isFoster;
 
   BirdUpsertUiState({
     required this.isLoading,
@@ -20,6 +21,7 @@ class BirdUpsertUiState {
     required this.bird,
     required this.imagesToUpload,
     required this.isEditingMode,
+    required this.isFoster,
   });
 
   BirdUpsertUiState.defaultObj()
@@ -31,6 +33,7 @@ class BirdUpsertUiState {
           bird: Bird.defaultObj(),
           imagesToUpload: [],
           isEditingMode: false,
+          isFoster: false,
         );
 
   BirdUpsertUiState copyWith({
@@ -41,6 +44,7 @@ class BirdUpsertUiState {
     Bird? bird,
     List<File>? imagesToUpload,
     bool? isEditingMode,
+    bool? isFoster,
   }) =>
       BirdUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -50,5 +54,6 @@ class BirdUpsertUiState {
         bird: bird ?? this.bird,
         imagesToUpload: imagesToUpload ?? this.imagesToUpload,
         isEditingMode: isEditingMode ?? this.isEditingMode,
+        isFoster: isFoster ?? this.isFoster,
       );
 }

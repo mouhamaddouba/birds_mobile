@@ -53,7 +53,7 @@ class ColorDropDownWidget extends HookConsumerWidget {
     final itemState = useState<ColorModel?>(
       ColorModel.fromKey(
         items,
-        bird.color.id ?? 0,
+        bird?.color.id ?? 0,
       ),
     );
 

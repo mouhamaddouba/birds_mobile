@@ -1,4 +1,5 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
 import 'package:bird_matching_app/app/global_widgets/app_button_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
@@ -23,6 +24,19 @@ class BirdUpsertHatchYearView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+
+    final isFoster = ref.watch(
+      birdUpsertControllerProvider.select(
+            (value) => value.isFoster,
+      ),
+    );
+
+    if (isFoster) {
+      return SizedBox.shrink();
+    }
+
+
+
     final isEditingMode = ref.watch(
       birdUpsertControllerProvider.select(
         (value) => value.isEditingMode,
@@ -64,6 +78,8 @@ class BirdUpsertHatchYearView extends HookConsumerWidget {
           );
         },
       ),
+    ).addMargin(
+      bottom: AppDimensions.marginOrPadding20,
     );
   }
 }

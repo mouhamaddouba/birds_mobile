@@ -237,7 +237,6 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
 
   bool back() {
     state = state.copyWith(
-      showFoster: false,
       showBirds: false,
     );
     return true;

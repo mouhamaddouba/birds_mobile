@@ -84,4 +84,5 @@ abstract class AppRouterKeys {
   static const disease = 'disease';
   static const diseaseTypes = 'diseaseTypes';
   static const selectIds = 'selectIds';
+  static const isFoster = 'isFoster';
 }

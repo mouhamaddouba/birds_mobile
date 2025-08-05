@@ -574,6 +574,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The bird'**
   String get theBird;
+
+  /// No description provided for @cageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Cage number'**
+  String get cageNumber;
+
+  /// No description provided for @henRingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Hen ring number'**
+  String get henRingNumber;
+
+  /// No description provided for @maleRingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Male ring number'**
+  String get maleRingNumber;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

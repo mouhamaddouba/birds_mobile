@@ -247,4 +247,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get theBird => 'الطائر';
+
+  @override
+  String get cageNumber => 'رقم القفص';
+
+  @override
+  String get henRingNumber => 'رقم حلفة الأم';
+
+  @override
+  String get maleRingNumber => 'رقم حلفة الأب';
 }

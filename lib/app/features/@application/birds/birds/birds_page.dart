@@ -70,22 +70,22 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
         withHorizontalPadding: false,
         appBar: BirdsAppBarView(),
         content: BirdsContent(),
-        floatingActionButton: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 60.0),
-          child: FloatingActionButton(
-            backgroundColor: context.theme.primaryColor,
-            clipBehavior: Clip.hardEdge,
-            child: AppIconWidget(
-              iconData: Icons.add,
-              color: AppColors.white01,
-            ),
-            onPressed: () {
-              context.listBirdsToUpsertBird(
-                id: null,
-              );
-            },
-          ),
-        ),
+        // floatingActionButton: Padding(
+        //   padding: const EdgeInsets.symmetric(vertical: 60.0),
+        //   child: FloatingActionButton(
+        //     backgroundColor: context.theme.primaryColor,
+        //     clipBehavior: Clip.hardEdge,
+        //     child: AppIconWidget(
+        //       iconData: Icons.add,
+        //       color: AppColors.white01,
+        //     ),
+        //     onPressed: () {
+        //       context.listBirdsToUpsertBird(
+        //         id: null,
+        //       );
+        //     },
+        //   ),
+        // ),
       ),
     );
   }

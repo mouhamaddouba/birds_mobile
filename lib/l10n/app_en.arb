@@ -79,5 +79,8 @@
   "fosterBirds": "Foster birds",
   "birdsManagement": "Birds management",
   "filter": "Filter",
-  "theBird": "The bird"
+  "theBird": "The bird",
+  "cageNumber": "Cage number",
+  "henRingNumber": "Hen ring number",
+  "maleRingNumber": "Male ring number"
 }

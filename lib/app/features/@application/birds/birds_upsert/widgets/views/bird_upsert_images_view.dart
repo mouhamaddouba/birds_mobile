@@ -25,6 +25,16 @@ class BirdUpsertImagesView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final isFoster = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.isFoster,
+      ),
+    );
+
+    if (isFoster) {
+      return SizedBox.shrink();
+    }
+
     final isLoading = ref.watch(
       birdUpsertControllerProvider.select(
         (value) => value.isLoading,

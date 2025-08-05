@@ -12,10 +12,12 @@ import 'widgets/views/bird_upsert_app_bar_view.dart';
 
 class BirdUpsertPage extends ConsumerStatefulWidget {
   final int? id;
+  final bool isFoster;
 
   const BirdUpsertPage({
     super.key,
     required this.id,
+    required this.isFoster,
   });
 
   @override
@@ -34,6 +36,7 @@ class _BirdUpsertPageState extends ConsumerState<BirdUpsertPage> {
         );
         controller.afterViewReady(
           id: widget.id,
+          isFoster: widget.isFoster,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

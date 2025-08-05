@@ -7,7 +7,6 @@ import 'package:bird_matching_app/app/features/@application/birds/birds/models/b
 import 'package:bird_matching_app/app/routing/app_router_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'ui/bird_upsert_ui_state.dart';
 
@@ -57,6 +56,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
 
   void afterViewReady({
     required int? id,
+    required bool isFoster,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -65,6 +65,10 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
     state = state.copyWith(
       isLoading: id == null ? false : true,
       isEditingMode: id != null ? false : true,
+      isFoster: isFoster,
+      bird: state.bird.copyWith(
+        isFoster: isFoster,
+      ),
       id: id,
     );
 
@@ -164,6 +168,49 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       isLoading: true,
     );
 
+    final requestBird = <String, dynamic>{
+      'id': state.id,
+      'hatch_year': state.bird.hatchYear,
+      'ring_number': state.bird.ringNumber,
+      'sex': state.bird.sex,
+      'color_id': state.bird.colorId,
+      'status': state.bird.status,
+      'remarks': state.bird.remarks,
+      'markings[]': state.bird.markings
+          .map(
+            (e) => e.id,
+          )
+          .toList(),
+      'images[] ': state.imagesToUpload.map(
+        (element) {
+          return MultipartFile.fromFileSync(
+            element.path,
+            filename: element.path
+                .split(
+                  '/',
+                )
+                .last,
+          );
+        },
+      ).toList(),
+      'primary_image': state.bird.primaryImage,
+      'sire_id': state.bird.sireId,
+      'dam_id': state.bird.damId,
+      'is_foster': state.bird.isFoster == true ? 1 : 0,
+      'cage_number': state.bird.cageNumber,
+    };
+
+    final requestFoster = <String, dynamic>{
+      'id': state.id,
+      'cage_number': state.bird.cageNumber,
+      'color_id': state.bird.colorId,
+      'status': state.bird.status,
+      'male_ring_number': state.bird.maleRingNumber,
+      'hen_ring_number': state.bird.henRingNumber,
+      'remarks': state.bird.remarks,
+      'is_foster': state.bird.isFoster == true ? 1 : 0,
+    };
+
     final apiCaller = ref.read(
       apiCallerProvider,
     );
@@ -175,37 +222,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           )
           .token,
       data: FormData.fromMap(
-        {
-          'id': state.id,
-          'hatch_year': state.bird.hatchYear,
-          'ring_number': state.bird.ringNumber,
-          'sex': state.bird.sex,
-          'color_id': state.bird.colorId,
-          'status': state.bird.status,
-          'remarks': state.bird.remarks,
-          'markings[]': state.bird.markings
-              .map(
-                (e) => e.id,
-              )
-              .toList(),
-          'images[] ': state.imagesToUpload.map(
-            (element) {
-              return MultipartFile.fromFileSync(
-                element.path,
-                filename: element.path
-                    .split(
-                      '/',
-                    )
-                    .last,
-              );
-            },
-          ).toList(),
-          'primary_image': state.bird.primaryImage,
-          'sire_id': state.bird.sireId,
-          'dam_id': state.bird.damId,
-          'is_foster': state.bird.isFoster == true ? 1 : 0,
-          'cage_number': state.bird.cageNumber,
-        },
+        state.isFoster ? requestFoster : requestBird,
       ),
       onSuccess: (
         dynamic data,

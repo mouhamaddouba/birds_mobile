@@ -79,5 +79,8 @@
   "fosterBirds": "الطيور الحاضنة",
   "birdsManagement": "إدارة الطيور",
   "filter": "فلترة",
-  "theBird": "الطائر"
+  "theBird": "الطائر",
+  "cageNumber": "رقم القفص",
+  "henRingNumber": "رقم حلفة الأم",
+  "maleRingNumber": "رقم حلفة الأب"
 }
