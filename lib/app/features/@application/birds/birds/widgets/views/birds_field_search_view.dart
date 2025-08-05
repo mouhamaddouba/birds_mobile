@@ -11,8 +11,8 @@ import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart'
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class BirdsSearchWidget extends HookConsumerWidget {
-  const BirdsSearchWidget({
+class BirdsFieldSearchView extends HookConsumerWidget {
+  const BirdsFieldSearchView({
     super.key,
   });
 
@@ -21,7 +21,7 @@ class BirdsSearchWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final search = ref.watch(
+    final searchText = ref.watch(
       birdsControllerProvider.select(
         (value) => value.search,
       ),
@@ -29,57 +29,52 @@ class BirdsSearchWidget extends HookConsumerWidget {
 
     final searchTextEditingController = useBirdsSearch(
       ref: ref,
-      initialText: search,
+      initialText: searchText,
     );
-
-    return AppLabelValueWidget(
-      valueWidget: AppTextFieldWidget(
-        text: search,
-        textController: searchTextEditingController,
-        fontSize: AppDimensions.fontSize16,
-        hintText: 'البحث'.hardcoded,
-        textInputAction: TextInputAction.done,
-        backgroundColor: AppColors.white01,
-        suffixIcon: AppIconWidget(
-          iconData: Icons.search,
-          color: AppColors.gray11,
-        ),
-        onFieldSubmitted: (
-          String text,
-        ) {
-          final controller = ref.read(
-            birdsControllerProvider.notifier,
-          );
-          controller.getAllBirds(
-            onFailure: (
-              String message,
-              DialogTypeEnum dialogTypeEnum,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-              );
-            },
-          );
-        },
-        suffixIconData: search.isEmpty == true ? null : Icons.clear,
-        onSuffixIconTap: () {
-          searchTextEditingController.clear();
-
-          final controller = ref.read(
-            birdsControllerProvider.notifier,
-          );
-          controller.getAllBirds(
-            onFailure: (
-              String message,
-              DialogTypeEnum dialogTypeEnum,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-              );
-            },
-          );
-        },
-      ),
+    return AppTextFieldWidget(
+      height: AppDimensions.height40,
+      hintText: context.localization.search,
+      textController: searchTextEditingController,
+      maxLines: 1,
+      textInputAction: TextInputAction.search,
+      onFieldSubmitted: (String text) {
+        ref
+            .read(
+          birdsControllerProvider.notifier,
+        )
+            .search(
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
+        );
+      },
+      prefixIconData: Icons.search,
+      suffixIconData: searchText == null || searchText.isEmpty == true ? null : Icons.clear,
+      onSuffixIconTap: () {
+        ref
+            .read(
+              birdsControllerProvider.notifier,
+            )
+            .clearSearch(
+              controller: searchTextEditingController,
+              onFailure: (
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: dialogTypeEnum,
+                );
+              },
+            );
+      },
+      textAlign: TextAlign.start,
     );
   }
 }

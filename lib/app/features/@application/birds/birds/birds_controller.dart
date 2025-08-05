@@ -5,6 +5,7 @@ import 'package:bird_matching_app/app/features/@application/auth/providers/auth_
 import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/view_models/bird_view_model.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 import 'ui/birds_ui_state.dart';
@@ -267,6 +268,68 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     state = state.copyWith(
       showBirds: true,
       isFoster: false,
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void updateSearchText({
+    required String searchText,
+  }) {
+    if (searchText == state.search) {
+      return;
+    }
+
+    state = state.copyWith(
+      search: searchText,
+    );
+  }
+
+  void search({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith();
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void clearSearch({
+    required TextEditingController controller,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    if (state.search.isEmpty == true) {
+      return;
+    }
+
+    state = state.copyWith(
+      search: '',
+    );
+
+    controller.clear();
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void closeSearch({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      search: '',
     );
 
     getAllBirds(

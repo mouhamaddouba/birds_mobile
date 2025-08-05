@@ -1,4 +1,6 @@
+import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage.dart';
 import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
 import 'package:bird_matching_app/app/core/values/app_colors.dart';
@@ -8,7 +10,6 @@ import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/routing/birds_routing.dart';
 import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_bordered_container_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
@@ -24,10 +25,10 @@ import '../../../../../global_widgets/app_container_widget.dart';
 import '../../core/enum/health_status_enum.dart';
 import '../providers/birds_controller_provider.dart';
 
-class BirdCardWidget extends HookConsumerWidget {
+class BirdWidget extends HookConsumerWidget {
   final int index;
 
-  const BirdCardWidget({
+  const BirdWidget({
     super.key,
     required this.index,
   });
@@ -94,7 +95,9 @@ class BirdCardWidget extends HookConsumerWidget {
             return GeneralOperationSheetView(
               withDelete: true,
               onDelete: () {
-                final controller = ref.read(birdsControllerProvider.notifier);
+                final controller = ref.read(
+                  birdsControllerProvider.notifier,
+                );
                 controller.delete(
                   id: bird.id,
                   onFailure: (
@@ -115,15 +118,14 @@ class BirdCardWidget extends HookConsumerWidget {
       },
       child: AppContainerWidget(
         padding: EdgeInsets.zero,
-        shadowBottom: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// List before expanded
+            // List before expanded
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// Image
+                // Image
                 AppImageWidget(
                   path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
                   // path: AppAssets.birdsBackground,
@@ -133,80 +135,28 @@ class BirdCardWidget extends HookConsumerWidget {
                   // fit: isImageNull ? BoxFit.contain : BoxFit.cover,
                 ),
 
-                /// Row content card
+                // Row content card
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppDimensions.marginOrPadding10),
+                    padding: const EdgeInsets.all(
+                      AppDimensions.marginOrPadding10,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        //  RingNumber && Status && HatchYear
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            // RingNumber
-                            AppTextWidget(
-                              bird.ringNumber.toString(),
-                              textColor: AppColors.black07,
-                              fontSize: AppDimensions.fontSize18,
-                              fontWeight: FontWeight.w700,
-                              maxLines: 1,
-                            ),
-
-                            // Status
-                            AppTextWidget(
-                              bird.status.toString(),
-                              textColor:
-                                  bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
-                              backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
-                                  ? AppColors.red01
-                                  : AppColors.green07,
-                              fontSize: AppDimensions.fontSize12,
-                              fontWeight: FontWeight.w500,
-                              withBackground: true,
-                              isCenterVertical: true,
-                              backgroundRadius: AppDimensions.radius30,
-                              height: AppDimensions.height20,
-                              isFlexible: true,
-                              suffix: AppIconWidget(
-                                iconPath: AppAssets.healthy,
-                                size: 16,
-                                color: AppColors.white01,
-                                // color: status.color,
-                              ),
-                            ),
-
-                            // HatchYear
-                            AppTextWidget(
-                              bird.hatchYear.toString(),
-                              textColor: AppColors.black07,
-                              fontSize: AppDimensions.fontSize16,
-                              fontWeight: FontWeight.w500,
-                              maxLines: AppConstants.maxLines1,
-                              isFlexible: true,
-                              // suffix: Container(
-                              //   width: AppDimensions.width18,
-                              //   height: AppDimensions.height18,
-                              //   decoration: BoxDecoration(
-                              //     border: Border.all(
-                              //       width: AppDimensions.width02,
-                              //       color: viewModel.bird.sex == 'Hen' ? AppColors.required : AppColors.required,
-                              //     ),
-                              //     borderRadius: BorderRadius.circular(
-                              //       AppDimensions.radius50,
-                              //     ),
-                              //   ),
-                              // ),
-                            ),
-                          ],
+                        AppTextWidget(
+                          bird.ringNumber.toString(),
+                          textColor: AppColors.black07,
+                          fontSize: AppDimensions.fontSize18,
+                          fontWeight: FontWeight.w700,
+                          maxLines: 1,
+                        ).addMargin(
+                          bottom: AppDimensions.marginOrPadding04,
                         ),
-
-                        // Space
-                        Gap(AppDimensions.marginOrPadding10),
 
                         // Color const
                         AppLabelValueWidget(
-                          label: context.localization.color,
+                          // label: context.localization.color,
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -221,13 +171,12 @@ class BirdCardWidget extends HookConsumerWidget {
                               maxLines: AppConstants.maxLines1,
                             ),
                           ),
+                        ).addMargin(
+                          bottom: AppDimensions.marginOrPadding04,
                         ),
 
-                        /// Space
-                        Gap(AppDimensions.marginOrPadding10),
-
                         AppLabelValueWidget(
-                          label: context.localization.markings,
+                          // label: context.localization.markings,
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -249,6 +198,46 @@ class BirdCardWidget extends HookConsumerWidget {
                               maxLines: AppConstants.maxLines1,
                             ),
                           ),
+                        ).addMargin(
+                          bottom: AppDimensions.marginOrPadding04,
+                        ),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            // HatchYear
+                            AppTextWidget(
+                              bird.hatchYear.toString(),
+                              textColor: AppColors.black07,
+                              fontSize: AppDimensions.fontSize16,
+                              fontWeight: FontWeight.w500,
+                              maxLines: AppConstants.maxLines1,
+                              isFlexible: true,
+                            ),
+
+                            // Status
+                            AppTextWidget(
+                              bird.status.toString(),
+                              textColor:
+                                  bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
+                              backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
+                                  ? AppColors.red01
+                                  : AppColors.green07,
+                              fontSize: AppDimensions.fontSize12,
+                              fontWeight: FontWeight.w500,
+                              withBackground: true,
+                              isCenterVertical: true,
+                              backgroundRadius: AppDimensions.radius05,
+                              height: AppDimensions.height20,
+                              isFlexible: true,
+                              suffix: AppIconWidget(
+                                iconPath: AppAssets.healthy,
+                                size: AppDimensions.iconSize16,
+                                color: AppColors.white01,
+                                // color: status.color,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

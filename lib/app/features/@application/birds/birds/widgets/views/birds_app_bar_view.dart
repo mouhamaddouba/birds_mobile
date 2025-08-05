@@ -57,7 +57,7 @@ class BirdsAppBarView extends ConsumerWidget {
         ),
 
         /// Search field
-        if (showBirds) BirdsSearchWidget(),
+        if (showBirds) BirdsFieldSearchView(),
       ],
     );
   }

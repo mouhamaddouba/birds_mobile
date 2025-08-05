@@ -1,12 +1,8 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/routing/birds_routing.dart';
-import 'package:bird_matching_app/app/global_widgets/app_switch_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
-import 'package:flutter/widgets.dart';
 
 import '../../../../../../core/values/app_colors.dart';
 import '../../../../../../core/values/app_dimensions.dart';
@@ -15,7 +11,7 @@ import '../../../../../../global_widgets/app_icon_widget.dart';
 import '../../../../../../global_widgets/app_progress_widget.dart';
 import '../../../../../../global_widgets/app_refresh_indicator_widget.dart';
 import '../../providers/birds_controller_provider.dart';
-import '../bird_card_widget.dart';
+import '../bird_widget.dart';
 
 class BirdsListView extends ConsumerWidget {
   const BirdsListView({
@@ -57,7 +53,7 @@ class BirdsListView extends ConsumerWidget {
       ),
     );
 
-    /// List birds
+    // List birds
     return AppRefreshIndicatorWidget(
       onRefresh: () async {
         final controller = ref.read(
@@ -79,8 +75,8 @@ class BirdsListView extends ConsumerWidget {
         children: [
           ListView.separated(
             padding: EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding10,
-              end: AppDimensions.marginOrPadding10,
+              start: AppDimensions.marginOrPadding16,
+              end: AppDimensions.marginOrPadding16,
               bottom: AppDimensions.marginOrPadding100,
             ),
             shrinkWrap: true,
@@ -91,7 +87,7 @@ class BirdsListView extends ConsumerWidget {
               BuildContext context,
               int index,
             ) {
-              return BirdCardWidget(
+              return BirdWidget(
                 index: index,
                 // viewModel: birds[index],
               );
@@ -101,13 +97,13 @@ class BirdsListView extends ConsumerWidget {
               int index,
             ) {
               return Gap(
-                AppDimensions.marginOrPadding20,
+                AppDimensions.marginOrPadding10,
               );
             },
           ),
           PositionedDirectional(
-            end: 10,
-            bottom: 16,
+            end: AppDimensions.marginOrPadding10,
+            bottom: AppDimensions.marginOrPadding16,
             child: FloatingActionButton(
               backgroundColor: context.theme.primaryColor,
               clipBehavior: Clip.hardEdge,

@@ -86,7 +86,12 @@ class ChooseBirdsWidget extends HookConsumerWidget {
                 widget: BirdsSheetView(
                   sex: sex,
                   title: title,
-                  selectedIds: [],
+                  selectedIds: birds
+                          ?.map(
+                            (e) => e.id,
+                          )
+                          .toList() ??
+                      [],
                   isSingleSelectionMode: isSingleSelectionMode,
                 ),
               );

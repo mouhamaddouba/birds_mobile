@@ -48,8 +48,8 @@ class BirdsContent extends ConsumerWidget {
           : Padding(
               padding: const EdgeInsetsDirectional.only(
                 bottom: AppDimensions.marginOrPadding10,
-                start: AppDimensions.marginOrPadding10,
-                end: AppDimensions.marginOrPadding10,
+                start: AppDimensions.marginOrPadding16,
+                end: AppDimensions.marginOrPadding16,
               ),
               child: Column(
                 children: [

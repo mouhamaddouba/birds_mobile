@@ -21,9 +21,9 @@ class VaccinesContent extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsetsDirectional.only(
-            start: AppDimensions.marginOrPadding10,
-            end: AppDimensions.marginOrPadding10,
-            bottom: AppDimensions.marginOrPadding10,
+            start: AppDimensions.marginOrPadding16,
+            end: AppDimensions.marginOrPadding16,
+            bottom: AppDimensions.marginOrPadding20,
           ),
           child: AppLabelValueWidget(
             label: context.localization.theBird,
