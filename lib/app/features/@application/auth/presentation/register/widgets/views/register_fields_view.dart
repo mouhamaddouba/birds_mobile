@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/hooks/register_confirm_password_hook.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/register/hooks/register_name_hook.dart';
 import 'package:flutter/material.dart';
@@ -107,7 +108,7 @@ class RegisterFieldsView extends HookConsumerWidget {
             textController: nameTextEditingController,
             text: name,
             prefixIconData: MdiIcons.faceMan,
-            hintText: 'الاسم'.hardcoded,
+            hintText:  context.localization.name,
           ),
           isRequired: true,
         ),
@@ -125,7 +126,7 @@ class RegisterFieldsView extends HookConsumerWidget {
             textController: phoneNumberOrEmailTextEditingController,
             text: phoneNumberOrEmail,
             prefixIconData: MdiIcons.account,
-            hintText: 'الإيميل'.hardcoded,
+            hintText:   context.localization.email,
           ),
           isRequired: true,
         ),
@@ -156,7 +157,7 @@ class RegisterFieldsView extends HookConsumerWidget {
                 autocorrect: false,
                 textController: passwordTextEditingController,
                 text: password,
-                hintText: 'كلمة المرور'.hardcoded,
+                hintText:   context.localization.password,
                 obscureText: !isPasswordShown,
                 maxLines: 1,
                 prefixIconData: Icons.lock,
@@ -201,7 +202,7 @@ class RegisterFieldsView extends HookConsumerWidget {
                 autocorrect: false,
                 textController: passwordConfirmTextEditingController,
                 text: confirmPassword,
-                hintText: 'تأكيد كلمة المرور'.hardcoded,
+                hintText:   context.localization.confirmPassword,
                 obscureText: !isConfirmPasswordShown,
                 maxLines: 1,
                 prefixIconData: Icons.lock,

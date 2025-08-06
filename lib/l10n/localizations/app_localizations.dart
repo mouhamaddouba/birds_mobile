@@ -592,6 +592,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Male ring number'**
   String get maleRingNumber;
+
+  /// No description provided for @deleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this product?'**
+  String get deleteConfirmation;
+
+  /// No description provided for @joinBirdsFlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the birds flock'**
+  String get joinBirdsFlock;
+
+  /// No description provided for @startAdventure.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your adventure now and create your account to fly in an exciting world!'**
+  String get startAdventure;
+
+  /// No description provided for @editAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Account'**
+  String get editAccount;
+
+  /// No description provided for @editPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Password'**
+  String get editPassword;
+
+  /// No description provided for @appPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'App Policy'**
+  String get appPolicy;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About App'**
+  String get aboutApp;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @logoutConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutConfirmation;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Photo'**
+  String get changePhoto;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @accountUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Update'**
+  String get accountUpdate;
+
+  /// No description provided for @appAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About App'**
+  String get appAbout;
+
+  /// No description provided for @contactInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Information'**
+  String get contactInfo;
+
+  /// No description provided for @consultationService.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation Service:'**
+  String get consultationService;
+
+  /// No description provided for @technicalService.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical Service:'**
+  String get technicalService;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number:'**
+  String get phoneNumber;
+
+  /// No description provided for @sendDirectMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Direct Message'**
+  String get sendDirectMessage;
+
+  /// No description provided for @writeYourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message here'**
+  String get writeYourMessage;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @appContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get appContact;
+
+  /// No description provided for @appPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get appPrivacy;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password? No problem!'**
+  String get forgotPassword;
+
+  /// No description provided for @recoverySteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the recovery steps now and relaunch your amazing experience!'**
+  String get recoverySteps;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @welcomeToBirdsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Birds App'**
+  String get welcomeToBirdsApp;
+
+  /// No description provided for @loginJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Join us on a fun journey and log in now for a unique experience!'**
+  String get loginJourney;
+
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get dontHaveAccount;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @splash.
+  ///
+  /// In en, this message translates to:
+  /// **'Splash'**
+  String get splash;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

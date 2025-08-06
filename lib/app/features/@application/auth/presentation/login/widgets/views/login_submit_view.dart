@@ -31,7 +31,7 @@ class LoginSubmitView extends ConsumerWidget {
     }
 
     return AppButtonWidget(
-      text: 'سجل الدخول'.hardcoded,
+      text:  context.localization.login,
       isGradient: false,
       radius: AppDimensions.radius12,
       onPressed: () {

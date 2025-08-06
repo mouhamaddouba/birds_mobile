@@ -34,7 +34,7 @@ class AccountAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'Account'.hardcoded,
+            context.localization.account,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

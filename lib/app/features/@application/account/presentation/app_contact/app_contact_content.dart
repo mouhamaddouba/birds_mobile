@@ -100,7 +100,7 @@ class AppContactContent extends HookConsumerWidget {
                 children: [
                   // Title
                   AppTextWidget(
-                    'معلومات التواصل'.hardcoded,
+                    context.localization.contactInfo,
                     textAlign: TextAlign.start,
                     fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
                     textColor: context.theme.textTheme.headlineSmall!.color,
@@ -114,7 +114,7 @@ class AppContactContent extends HookConsumerWidget {
 
                   // Email
                   _getContactItemWidget(
-                    label: 'الخدمة الاستشارية:'.hardcoded,
+                    label: context.localization.consultationService,
                     value: contactUsEmail,
                     onTap: () {
                       AppLauncherUtils.launchEmail(
@@ -130,7 +130,7 @@ class AppContactContent extends HookConsumerWidget {
 
                   // TechEmail
                   _getContactItemWidget(
-                    label: 'الخدمة التقنية:'.hardcoded,
+                    label: context.localization.technicalService,
                     value: contactUsTechEmail,
                     onTap: () {
                       AppLauncherUtils.launchEmail(
@@ -146,7 +146,7 @@ class AppContactContent extends HookConsumerWidget {
 
                   // PhoneNumber
                   _getContactItemWidget(
-                    label: 'رقم الهاتف:'.hardcoded,
+                    label: context.localization.phoneNumber,
                     value: contactUsPhoneNumber,
                     onTap: () {
                       AppLauncherUtils.launchPhone(
@@ -162,7 +162,7 @@ class AppContactContent extends HookConsumerWidget {
 
                   // Title
                   AppTextWidget(
-                    'إرسال رسالة مباشرة'.hardcoded,
+                    context.localization.sendDirectMessage,
                     textAlign: TextAlign.start,
                     fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
                     textColor: context.theme.textTheme.headlineSmall!.color,
@@ -178,7 +178,7 @@ class AppContactContent extends HookConsumerWidget {
                   AppTextFieldWidget(
                     textController: messageTextEditingController,
                     fontSize: AppDimensions.fontSize16,
-                    hintText: 'اكتب رسالتك هنا'.hardcoded,
+                    hintText: context.localization.typeHere,
                     maxLines: 10,
                     minLines: 6,
                     textInputAction: TextInputAction.unspecified,
@@ -193,7 +193,7 @@ class AppContactContent extends HookConsumerWidget {
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: AppButtonWidget(
-                      text: 'إرسال'.hardcoded,
+                      text: context.localization.send,
                       width: AppDimensions.width80,
                       height: AppDimensions.height40,
                       color: AppColors.black05,

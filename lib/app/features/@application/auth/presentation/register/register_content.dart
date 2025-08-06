@@ -60,7 +60,7 @@ class RegisterContent extends ConsumerWidget {
                 // Info 01
                 Center(
                   child: AppTextWidget(
-                    'انضم إلى سرب الطيور'.hardcoded,
+                    context.localization.joinBirdsFlock,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize24,
                     fontWeight: FontWeight.w700,
@@ -76,7 +76,7 @@ class RegisterContent extends ConsumerWidget {
                 // Info 02
                 Center(
                   child: AppTextWidget(
-                    'ابدأ مغامرتك الآن وأنشئ حسابك لتطير في عالم مليء بالإثارة!'.hardcoded,
+                    context.localization.startAdventure,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize16,
                     fontWeight: FontWeight.w500,

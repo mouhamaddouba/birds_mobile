@@ -34,7 +34,7 @@ class AppContactAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'AppContact'.hardcoded,
+            context.localization.appContact,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

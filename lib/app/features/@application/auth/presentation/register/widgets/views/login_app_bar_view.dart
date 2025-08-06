@@ -34,7 +34,7 @@ class LoginAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'Login'.hardcoded,
+            context.localization.login,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

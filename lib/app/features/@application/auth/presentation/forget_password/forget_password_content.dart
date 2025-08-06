@@ -60,7 +60,7 @@ class ForgetPasswordContent extends ConsumerWidget {
                 // Info 01
                 Center(
                   child: AppTextWidget(
-                    'نسيت كلمة المرور؟ لا مشكلة!'.hardcoded,
+                    context.localization.forgotPassword,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize24,
                     fontWeight: FontWeight.w700,
@@ -76,7 +76,7 @@ class ForgetPasswordContent extends ConsumerWidget {
                 // Info 02
                 Center(
                   child: AppTextWidget(
-                    'ابدأ خطوات الاسترداد الآن وانطلق مجددًا في تجربتك المذهلة!'.hardcoded,
+                    context.localization.recoverySteps,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize16,
                     fontWeight: FontWeight.w500,

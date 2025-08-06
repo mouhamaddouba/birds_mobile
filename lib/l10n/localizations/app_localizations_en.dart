@@ -256,4 +256,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maleRingNumber => 'Male ring number';
+
+  @override
+  String get deleteConfirmation => 'Are you sure you want to delete this product?';
+
+  @override
+  String get joinBirdsFlock => 'Join the birds flock';
+
+  @override
+  String get startAdventure => 'Start your adventure now and create your account to fly in an exciting world!';
+
+  @override
+  String get editAccount => 'Edit Account';
+
+  @override
+  String get editPassword => 'Edit Password';
+
+  @override
+  String get appPolicy => 'App Policy';
+
+  @override
+  String get aboutApp => 'About App';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get logoutConfirmation => 'Are you sure you want to logout?';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get changePhoto => 'Change Photo';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get accountUpdate => 'Account Update';
+
+  @override
+  String get appAbout => 'About App';
+
+  @override
+  String get contactInfo => 'Contact Information';
+
+  @override
+  String get consultationService => 'Consultation Service:';
+
+  @override
+  String get technicalService => 'Technical Service:';
+
+  @override
+  String get phoneNumber => 'Phone Number:';
+
+  @override
+  String get sendDirectMessage => 'Send Direct Message';
+
+  @override
+  String get writeYourMessage => 'Write your message here';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get appContact => 'Contact Us';
+
+  @override
+  String get appPrivacy => 'Privacy';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get newPassword => 'New Password';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get forgotPassword => 'Forgot your password? No problem!';
+
+  @override
+  String get recoverySteps => 'Start the recovery steps now and relaunch your amazing experience!';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get welcomeToBirdsApp => 'Welcome to Birds App';
+
+  @override
+  String get loginJourney => 'Join us on a fun journey and log in now for a unique experience!';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account?';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get splash => 'Splash';
+
+  @override
+  String get name => 'Name';
 }

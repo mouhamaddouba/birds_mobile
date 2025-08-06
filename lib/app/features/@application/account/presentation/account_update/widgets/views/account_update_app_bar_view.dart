@@ -34,7 +34,7 @@ class AccountUpdateAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'AccountUpdate'.hardcoded,
+            context.localization.accountUpdate,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

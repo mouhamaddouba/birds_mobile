@@ -136,7 +136,7 @@ class AppQuantityWidget extends ConsumerWidget {
                     }
 
                     await context.showAlertDialog(
-                      message: 'هل أنت متأكد من حذف هذا المنتج؟'.hardcoded,
+                      message:   context.localization.areYouSureYouWantToDelete,
                       dialogTypeEnum: DialogTypeEnum.danger,
                       onOk: () {
                         onChange?.call(
@@ -178,7 +178,7 @@ class AppQuantityWidget extends ConsumerWidget {
                   ? null
                   : () async {
                       await context.showAlertDialog(
-                        message: 'هل أنت متأكد من حذف هذا المنتج؟'.hardcoded,
+                        message:   context.localization.areYouSureYouWantToDelete,
                         dialogTypeEnum: DialogTypeEnum.danger,
                         onOk: () {
                           onChange?.call(

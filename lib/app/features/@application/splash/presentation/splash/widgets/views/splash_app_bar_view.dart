@@ -34,7 +34,7 @@ class SplashAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'Splash'.hardcoded,
+              context.localization.splash,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

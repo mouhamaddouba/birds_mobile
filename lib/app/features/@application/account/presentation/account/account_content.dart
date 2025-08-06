@@ -65,7 +65,7 @@ class AccountContent extends ConsumerWidget {
                   // Update account
                   _getAccountItemWidget(
                     iconPath: AppAssets.account,
-                    title: 'تعديل الحساب'.hardcoded,
+                    title: context.localization.editAccount,
                     onTap: () {
                       context.accountToAccountUpdate();
                     },
@@ -78,7 +78,7 @@ class AccountContent extends ConsumerWidget {
                   _getAccountItemWidget(
                     iconPath: null,
                     iconData: Icons.password_rounded,
-                    title: 'تعديل كلمة المرور'.hardcoded,
+                    title: context.localization.editPassword,
                     onTap: () {
                       context.accountToPasswordUpdate();
                     },
@@ -90,7 +90,7 @@ class AccountContent extends ConsumerWidget {
                   // About
                   _getAccountItemWidget(
                     iconPath: AppAssets.mobile,
-                    title: 'عن التطبيق'.hardcoded,
+                    title: context.localization.appAbout,
                     onTap: () {
                       context.accountToAppAbout();
                     },
@@ -102,7 +102,7 @@ class AccountContent extends ConsumerWidget {
                   // Privacy
                   _getAccountItemWidget(
                     iconPath: AppAssets.clipboard,
-                    title: 'سياسة التطبيق'.hardcoded,
+                    title: context.localization.appPrivacy,
                     onTap: () {
                       context.accountToAppPrivacy();
                     },
@@ -114,7 +114,7 @@ class AccountContent extends ConsumerWidget {
                   // Contact
                   _getAccountItemWidget(
                     iconPath: AppAssets.call,
-                    title: 'تواصل معنا'.hardcoded,
+                    title:context.localization.contactUs,
                     onTap: () {
                       context.accountToAppContact();
                     },
@@ -126,11 +126,11 @@ class AccountContent extends ConsumerWidget {
                   // Logout
                   _getAccountItemWidget(
                     iconPath: AppAssets.logout,
-                    title: 'تسجيل الخروج'.hardcoded,
+                    title:context.localization.logout,
                     color: AppColors.red01,
                     onTap: () {
                       context.showAlertDialog(
-                        message: 'هل أنت متأكد من تسجيل الخروج؟'.hardcoded,
+                        message: context.localization.logoutConfirmation,
                         dialogTypeEnum: DialogTypeEnum.error,
                         onOk: () {
                           final authServices = ref.read(

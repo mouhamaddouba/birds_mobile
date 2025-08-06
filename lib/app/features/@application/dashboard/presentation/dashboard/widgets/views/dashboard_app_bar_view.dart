@@ -34,7 +34,7 @@ class DashboardAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'Dashboard'.hardcoded,
+            context.localization.dashboard,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

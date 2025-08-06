@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
@@ -73,7 +74,7 @@ class LoginFieldsView extends HookConsumerWidget {
             textController: phoneNumberOrEmailTextEditingController,
             text: phoneNumberOrEmail,
             prefixIconData: MdiIcons.account,
-            hintText: 'الإيميل'.hardcoded,
+            hintText:  context.localization.email,
           ),
           isRequired: true,
         ),
@@ -104,7 +105,7 @@ class LoginFieldsView extends HookConsumerWidget {
                 autocorrect: false,
                 textController: passwordTextEditingController,
                 text: password,
-                hintText: 'كلمة المرور'.hardcoded,
+                hintText:  context.localization.password,
                 obscureText: !isPasswordShown,
                 maxLines: 1,
                 prefixIconData: Icons.lock,

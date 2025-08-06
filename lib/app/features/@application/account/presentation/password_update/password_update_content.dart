@@ -82,11 +82,11 @@ class PasswordUpdateContent extends ConsumerWidget {
                     return Column(
                       children: [
                         AppLabelValueWidget(
-                          label: 'كلمة المرور'.hardcoded,
+                          label: context.localization.password,
                           valueWidget: AppTextFieldWidget(
                             textController: passwordTextEditingController,
                             textAlign: TextAlign.start,
-                            hintText: 'كلمة المرور'.hardcoded,
+                            hintText: context.localization.password,
                           ),
                           isRequired: true,
                         ),
@@ -98,11 +98,11 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                         // New password
                         AppLabelValueWidget(
-                          label: 'كلمة المرور الجديدة'.hardcoded,
+                          label: context.localization.newPassword,
                           valueWidget: AppTextFieldWidget(
                             textController: newPasswordTextEditingController,
                             textAlign: TextAlign.start,
-                            hintText: 'كلمة المرور الجديدة'.hardcoded,
+                            hintText: context.localization.newPassword,
                           ),
                           isRequired: true,
                         ),
@@ -114,11 +114,11 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                         // New password confirmation
                         AppLabelValueWidget(
-                          label: 'تأكيد كلمة المرور'.hardcoded,
+                          label:  context.localization.confirmPassword,
                           valueWidget: AppTextFieldWidget(
                             textController: confirmNewPasswordTextEditingController,
                             textAlign: TextAlign.start,
-                            hintText: 'تأكيد كلمة المرور'.hardcoded,
+                            hintText:   context.localization.confirmPassword,
                           ),
                           isRequired: true,
                         ),
@@ -134,7 +134,7 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                 // Submit
                 AppButtonWidget(
-                  text: 'حفظ'.hardcoded,
+                  text:   context.localization.save,
                   width: AppDimensions.width80,
                   height: AppDimensions.height40,
                   color: AppColors.black05,

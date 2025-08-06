@@ -256,4 +256,121 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maleRingNumber => 'رقم حلفة الأب';
+
+  @override
+  String get deleteConfirmation => 'هل أنت متأكد من حذف هذا المنتج؟';
+
+  @override
+  String get joinBirdsFlock => 'انضم إلى سرب الطيور';
+
+  @override
+  String get startAdventure => 'ابدأ مغامرتك الآن وأنشئ حسابك لتطير في عالم مليء بالإثارة!';
+
+  @override
+  String get editAccount => 'تعديل الحساب';
+
+  @override
+  String get editPassword => 'تعديل كلمة المرور';
+
+  @override
+  String get appPolicy => 'سياسة التطبيق';
+
+  @override
+  String get aboutApp => 'عن التطبيق';
+
+  @override
+  String get contactUs => 'تواصل معنا';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get logoutConfirmation => 'هل أنت متأكد من تسجيل الخروج؟';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get fullName => 'الاسم والكنية';
+
+  @override
+  String get email => 'الإيميل';
+
+  @override
+  String get accountUpdate => 'تحديث الحساب';
+
+  @override
+  String get appAbout => 'حول التطبيق';
+
+  @override
+  String get contactInfo => 'معلومات التواصل';
+
+  @override
+  String get consultationService => 'الخدمة الاستشارية:';
+
+  @override
+  String get technicalService => 'الخدمة التقنية:';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف:';
+
+  @override
+  String get sendDirectMessage => 'إرسال رسالة مباشرة';
+
+  @override
+  String get writeYourMessage => 'اكتب رسالتك هنا';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get appContact => 'اتصل بنا';
+
+  @override
+  String get appPrivacy => 'الخصوصية';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟ لا مشكلة!';
+
+  @override
+  String get recoverySteps => 'ابدأ خطوات الاسترداد الآن وانطلق مجددًا في تجربتك المذهلة!';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get welcomeToBirdsApp => 'مرحبًا بك في تطبيق الطيور';
+
+  @override
+  String get loginJourney => 'انطلق معنا في رحلة ممتعة وسجّل دخولك الآن لتجربة فريدة!';
+
+  @override
+  String get dontHaveAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get splash => 'شاشة البداية';
+
+  @override
+  String get name => 'الأسم';
 }

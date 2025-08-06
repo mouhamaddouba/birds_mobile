@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -50,7 +51,7 @@ class ForgetPasswordFieldsView extends HookConsumerWidget {
         textController: phoneNumberOrEmailTextEditingController,
         text: phoneNumberOrEmail,
         prefixIconData: MdiIcons.account,
-        hintText: 'الإيميل'.hardcoded,
+        hintText: context.localization.email,
       ),
       isRequired: true,
     );

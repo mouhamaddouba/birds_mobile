@@ -31,7 +31,7 @@ class RegisterSubmitView extends ConsumerWidget {
     }
 
     return AppButtonWidget(
-      text: 'إنشاء حساب'.hardcoded,
+      text:   context.localization.createAccount,
       isGradient: false,
       radius: AppDimensions.radius12,
       onPressed: () {

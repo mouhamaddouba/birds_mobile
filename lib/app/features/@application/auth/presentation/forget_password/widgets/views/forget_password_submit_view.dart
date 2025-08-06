@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/routing/forget_password_routing.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class ForgetPasswordSubmitView extends ConsumerWidget {
     }
 
     return AppButtonWidget(
-      text: 'إعادة تعيين كلمة المرور'.hardcoded,
+      text:   context.localization.resetPassword,
       isGradient: false,
       radius: AppDimensions.radius12,
       onPressed: () {

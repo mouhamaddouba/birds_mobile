@@ -61,7 +61,7 @@ class LoginContent extends ConsumerWidget {
                 // Info 01
                 Center(
                   child: AppTextWidget(
-                    'مرحبًا بك في تطبيق الطيور'.hardcoded,
+                    context.localization.welcomeToBirdsApp,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize24,
                     fontWeight: FontWeight.w700,
@@ -77,7 +77,7 @@ class LoginContent extends ConsumerWidget {
                 // Info 02
                 Center(
                   child: AppTextWidget(
-                    'انطلق معنا في رحلة ممتعة وسجّل دخولك الآن لتجربة فريدة!'.hardcoded,
+                    context.localization.loginJourney,
                     textColor: context.theme.colorScheme.onPrimary,
                     fontSize: AppDimensions.fontSize16,
                     fontWeight: FontWeight.w500,
@@ -110,7 +110,7 @@ class LoginContent extends ConsumerWidget {
 
                 Center(
                   child: AppTextWidget(
-                    'هل نسيت كلمة المرور'.hardcoded,
+                    context.localization.forgotPassword,
                     isUnderlineShown: true,
                     onTap: () {
                       context.loginToForgetPassword();
@@ -131,7 +131,7 @@ class LoginContent extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AppTextWidget(
-                      'ليس لديك حساب ؟'.hardcoded,
+                      context.localization.dontHaveAccount,
                       textColor: context.theme.colorScheme.onPrimary,
                       fontSize: AppDimensions.fontSize16,
                       fontWeight: FontWeight.w500,
@@ -140,7 +140,7 @@ class LoginContent extends ConsumerWidget {
                       AppDimensions.marginOrPadding16,
                     ),
                     AppTextWidget(
-                      'إنشاء حساب'.hardcoded,
+                      context.localization.createAccount,
                       isUnderlineShown: true,
                       onTap: () {
                         context.loginToRegister();

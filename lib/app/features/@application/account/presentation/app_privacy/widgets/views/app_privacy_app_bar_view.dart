@@ -34,7 +34,7 @@ class AppPrivacyAppBarView extends ConsumerWidget {
 
         Expanded(
           child: AppTextWidget(
-            'AppPrivacy'.hardcoded,
+            context.localization.appPrivacy,
             textAlign: TextAlign.start,
             fontSize: context.theme.textTheme.headlineSmall!.fontSize!,
             textColor: context.theme.textTheme.headlineSmall!.color,

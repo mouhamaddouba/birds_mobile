@@ -144,7 +144,7 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Change image
                 AppButtonWidget(
-                  text: 'تغير الصورة'.hardcoded,
+                  text: context.localization.changePhoto,
                   textColor: AppColors.black06,
                   width: AppDimensions.width100,
                   height: AppDimensions.height36,
@@ -176,11 +176,11 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Nickname
                 AppLabelValueWidget(
-                  label: 'الاسم والكنية'.hardcoded,
+                  label: context.localization.fullName,
                   valueWidget: AppTextFieldWidget(
                     textController: nameTextEditingController,
                     textAlign: TextAlign.start,
-                    hintText: 'الاسم والكنية'.hardcoded,
+                    hintText: context.localization.fullName,
                   ),
                   isRequired: true,
                 ),
@@ -192,12 +192,12 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Email
                 AppLabelValueWidget(
-                  label: 'الإيميل'.hardcoded,
+                  label:context.localization.email,
                   valueWidget: AppTextFieldWidget(
                     text: userData?.email ?? '',
                     isEnabled: false,
                     textAlign: TextAlign.start,
-                    hintText: 'الإيميل'.hardcoded,
+                    hintText: context.localization.email,
                   ),
                   isRequired: true,
                 ),
@@ -209,7 +209,7 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Submit
                 AppButtonWidget(
-                  text: 'حفظ'.hardcoded,
+                  text:context.localization.save,
                   width: AppDimensions.width80,
                   height: AppDimensions.height40,
                   color: AppColors.black05,
