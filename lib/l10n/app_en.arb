@@ -122,8 +122,6 @@
   "login": "Login",
   "dashboard": "Dashboard",
   "splash": "Splash",
-  "name": "Name"
-
-
-
+  "name": "Name",
+  "theColors": "The colors"
 }

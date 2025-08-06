@@ -826,6 +826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
+
+  /// No description provided for @theColors.
+  ///
+  /// In en, this message translates to:
+  /// **'The colors'**
+  String get theColors;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
