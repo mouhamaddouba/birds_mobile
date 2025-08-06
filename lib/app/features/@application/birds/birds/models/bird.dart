@@ -22,7 +22,7 @@ class Bird {
 
   final List<Marking> markings;
   final Image? primaryImage;
-  final ColorModel color;
+  final ColorModel? color;
   final List<Image> images;
 
   final Bird? sire;
@@ -106,7 +106,7 @@ class Bird {
       'deleted_at': deletedAt,
       'markings': markings.map((e) => e.toJson()).toList(),
       'primary_image': primaryImage?.toJson(),
-      'color': color.toJson(),
+      'color': color?.toJson(),
       'images': images.map((e) => e.toJson()).toList(),
       'sire': sire?.toJson(),
       'dam': dam?.toJson(),
@@ -181,7 +181,7 @@ class Bird {
         createdAt: DateTime.now().toIso8601String(),
         updatedAt: DateTime.now().toIso8601String(),
         markings: [],
-        color: ColorModel.defaultObj(),
+        color: null,
         sire: null,
         dam: null,
         remarks: null,

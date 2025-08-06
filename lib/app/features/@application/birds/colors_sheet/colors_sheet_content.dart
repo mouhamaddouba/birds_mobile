@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
+import 'package:bird_matching_app/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_search_field_view.dart';
 import 'package:bird_matching_app/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_submit_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -27,12 +28,12 @@ class ColorsSheetContent extends StatelessWidget {
           child: Column(
             children: [
               // Search
-              // ColorsSheetSearchFieldView(),
-              //
+              ColorsSheetSearchFieldView(),
+
               // Space
-              // Gap(
-              //   AppDimensions.marginOrPadding16,
-              // ),
+              Gap(
+                AppDimensions.marginOrPadding16,
+              ),
 
               // Colors
               Consumer(
@@ -61,16 +62,16 @@ class ColorsSheetContent extends StatelessWidget {
                     );
                   }
 
-                  final viewModels = ref.watch(
+                  final searchViewModels = ref.watch(
                     colorsSheetControllerProvider.select(
-                      (value) => value.viewModels,
+                      (value) => value.searchViewModels,
                     ),
                   );
 
                   return Expanded(
                     child: Column(
                       children: [
-                        if (viewModels.isEmpty)
+                        if (searchViewModels.isEmpty)
                           AppNoDataFoundWidget(
                             onRefresh: () {
                               final controller = ref.read(
@@ -95,7 +96,7 @@ class ColorsSheetContent extends StatelessWidget {
                           ),
 
                         // List view
-                        if (viewModels.isNotEmpty)
+                        if (searchViewModels.isNotEmpty)
                           Expanded(
                             child: ColorsSheetListView().addMargin(
                               bottom: AppDimensions.marginOrPadding16,

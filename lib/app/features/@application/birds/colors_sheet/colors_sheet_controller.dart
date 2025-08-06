@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../core/network/api_caller_provider.dart';
 import '../../../../core/network_response/network_response.dart';
 import '../../../../core/values/constants/app_urls.dart';
@@ -142,15 +143,18 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
       return;
     }
 
-    state = state.copyWith(
-      search: '',
-    );
-
     controller.clear();
 
-    getAllColors(
-      onFailure: onFailure,
+    state = state.copyWith(
+      search: '',
+      searchViewModels: [
+        ...state.viewModels,
+      ],
     );
+
+    // getAllColors(
+    //   onFailure: onFailure,
+    // );
   }
 
   void closeSearch({
@@ -166,11 +170,14 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
         nextPage: -1,
       ),
       isPaging: false,
+      // searchViewModels: [
+      //   ...state.viewModels,
+      // ],
     );
 
-    getAllColors(
-      onFailure: onFailure,
-    );
+    // getAllColors(
+    //   onFailure: onFailure,
+    // );
   }
 
   void updateState({
@@ -239,6 +246,9 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
           viewModels: [
             ...viewModels,
           ],
+          searchViewModels: [
+            ...viewModels,
+          ],
         );
       },
       onError: (
@@ -279,7 +289,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
     final Set<int> updatedSelectedIds = Set<int>.from(
       state.selectedIds,
     );
-    final List<ColorViewModel> updatedViewModels = state.viewModels.map(
+    final List<ColorViewModel> updatedViewModels = state.searchViewModels.map(
       (
         item,
       ) {
@@ -321,8 +331,44 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
     state = state.copyWith(
       selectedIds: updatedSelectedIds.toList(),
       viewModels: updatedViewModels,
+      searchViewModels: updatedViewModels,
       selectedViewModels: updatedSelectedViewModels,
       isSelectionModeEnabled: updatedSelectedIds.isNotEmpty,
+    );
+  }
+
+  void searchViewModel({
+    required String? search,
+  }) {
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
+
+    final locale = localeKey.split('_').first;
+
+    var searchViewModel = [
+      ...state.searchViewModels,
+    ];
+
+    if (search == null || search == '') {
+      searchViewModel = [
+        ...state.viewModels,
+      ];
+    }
+
+    searchViewModel = state.viewModels.where(
+      (item) {
+        return item.data.name[locale]!.toLowerCase().contains(
+              search!.toLowerCase(),
+            );
+      },
+    ).toList();
+
+    state = state.copyWith(
+      searchViewModels: [
+        ...searchViewModel,
+      ],
     );
   }
 

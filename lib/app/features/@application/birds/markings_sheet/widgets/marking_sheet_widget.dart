@@ -74,16 +74,20 @@ class MarkingSheetWidget extends ConsumerWidget {
         final controller = ref.read(
           markingsSheetControllerProvider.notifier,
         );
+
         controller.selectCategory(
           viewModel: viewModel,
         );
       },
       child: AppTextWidget(
+
         marking.name[locale] ?? AppConstants.dashToken,
         textColor: AppColors.black07,
         fontSize: AppDimensions.fontSize18,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w500,
         maxLines: 1,
+        isChip: true,
+        withBackground: true,
       ),
     );
   }

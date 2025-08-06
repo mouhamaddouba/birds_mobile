@@ -39,19 +39,11 @@ class ColorsSheetSearchFieldView extends HookConsumerWidget {
       onFieldSubmitted: (String text) {
         ref
             .read(
-          colorsSheetControllerProvider.notifier,
-        )
-            .search(
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
+              colorsSheetControllerProvider.notifier,
+            )
+            .searchViewModel(
+              search: text,
             );
-          },
-        );
       },
       prefixIconData: Icons.search,
       suffixIconData: searchText == null || searchText.isEmpty == true ? null : Icons.clear,

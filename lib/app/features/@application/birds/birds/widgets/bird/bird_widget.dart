@@ -174,7 +174,7 @@ class BirdWidget extends HookConsumerWidget {
                           isSpaceBetween: false,
                           valueWidget: Expanded(
                             child: AppTextWidget(
-                              bird.color.name[locale].toString(),
+                              bird.color?.name[locale].toString()??'',
                               textColor: AppColors.black03,
                               fontSize: AppDimensions.fontSize14,
                               fontWeight: FontWeight.w700,

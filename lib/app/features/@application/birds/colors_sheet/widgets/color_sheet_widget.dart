@@ -20,15 +20,9 @@ class ColorSheetWidget extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isSelectionModeEnabled = ref.watch(
+    final searchViewModels = ref.watch(
       colorsSheetControllerProvider.select(
-        (value) => value.isSelectionModeEnabled,
-      ),
-    );
-
-    final viewModels = ref.watch(
-      colorsSheetControllerProvider.select(
-        (value) => value.viewModels,
+        (value) => value.searchViewModels,
       ),
     );
 
@@ -36,7 +30,7 @@ class ColorSheetWidget extends ConsumerWidget {
       colorsSheetColorIndexProvider,
     );
 
-    final viewModel = viewModels[index];
+    final viewModel = searchViewModels[index];
 
     final color = viewModel.data;
     final isSelected = viewModel.isSelected;
@@ -69,11 +63,10 @@ class ColorSheetWidget extends ConsumerWidget {
         color.name[locale] ?? AppConstants.dashToken,
         textColor: AppColors.black07,
         fontSize: AppDimensions.fontSize18,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w500,
         maxLines: 1,
         isChip: true,
         withBackground: true,
-
       ),
     );
   }

@@ -46,7 +46,6 @@ class ColorsSheetListView extends HookConsumerWidget {
         final controller = ref.read(
           colorsSheetControllerProvider.notifier,
         );
-
         controller.refresh(
           onFailure: (
             String message,
@@ -68,13 +67,13 @@ class ColorsSheetListView extends HookConsumerWidget {
           WidgetRef ref,
           Widget? child,
         ) {
-          final viewModels = ref.watch(
+          final searchViewModels = ref.watch(
             colorsSheetControllerProvider.select(
-              (value) => value.viewModels,
+              (value) => value.searchViewModels,
             ),
           );
 
-          if (viewModels.isEmpty) {
+          if (searchViewModels.isEmpty) {
             AppNoDataFoundWidget(
               onRefresh: () {
                 final controller = ref.read(
@@ -115,13 +114,13 @@ class ColorsSheetListView extends HookConsumerWidget {
             scrollDirection: Axis.vertical,
             shrinkWrap: true,
             controller: scrollController,
-            itemCount: viewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
+            itemCount: searchViewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
             physics: const AlwaysScrollableScrollPhysics(),
             itemBuilder: (
               BuildContext context,
               int index,
             ) {
-              if (isPaging && index == viewModels.length) {
+              if (isPaging && index == searchViewModels.length) {
                 return const Center(
                   child: Padding(
                     padding: EdgeInsetsDirectional.only(
@@ -132,7 +131,7 @@ class ColorsSheetListView extends HookConsumerWidget {
                 );
               }
 
-              if (paging.nextPage == -1 && index == viewModels.length) {
+              if (paging.nextPage == -1 && index == searchViewModels.length) {
                 return Center(
                   child: AppTextWidget(
                     context.localization.noMoreData,

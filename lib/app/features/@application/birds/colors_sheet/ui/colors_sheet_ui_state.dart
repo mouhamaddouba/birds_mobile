@@ -17,6 +17,7 @@ class ColorsSheetUiState {
   final bool isSingleSelectionMode;
   final List<int> selectedIds;
   final List<ColorModel> colors;
+  final List<ColorViewModel> searchViewModels;
 
   const ColorsSheetUiState({
     required this.isLoading,
@@ -29,6 +30,7 @@ class ColorsSheetUiState {
     required this.isSingleSelectionMode,
     required this.selectedIds,
     required this.colors,
+    required this.searchViewModels,
   });
 
   static ColorsSheetUiState defaultObj() => ColorsSheetUiState(
@@ -44,6 +46,7 @@ class ColorsSheetUiState {
         isSingleSelectionMode: false,
         selectedIds: [],
         colors: [],
+        searchViewModels: [],
       );
 
   ColorsSheetUiState copyWith({
@@ -57,6 +60,7 @@ class ColorsSheetUiState {
     bool? isSingleSelectionMode,
     List<int>? selectedIds,
     List<ColorModel>? colors,
+    List<ColorViewModel>? searchViewModels,
   }) =>
       ColorsSheetUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -69,5 +73,6 @@ class ColorsSheetUiState {
         isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
         selectedIds: selectedIds ?? this.selectedIds,
         colors: colors ?? this.colors,
+        searchViewModels: searchViewModels ?? this.searchViewModels,
       );
 }

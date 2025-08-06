@@ -56,12 +56,14 @@ class ChooseColorsWidget extends HookConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
+
     return AppTextWidget(
       colorsState.value
               ?.map(
                 (e) => e.name[locale],
               )
               .toList()
+
               .join(' , ') ??
           '',
       textColor: isEnabled ? null : context.disabledColor,

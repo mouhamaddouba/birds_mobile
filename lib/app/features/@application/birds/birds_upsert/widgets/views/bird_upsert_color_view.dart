@@ -37,9 +37,11 @@ class BirdUpsertColorView extends HookConsumerWidget {
       valueWidget: ChooseColorsWidget(
         isSingleSelectionMode: true,
         isEnabled: isEditingMode,
-        colors: [
-          bird.color,
-        ],
+        colors: bird.color == null
+            ? null
+            : [
+                bird.color ?? ColorModel.defaultObj(),
+              ],
         onChanged: (
           colors,
         ) {
