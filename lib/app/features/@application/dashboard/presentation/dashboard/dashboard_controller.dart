@@ -72,9 +72,9 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
       isEmployee: isEmployee,
     );
 
-    getAllColors(
-      onFailure: onFailure,
-    );
+    // getAllColors(
+    //   onFailure: onFailure,
+    // );
     getAllMarking(
       onFailure: onFailure,
     );
@@ -83,68 +83,68 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
     // );
   }
 
-  Future<void> getAllColors({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) async {
-    state = state.copyWith(
-      isLoading: true,
-    );
-
-    final apiCaller = ref.read(
-      apiCallerProvider,
-    );
-    await apiCaller.get(
-      url: AppUrls.colors,
-      token: await ref
-          .read(
-            authServiceProvider,
-          )
-          .token,
-      data: {},
-      onSuccess: (
-        dynamic data,
-      ) async {
-        final networkResponse = NetworkResponse.fromJson<ColorModel>(
-          data,
-          ColorModel.fromJson,
-        );
-
-        if (!networkResponse.isSuccess) {
-          state = state.copyWith(
-            isLoading: false,
-          );
-
-          onFailure(
-            networkResponse.message,
-            DialogTypeEnum.error,
-          );
-
-          return;
-        }
-
-        state = state.copyWith(
-          isLoading: false,
-          colors: networkResponse.dataList!,
-        );
-      },
-      onError: (
-        key,
-        errorMessage,
-      ) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
-        onFailure(
-          errorMessage,
-          DialogTypeEnum.error,
-        );
-      },
-    );
-  }
+  // Future<void> getAllColors({
+  //   required Future<void> Function(
+  //     String message,
+  //     DialogTypeEnum dialogTypeEnum,
+  //   ) onFailure,
+  // }) async {
+  //   state = state.copyWith(
+  //     isLoading: true,
+  //   );
+  //
+  //   final apiCaller = ref.read(
+  //     apiCallerProvider,
+  //   );
+  //   await apiCaller.get(
+  //     url: AppUrls.colors,
+  //     token: await ref
+  //         .read(
+  //           authServiceProvider,
+  //         )
+  //         .token,
+  //     data: {},
+  //     onSuccess: (
+  //       dynamic data,
+  //     ) async {
+  //       final networkResponse = NetworkResponse.fromJson<ColorModel>(
+  //         data,
+  //         ColorModel.fromJson,
+  //       );
+  //
+  //       if (!networkResponse.isSuccess) {
+  //         state = state.copyWith(
+  //           isLoading: false,
+  //         );
+  //
+  //         onFailure(
+  //           networkResponse.message,
+  //           DialogTypeEnum.error,
+  //         );
+  //
+  //         return;
+  //       }
+  //
+  //       state = state.copyWith(
+  //         isLoading: false,
+  //         colors: networkResponse.dataList!,
+  //       );
+  //     },
+  //     onError: (
+  //       key,
+  //       errorMessage,
+  //     ) async {
+  //       state = state.copyWith(
+  //         isLoading: false,
+  //       );
+  //
+  //       onFailure(
+  //         errorMessage,
+  //         DialogTypeEnum.error,
+  //       );
+  //     },
+  //   );
+  // }
 
   Future<void> getAllMarking({
     required Future<void> Function(

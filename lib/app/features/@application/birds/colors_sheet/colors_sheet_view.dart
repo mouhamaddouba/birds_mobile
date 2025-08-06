@@ -11,16 +11,12 @@ import 'widgets/view/colors_sheet_header_view.dart';
 
 class ColorsSheetView extends ConsumerStatefulWidget {
   final String? title;
-  final String? sex;
-  final bool? isTester;
   final List<int> selectedIds;
   final bool isSingleSelectionMode;
 
   const ColorsSheetView({
     super.key,
     this.title,
-    this.sex,
-    this.isTester,
     required this.selectedIds,
     this.isSingleSelectionMode = false,
   });
@@ -52,8 +48,6 @@ class _ColorsSheetViewState extends ConsumerState<ColorsSheetView> {
           colorsSheetControllerProvider.notifier,
         );
         controller.afterViewReady(
-          sex: widget.sex,
-          isTester: widget.isTester,
           selectedIds: widget.selectedIds,
           isSingleSelectionMode: widget.isSingleSelectionMode,
           onFailure: (

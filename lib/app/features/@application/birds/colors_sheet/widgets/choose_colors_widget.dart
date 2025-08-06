@@ -7,13 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../dashboard/presentation/dashboard/models/color/color_model.dart';
 import '../colors_sheet_view.dart';
 
 class ChooseColorsWidget extends HookConsumerWidget {
   final String? title;
-  final String? sex;
-  final String? departmentsCodes;
   final bool isSingleSelectionMode;
   final List<ColorModel>? colors;
   final void Function(
@@ -24,8 +23,6 @@ class ChooseColorsWidget extends HookConsumerWidget {
   const ChooseColorsWidget({
     super.key,
     this.title,
-    this.sex,
-    this.departmentsCodes,
     this.colors,
     this.isSingleSelectionMode = false,
     this.onChanged,
@@ -41,21 +38,28 @@ class ChooseColorsWidget extends HookConsumerWidget {
       colors,
     );
 
-    useEffect(
-      () {
-        colorsState.value = colors;
+    // useEffect(
+    //   () {
+    //     colorsState.value = colors;
+    //
+    //     return () {};
+    //   },
+    //   [
+    //     colors,
+    //   ],
+    // );
 
-        return () {};
-      },
-      [
-        colors,
-      ],
+    final appLocalization = ref.read(
+      appLocalizationProvider,
     );
+    final localeKey = appLocalization.getLocaleKey();
+
+    final locale = localeKey.split('_').first;
 
     return AppTextWidget(
       colorsState.value
               ?.map(
-                (e) => e.id,
+                (e) => e.name[locale],
               )
               .toList()
               .join(' , ') ??
@@ -84,7 +88,6 @@ class ChooseColorsWidget extends HookConsumerWidget {
           : () async {
               final result = await context.showAppModalBottomSheet(
                 widget: ColorsSheetView(
-                  sex: sex,
                   title: title,
                   selectedIds: colors
                           ?.map(

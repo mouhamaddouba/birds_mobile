@@ -55,8 +55,6 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
   ///region Events
 
   void afterViewReady({
-    required String? sex,
-    required bool? isTester,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -69,8 +67,6 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
         pageNumber: 1,
         nextPage: -1,
       ),
-      sex: sex,
-      isTester: isTester,
       selectedIds: selectedIds,
       isSingleSelectionMode: isSingleSelectionMode,
       isLoading: true,
@@ -185,9 +181,9 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
 
   Future<void> getAllColors({
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isLoading: true,
@@ -200,13 +196,13 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
       url: AppUrls.colors,
       token: await ref
           .read(
-        authServiceProvider,
-      )
+            authServiceProvider,
+          )
           .token,
       data: {},
       onSuccess: (
-          dynamic data,
-          ) async {
+        dynamic data,
+      ) async {
         final networkResponse = NetworkResponse.fromJson<ColorModel>(
           data,
           ColorModel.fromJson,
@@ -225,15 +221,30 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
           return;
         }
 
+        var viewModels = [];
+        viewModels.addAll(
+          networkResponse.dataList!.map(
+            (e) => ColorViewModel(
+              data: e,
+              isSelected: state.selectedIds.contains(
+                e.id,
+              ),
+            ),
+          ),
+        );
+
         state = state.copyWith(
           isLoading: false,
           colors: networkResponse.dataList!,
+          viewModels: [
+            ...viewModels,
+          ],
         );
       },
       onError: (
-          key,
-          errorMessage,
-          ) async {
+        key,
+        errorMessage,
+      ) async {
         state = state.copyWith(
           isLoading: false,
         );

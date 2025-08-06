@@ -10,7 +10,6 @@ import '../../../../global_widgets/app_default_dialog_widget.dart';
 import '../../../../global_widgets/app_no_data_found_widget.dart';
 import '../../../../global_widgets/app_progress_widget.dart';
 import 'widgets/view/colors_sheet_list_view.dart';
-import 'widgets/view/colors_sheet_search_field_view.dart';
 import 'providers/colors_sheet_controller_provider.dart';
 
 class ColorsSheetContent extends StatelessWidget {
@@ -28,12 +27,12 @@ class ColorsSheetContent extends StatelessWidget {
           child: Column(
             children: [
               // Search
-              ColorsSheetSearchFieldView(),
-
+              // ColorsSheetSearchFieldView(),
+              //
               // Space
-              Gap(
-                AppDimensions.marginOrPadding16,
-              ),
+              // Gap(
+              //   AppDimensions.marginOrPadding16,
+              // ),
 
               // Colors
               Consumer(

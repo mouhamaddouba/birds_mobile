@@ -8,14 +8,10 @@ import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
 import 'package:bird_matching_app/app/global_widgets/app_container_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 
-import '../../../../../../l10n/app_localization.dart';
 import '../../../../../../l10n/providers/app_localization_provider.dart';
-import '../../../../../core/storage/app_storage.dart';
-import '../../../../../core/storage/app_storage_provider.dart';
 import '../../../../../core/values/app_colors.dart';
 import '../../../../../core/values/constants/app_assets.dart';
 import '../../../../../core/values/constants/app_constants.dart';
-import '../../../../../global_widgets/app_default_dialog_widget.dart';
 import '../../../../../global_widgets/app_icon_widget.dart';
 import '../../../../../global_widgets/app_image_widget.dart';
 import '../../../../../global_widgets/app_label_value_widget.dart';

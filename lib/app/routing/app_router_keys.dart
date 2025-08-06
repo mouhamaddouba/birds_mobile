@@ -86,4 +86,5 @@ abstract class AppRouterKeys {
   static const selectIds = 'selectIds';
   static const isFoster = 'isFoster';
   static const colors = 'colors';
+  static const markings = 'markings';
 }

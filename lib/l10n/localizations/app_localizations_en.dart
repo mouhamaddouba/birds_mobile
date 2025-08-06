@@ -376,4 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get theColors => 'The colors';
+
+  @override
+  String get theMarkings => 'The markings';
 }

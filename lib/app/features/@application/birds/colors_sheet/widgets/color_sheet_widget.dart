@@ -1,3 +1,5 @@
+import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:bird_matching_app/app/global_widgets/app_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
@@ -34,10 +36,6 @@ class ColorSheetWidget extends ConsumerWidget {
       colorsSheetColorIndexProvider,
     );
 
-    final controller = ref.read(
-      colorsSheetControllerProvider.notifier,
-    );
-
     final viewModel = viewModels[index];
 
     final color = viewModel.data;
@@ -50,12 +48,33 @@ class ColorSheetWidget extends ConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
-    return AppTextWidget(
-      color.name[locale] ?? AppConstants.dashToken,
-      textColor: AppColors.black07,
-      fontSize: AppDimensions.fontSize18,
-      fontWeight: FontWeight.w700,
-      maxLines: 1,
+    return AppContainerWidget(
+      width: context.width,
+      border: !isSelected
+          ? null
+          : Border.all(
+              color: context.theme.colorScheme.primary,
+              width: AppDimensions.width01,
+            ),
+      padding: EdgeInsets.zero,
+      onTap: () async {
+        final controller = ref.read(
+          colorsSheetControllerProvider.notifier,
+        );
+        controller.selectCategory(
+          viewModel: viewModel,
+        );
+      },
+      child: AppTextWidget(
+        color.name[locale] ?? AppConstants.dashToken,
+        textColor: AppColors.black07,
+        fontSize: AppDimensions.fontSize18,
+        fontWeight: FontWeight.w700,
+        maxLines: 1,
+        isChip: true,
+        withBackground: true,
+
+      ),
     );
   }
 }

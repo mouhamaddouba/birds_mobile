@@ -83,7 +83,6 @@
   "cageNumber": "Cage number",
   "henRingNumber": "Hen ring number",
   "maleRingNumber": "Male ring number",
-
   "deleteConfirmation": "Are you sure you want to delete this product?",
   "joinBirdsFlock": "Join the birds flock",
   "startAdventure": "Start your adventure now and create your account to fly in an exciting world!",
@@ -123,5 +122,6 @@
   "dashboard": "Dashboard",
   "splash": "Splash",
   "name": "Name",
-  "theColors": "The colors"
+  "theColors": "The colors",
+  "theMarkings": "The markings"
 }

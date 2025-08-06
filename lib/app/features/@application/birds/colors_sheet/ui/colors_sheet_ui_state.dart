@@ -11,8 +11,6 @@ class ColorsSheetUiState {
   final bool isPaging;
   final Paging paging;
   final String? search;
-  final String? sex;
-  final bool? isTester;
   final List<ColorViewModel> viewModels;
   final List<ColorViewModel> selectedViewModels;
   final bool isSelectionModeEnabled;
@@ -25,8 +23,6 @@ class ColorsSheetUiState {
     required this.isPaging,
     required this.paging,
     required this.search,
-    required this.sex,
-    required this.isTester,
     required this.viewModels,
     required this.selectedViewModels,
     required this.isSelectionModeEnabled,
@@ -42,14 +38,12 @@ class ColorsSheetUiState {
           pageSize: 15,
         ),
         search: '',
-        sex: '',
-        isTester: null,
         viewModels: [],
         selectedViewModels: [],
         isSelectionModeEnabled: false,
         isSingleSelectionMode: false,
         selectedIds: [],
-    colors: [],
+        colors: [],
       );
 
   ColorsSheetUiState copyWith({
@@ -57,8 +51,6 @@ class ColorsSheetUiState {
     bool? isPaging,
     Paging? paging,
     String? search,
-    String? sex,
-    bool? isTester,
     List<ColorViewModel>? viewModels,
     List<ColorViewModel>? selectedViewModels,
     bool? isSelectionModeEnabled,
@@ -71,12 +63,10 @@ class ColorsSheetUiState {
         isPaging: isPaging ?? this.isPaging,
         paging: paging ?? this.paging,
         search: search ?? this.search,
-        sex: sex ?? this.sex,
-        isTester: isTester ?? this.isTester,
         viewModels: viewModels ?? this.viewModels,
         selectedViewModels: selectedViewModels ?? this.selectedViewModels,
         isSelectionModeEnabled: isSelectionModeEnabled ?? this.isSelectionModeEnabled,
-          isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
+        isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
         selectedIds: selectedIds ?? this.selectedIds,
         colors: colors ?? this.colors,
       );

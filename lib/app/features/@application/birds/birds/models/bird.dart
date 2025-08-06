@@ -1,3 +1,5 @@
+import '../../../dashboard/presentation/dashboard/models/color/color_model.dart';
+
 class Bird {
   final int id;
   final String birdId;
@@ -20,7 +22,7 @@ class Bird {
 
   final List<Marking> markings;
   final Image? primaryImage;
-  final Color color;
+  final ColorModel color;
   final List<Image> images;
 
   final Bird? sire;
@@ -73,14 +75,10 @@ class Bird {
       createdAt: json['created_at'] ?? DateTime.now().toIso8601String(),
       updatedAt: json['updated_at'] ?? DateTime.now().toIso8601String(),
       deletedAt: json['deleted_at'],
-
       markings: (json['markings'] as List?)?.map((e) => Marking.fromJson(e)).toList() ?? [],
-
       primaryImage: json['primary_image'] != null ? Image.fromJson(json['primary_image']) : null,
-
-      color: json['color'] != null ? Color.fromJson(json['color']) : Color.defaultObj,
+      color: json['color'] != null ? ColorModel.fromJson(json['color']) : ColorModel.defaultObj(),
       images: json['images'] != null ? (json['images'] as List).map((e) => Image.fromJson(e)).toList() : [],
-
       sire: json['sire'] != null ? Bird.fromJson(json['sire']) : null,
       dam: json['dam'] != null ? Bird.fromJson(json['dam']) : null,
     );
@@ -106,12 +104,10 @@ class Bird {
       'created_at': createdAt,
       'updated_at': updatedAt,
       'deleted_at': deletedAt,
-
       'markings': markings.map((e) => e.toJson()).toList(),
       'primary_image': primaryImage?.toJson(),
       'color': color.toJson(),
       'images': images.map((e) => e.toJson()).toList(),
-
       'sire': sire?.toJson(),
       'dam': dam?.toJson(),
     };
@@ -139,7 +135,7 @@ class Bird {
     String? deletedAt,
     List<Marking>? markings,
     Image? primaryImage,
-    Color? color,
+    ColorModel? color,
     List<Image>? images,
     Bird? sire,
     Bird? dam,
@@ -185,7 +181,7 @@ class Bird {
         createdAt: DateTime.now().toIso8601String(),
         updatedAt: DateTime.now().toIso8601String(),
         markings: [],
-        color: Color.defaultObj,
+        color: ColorModel.defaultObj(),
         sire: null,
         dam: null,
         remarks: null,
@@ -344,62 +340,62 @@ class Image {
       );
 }
 
-class Color {
-  final int id;
-  final Map<String, String> name;
-  final bool isActive;
-  final String createdAt;
-  final String updatedAt;
-
-  Color({
-    required this.id,
-    required this.name,
-    required this.isActive,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  factory Color.fromJson(Map<String, dynamic> json) {
-    return Color(
-      id: json['id'],
-      name: Map<String, String>.from(json['name']),
-      isActive: json['is_active'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name, // Map<String, String>
-      'is_active': isActive,
-      'created_at': createdAt,
-      'updated_at': updatedAt,
-    };
-  }
-
-  Color copyWith({
-    int? id,
-    Map<String, String>? name,
-    bool? isActive,
-    String? createdAt,
-    String? updatedAt,
-  }) {
-    return Color(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      isActive: isActive ?? this.isActive,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
-
-  static Color get defaultObj => Color(
-        id: 0,
-        name: {},
-        isActive: true,
-        createdAt: DateTime.now().toIso8601String(),
-        updatedAt: DateTime.now().toIso8601String(),
-      );
-}
+// class Color {
+//   final int id;
+//   final Map<String, String> name;
+//   final bool isActive;
+//   final String createdAt;
+//   final String updatedAt;
+//
+//   Color({
+//     required this.id,
+//     required this.name,
+//     required this.isActive,
+//     required this.createdAt,
+//     required this.updatedAt,
+//   });
+//
+//   factory Color.fromJson(Map<String, dynamic> json) {
+//     return Color(
+//       id: json['id'],
+//       name: Map<String, String>.from(json['name']),
+//       isActive: json['is_active'],
+//       createdAt: json['created_at'],
+//       updatedAt: json['updated_at'],
+//     );
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': id,
+//       'name': name, // Map<String, String>
+//       'is_active': isActive,
+//       'created_at': createdAt,
+//       'updated_at': updatedAt,
+//     };
+//   }
+//
+//   Color copyWith({
+//     int? id,
+//     Map<String, String>? name,
+//     bool? isActive,
+//     String? createdAt,
+//     String? updatedAt,
+//   }) {
+//     return Color(
+//       id: id ?? this.id,
+//       name: name ?? this.name,
+//       isActive: isActive ?? this.isActive,
+//       createdAt: createdAt ?? this.createdAt,
+//       updatedAt: updatedAt ?? this.updatedAt,
+//     );
+//   }
+//
+//   static Color get defaultObj => Color(
+//         id: 0,
+//         name: {},
+//         isActive: true,
+//         createdAt: DateTime.now().toIso8601String(),
+//         updatedAt: DateTime.now().toIso8601String(),
+//       );
+// }

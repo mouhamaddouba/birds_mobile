@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
+import 'package:bird_matching_app/app/features/@application/birds/markings_sheet/widgets/choose_markings_widget.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
 import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/widgets/marking_drop_down_widget.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
   ) {
     final isFoster = ref.watch(
       birdUpsertControllerProvider.select(
-            (value) => value.isFoster,
+        (value) => value.isFoster,
       ),
     );
 
@@ -29,37 +30,42 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
       return SizedBox.shrink();
     }
 
-    final marking = ref.watch(
+    final isEditingMode = ref.watch(
       birdUpsertControllerProvider.select(
-        (value) => value.marking,
+        (value) => value.isEditingMode,
       ),
     );
+
+    var bird = ref
+        .read(
+          birdUpsertControllerProvider,
+        )
+        .bird;
 
     return AppLabelValueWidget(
       label: context.localization.theTrademark,
       isRequired: true,
-      valueWidget: MarkingDropDownWidget(
-        marking: marking,
-        onChange: (
-          Marking? marking,
+      valueWidget: ChooseMarkingsWidget(
+        isEnabled: isEditingMode,
+        markings: bird.markings,
+        onChanged: (
+          markings,
         ) {
-          //   final state = ref.read(
-          //     birdUpsertControllerProvider,
-          //   );
-          //
-          //   final newState = state.copyWith(
-          //     marking: state.marking?.copyWith(
-          //       id: marking?.id,
-          //       name: marking?.name,
-          //     ),
-          //   );
-          //
-          //   final controller = ref.read(
-          //     birdUpsertControllerProvider.notifier,
-          //   );
-          //   controller.updateState(
-          //     newState: newState,
-          //   );
+          bird = ref
+              .read(
+                birdUpsertControllerProvider,
+              )
+              .bird;
+
+          final controller = ref.read(
+            birdUpsertControllerProvider.notifier,
+          );
+
+          controller.updateBird(
+            value: bird.copyWith(
+              markings: markings,
+            ),
+          );
         },
       ),
     ).addMargin(
