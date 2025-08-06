@@ -11,6 +11,7 @@ import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 
 import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../../../core/values/constants/enums/date_time_type_enum.dart';
@@ -39,16 +40,13 @@ class VaccineWidget extends ConsumerWidget {
       vaccinesIndexProvider,
     );
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
+
 
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';

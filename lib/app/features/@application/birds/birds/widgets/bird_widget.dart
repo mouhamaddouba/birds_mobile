@@ -21,6 +21,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../global_widgets/app_container_widget.dart';
 import '../../core/enum/health_status_enum.dart';
 import '../providers/birds_controller_provider.dart';
@@ -54,14 +55,10 @@ class BirdWidget extends HookConsumerWidget {
     final bird = viewModel.bird;
     final imageIsNull = bird.primaryImage == null;
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
 

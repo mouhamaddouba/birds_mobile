@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
 
 class ColorDropDownWidget extends HookConsumerWidget {
@@ -57,14 +58,10 @@ class ColorDropDownWidget extends HookConsumerWidget {
       ),
     );
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
 

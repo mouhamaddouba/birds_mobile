@@ -32,42 +32,30 @@ class CategoriesListView extends ConsumerWidget {
           ),
         );
 
-        return Row(
-          children: [
-            // Space
-            const Gap(
-              AppDimensions.marginOrPadding16,
-            ),
-
-            // List
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Wrap(
-                alignment: WrapAlignment.start,
-                spacing: AppDimensions.marginOrPadding10,
-                children: categoriesViewModels!.mapIndexed(
-                  (
-                    int index,
-                      CategoryViewModel category,
-                  ) {
-                    return ProviderScope(
-                      overrides: [
-                        articlesTypeTopicIndexProvider.overrideWithValue(
-                          index,
-                        ),
-                      ],
-                      child: const CategoryWidget(),
-                    );
-                  },
-                ).toList(),
-              ),
-            ),
-
-            // Space
-            const Gap(
-              AppDimensions.marginOrPadding16,
-            ),
-          ],
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: AppDimensions.marginOrPadding16,
+          ),
+          child: Wrap(
+            alignment: WrapAlignment.start,
+            spacing: AppDimensions.marginOrPadding10,
+            children: categoriesViewModels!.mapIndexed(
+              (
+                int index,
+                CategoryViewModel category,
+              ) {
+                return ProviderScope(
+                  overrides: [
+                    articlesTypeTopicIndexProvider.overrideWithValue(
+                      index,
+                    ),
+                  ],
+                  child: const CategoryWidget(),
+                );
+              },
+            ).toList(),
+          ),
         );
       },
     );

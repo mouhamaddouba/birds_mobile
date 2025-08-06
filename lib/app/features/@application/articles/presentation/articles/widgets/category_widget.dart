@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
 import '../providers/articles_controller_provider.dart';
@@ -44,14 +45,10 @@ class CategoryWidget extends ConsumerWidget {
 
     final viewModel = categoriesViewModels?[index];
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
 

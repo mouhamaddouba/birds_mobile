@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../../core/storage/app_storage.dart';
 import '../../../../../../../core/storage/app_storage_provider.dart';
 import '../../providers/article_details_controller_provider.dart';
@@ -34,16 +35,13 @@ class ArticleDetailsInfoView extends ConsumerWidget {
       isRtlProvider,
     );
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
+
 
     return SizedBox(
       width: context.width,

@@ -11,6 +11,7 @@ import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../birds/birds/models/bird.dart';
@@ -57,14 +58,10 @@ class MarkingDropDownWidget extends HookConsumerWidget {
       ),
     );
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
 

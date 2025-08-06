@@ -11,6 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
+
 class BirdsAppBarView extends ConsumerWidget {
   const BirdsAppBarView({
     super.key,
@@ -48,6 +51,7 @@ class BirdsAppBarView extends ConsumerWidget {
               textColor: context.theme.colorScheme.primary,
               fontSize: AppDimensions.fontSize18,
               fontWeight: FontWeight.w700,
+              onTap: () {},
             ),
           ],
         ),

@@ -10,6 +10,7 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
 import '../../../../../../../l10n/app_localization.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../../../global_widgets/app_text_widget.dart';
@@ -38,14 +39,10 @@ class DiseaseWidget extends ConsumerWidget {
       diseasesIndexProvider,
     );
 
-    final localeKey = ref
-        .read(
-          appStorageProvider,
-        )
-        .read(
-          key: AppStorageKeys.localeKey,
-          defaultValue: AppLocalization.arabicLocale,
-        );
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
 
