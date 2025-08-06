@@ -53,7 +53,7 @@ class _AppPrivacyPageState extends ConsumerState<AppPrivacyPage> {
   ) {
     return AppBasePage(
       appBar: AppProfileAppBarWidget(
-        titleAppBar: 'سياسة التطبيق',
+        titleAppBar:context.localization.appPrivacy,
       ),
       content: AppPrivacyContent(),
     );

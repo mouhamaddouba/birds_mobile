@@ -65,7 +65,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       },
       child: AppBasePage(
         appBar: AppProfileAppBarWidget(
-          titleAppBar: 'الحساب',
+          titleAppBar: context.localization.account,
         ),
         content: AccountContent(),
       ),

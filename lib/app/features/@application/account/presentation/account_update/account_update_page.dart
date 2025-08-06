@@ -53,7 +53,7 @@ class _AccountUpdatePageState extends ConsumerState<AccountUpdatePage> {
   ) {
     return AppBasePage(
       appBar: AppProfileAppBarWidget(
-        titleAppBar: 'تعديل الحساب',
+        titleAppBar: context.localization.editAccount,
       ),
       content: AccountUpdateContent(),
     );

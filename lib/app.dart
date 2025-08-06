@@ -13,6 +13,7 @@ import 'app/core/themes/providers/is_dark_mode_provider.dart';
 import 'app/global_widgets/app_blocking_loading_widget.dart';
 import 'app/routing/app_router_provider.dart';
 import 'l10n/localizations/app_localizations.dart';
+import 'l10n/providers/locale_provider.dart';
 
 class App extends ConsumerWidget {
   const App({
@@ -20,10 +21,8 @@ class App extends ConsumerWidget {
   });
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context,
+      WidgetRef ref,) {
     RiverpodUtils.setRef(
       ref: ref,
     );
@@ -44,6 +43,11 @@ class App extends ConsumerWidget {
       appThemesProvider,
     );
 
+    final locale = ref.watch(
+      localeProvider,
+    );
+
+
     final isDarkMode = ref.watch(
       isDarkModeProvider,
     );
@@ -61,10 +65,8 @@ class App extends ConsumerWidget {
       routerConfig: goRouter,
 
       // Builder
-      builder: (
-        BuildContext context,
-        Widget? child,
-      ) {
+      builder: (BuildContext context,
+          Widget? child,) {
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: appThemes.systemUiOverlayStyle(
             isDarkMode: isDarkMode,
@@ -84,14 +86,10 @@ class App extends ConsumerWidget {
       // Locale
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: Locale(
-        'ar',
-      ),
+      locale: locale,
 
       // Title
-      onGenerateTitle: (
-        BuildContext context,
-      ) {
+      onGenerateTitle: (BuildContext context,) {
         return EnvUiConfigs.appName;
       },
     );

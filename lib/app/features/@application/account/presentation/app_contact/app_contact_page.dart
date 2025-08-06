@@ -53,7 +53,7 @@ class _AppContactPageState extends ConsumerState<AppContactPage> {
   ) {
     return AppBasePage(
       appBar: AppProfileAppBarWidget(
-        titleAppBar: 'تواصل معنا',
+        titleAppBar: context.localization.contactUs,
       ),
       content: AppContactContent(),
     );

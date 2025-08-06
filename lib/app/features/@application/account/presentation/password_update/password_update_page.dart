@@ -49,7 +49,7 @@ class _PasswordUpdatePageState extends ConsumerState<PasswordUpdatePage> {
   ) {
     return AppBasePage(
       appBar: AppProfileAppBarWidget(
-        titleAppBar: 'تعديل كلمة المرور',
+        titleAppBar: context.localization.editPassword,
       ),
       content: PasswordUpdateContent(),
     );

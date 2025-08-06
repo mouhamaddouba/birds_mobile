@@ -53,7 +53,7 @@ class _AppAboutPageState extends ConsumerState<AppAboutPage> {
   ) {
     return AppBasePage(
       appBar: AppProfileAppBarWidget(
-        titleAppBar: 'عن التطبيق',
+        titleAppBar: context.localization.appAbout,
       ),
       content: AppAboutContent(),
     );
