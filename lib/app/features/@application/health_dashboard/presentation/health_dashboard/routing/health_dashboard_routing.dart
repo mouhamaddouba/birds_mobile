@@ -24,6 +24,9 @@ extension HealthDashboardRouting on BuildContext {
   Future<dynamic> healthDashboardToVaccines() async {
     return pushNamed(
       AppRouterEnum.vaccines.name,
+      extra: {
+        AppRouterKeys.bird: null,
+      },
     );
   }
 
@@ -43,6 +46,9 @@ extension HealthDashboardRouting on BuildContext {
   Future<dynamic> healthDashboardToPreventions() async {
     return pushNamed(
       AppRouterEnum.preventions.name,
+      extra: {
+        AppRouterKeys.bird: null,
+      },
     );
   }
 
@@ -62,6 +68,9 @@ extension HealthDashboardRouting on BuildContext {
   Future<dynamic> healthDashboardToDiseases() async {
     return pushNamed(
       AppRouterEnum.diseases.name,
+      extra: {
+        AppRouterKeys.bird: null,
+      },
     );
   }
 }

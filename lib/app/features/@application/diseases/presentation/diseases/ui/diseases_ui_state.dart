@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../../../../../core/network_response/network_response.dart';
+import '../../../../birds/birds/models/bird.dart';
 import '../view_models/disease_view_model.dart';
 
 class DiseasesUiState {
@@ -12,6 +13,7 @@ class DiseasesUiState {
   final String search;
   final ScrollController scrollController;
   final int? birdIdFilter;
+  final Bird? bird;
 
   DiseasesUiState({
     required this.isLoading,
@@ -22,6 +24,7 @@ class DiseasesUiState {
     required this.search,
     required this.scrollController,
     required this.birdIdFilter,
+    required this.bird,
   });
 
   DiseasesUiState.defaultObj()
@@ -35,7 +38,8 @@ class DiseasesUiState {
           ),
           search: '',
           scrollController: ScrollController(),
-    birdIdFilter: null,
+          birdIdFilter: null,
+          bird: null,
         );
 
   DiseasesUiState copyWith({
@@ -49,6 +53,7 @@ class DiseasesUiState {
     ScrollController? scrollController,
     int? birdIdFilter,
     bool clearBirdIdFilter = false,
+    Bird? bird,
   }) =>
       DiseasesUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -59,5 +64,6 @@ class DiseasesUiState {
         search: search ?? this.search,
         scrollController: scrollController ?? this.scrollController,
         birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
+        bird: bird ?? this.bird,
       );
 }

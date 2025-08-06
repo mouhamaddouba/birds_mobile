@@ -3,6 +3,8 @@ import 'package:bird_matching_app/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../models/bird.dart';
+
 extension BirdsRouting on BuildContext {
   Future<dynamic> birdsToUpsertBird({
     required int? id,
@@ -13,6 +15,39 @@ extension BirdsRouting on BuildContext {
       extra: {
         AppRouterKeys.id: id,
         AppRouterKeys.isFoster: isFoster,
+      },
+    );
+  }
+
+  Future<dynamic> birdsToVaccines({
+    required Bird? bird,
+  }) async {
+    return pushNamed(
+      AppRouterEnum.vaccines.name,
+      extra: {
+        AppRouterKeys.bird: bird,
+      },
+    );
+  }
+
+  Future<dynamic> birdsToPreventions({
+    required Bird? bird,
+  }) async {
+    return pushNamed(
+      AppRouterEnum.preventions.name,
+      extra: {
+        AppRouterKeys.bird: bird,
+      },
+    );
+  }
+
+  Future<dynamic> birdsToDiseases({
+    required Bird? bird,
+  }) async {
+    return pushNamed(
+      AppRouterEnum.diseases.name,
+      extra: {
+        AppRouterKeys.bird: bird,
       },
     );
   }

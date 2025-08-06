@@ -12,6 +12,7 @@ import 'package:bird_matching_app/app/features/@application/vaccines/presentaion
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/@application/birds/birds/models/bird.dart';
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
 import '../features/@application/diseases/models/disease.dart';
 import '../features/@application/diseases/presentation/diseases/diseases_page.dart';
@@ -177,7 +178,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    /// Vaccine upsert
+    /// Vaccines
     GoRoute(
       path: AppRouterEnum.vaccines.path,
       name: AppRouterEnum.vaccines.name,
@@ -185,7 +186,19 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const VaccinesPage();
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final bird = extra[AppRouterKeys.bird] as Bird?;
+
+          return VaccinesPage(
+            bird: bird,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
       },
     ),
 
@@ -215,7 +228,7 @@ abstract class AppRouterRoutes {
       },
     ),
 
-    /// Vaccine upsert
+    /// Preventions
     GoRoute(
       path: AppRouterEnum.preventions.path,
       name: AppRouterEnum.preventions.name,
@@ -223,7 +236,19 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const PreventionsPage();
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final bird = extra[AppRouterKeys.bird] as Bird?;
+
+          return PreventionsPage(
+            bird: bird,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
       },
     ),
 
@@ -261,7 +286,19 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
-        return const DiseasesPage();
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final bird = extra[AppRouterKeys.bird] as Bird?;
+
+          return DiseasesPage(
+            bird: bird,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
       },
     ),
 

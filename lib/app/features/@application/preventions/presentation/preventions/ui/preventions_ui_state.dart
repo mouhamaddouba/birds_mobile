@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../../../../../core/network_response/network_response.dart';
+import '../../../../birds/birds/models/bird.dart';
 import '../view_models/prevention_view_model.dart';
 
 class PreventionsUiState {
@@ -12,6 +13,7 @@ class PreventionsUiState {
   final String search;
   final ScrollController scrollController;
   final int? birdIdFilter;
+  final Bird? bird;
 
   PreventionsUiState({
     required this.isLoading,
@@ -22,6 +24,7 @@ class PreventionsUiState {
     required this.search,
     required this.scrollController,
     required this.birdIdFilter,
+    required this.bird,
   });
 
   PreventionsUiState.defaultObj()
@@ -36,6 +39,7 @@ class PreventionsUiState {
           search: '',
           scrollController: ScrollController(),
           birdIdFilter: null,
+          bird: null,
         );
 
   PreventionsUiState copyWith({
@@ -49,6 +53,7 @@ class PreventionsUiState {
     ScrollController? scrollController,
     int? birdIdFilter,
     bool clearBirdIdFilter = false,
+    Bird? bird,
   }) =>
       PreventionsUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -59,5 +64,6 @@ class PreventionsUiState {
         search: search ?? this.search,
         scrollController: scrollController ?? this.scrollController,
         birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
+        bird: bird ?? this.bird,
       );
 }

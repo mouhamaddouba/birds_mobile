@@ -11,7 +11,7 @@ import '../../../../../../global_widgets/app_icon_widget.dart';
 import '../../../../../../global_widgets/app_progress_widget.dart';
 import '../../../../../../global_widgets/app_refresh_indicator_widget.dart';
 import '../../providers/birds_controller_provider.dart';
-import '../bird_widget.dart';
+import '../bird/bird_widget.dart';
 
 class BirdsListView extends ConsumerWidget {
   const BirdsListView({

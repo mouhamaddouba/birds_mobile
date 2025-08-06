@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import '../../../../birds/birds/models/bird.dart';
 import '../view_models/vaccine_view_model.dart';
 
 class VaccinesUiState {
@@ -11,6 +12,7 @@ class VaccinesUiState {
   final String search;
   final ScrollController scrollController;
   final int? birdIdFilter;
+  final Bird? bird;
 
   VaccinesUiState({
     required this.isLoading,
@@ -21,6 +23,7 @@ class VaccinesUiState {
     required this.search,
     required this.scrollController,
     required this.birdIdFilter,
+    required this.bird,
   });
 
   VaccinesUiState.defaultObj()
@@ -35,6 +38,7 @@ class VaccinesUiState {
           search: '',
           scrollController: ScrollController(),
           birdIdFilter: null,
+          bird: null,
         );
 
   VaccinesUiState copyWith({
@@ -48,6 +52,7 @@ class VaccinesUiState {
     ScrollController? scrollController,
     int? birdIdFilter,
     bool clearBirdIdFilter = false,
+    Bird? bird,
   }) =>
       VaccinesUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -58,5 +63,6 @@ class VaccinesUiState {
         search: search ?? this.search,
         scrollController: scrollController ?? this.scrollController,
         birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
+        bird: bird ?? this.bird,
       );
 }

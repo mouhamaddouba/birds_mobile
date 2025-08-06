@@ -6,13 +6,17 @@ import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
 import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
 
+import '../../../birds/birds/models/bird.dart';
 import 'preventions_content.dart';
 import 'providers/preventions_controller_provider.dart';
 import 'widgets/views/preventions_app_bar_view.dart';
 
 class PreventionsPage extends ConsumerStatefulWidget {
+  final Bird? bird;
+
   const PreventionsPage({
     super.key,
+    required this.bird,
   });
 
   @override
@@ -30,6 +34,7 @@ class _PreventionsPageState extends ConsumerState<PreventionsPage> {
           preventionsControllerProvider.notifier,
         );
         controller.afterViewReady(
+          bird: widget.bird,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

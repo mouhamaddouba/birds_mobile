@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/model/vaccine.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -5,13 +6,17 @@ import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
 import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
 import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import '../../../birds/birds/models/bird.dart';
 import 'vaccines_content.dart';
 import 'providers/vaccines_controller_provider.dart';
 import 'widgets/views/vaccines_app_bar_view.dart';
 
 class VaccinesPage extends ConsumerStatefulWidget {
+  final Bird? bird;
+
   const VaccinesPage({
     super.key,
+    required this.bird,
   });
 
   @override
@@ -29,6 +34,7 @@ class _VaccinesPageState extends ConsumerState<VaccinesPage> {
           vaccinesControllerProvider.notifier,
         );
         controller.afterViewReady(
+          bird: widget.bird,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

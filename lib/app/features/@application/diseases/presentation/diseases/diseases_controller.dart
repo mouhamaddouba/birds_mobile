@@ -6,6 +6,7 @@ import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import '../../../birds/birds/models/bird.dart';
 import '../../models/disease.dart';
 import 'ui/diseases_ui_state.dart';
 import 'view_models/disease_view_model.dart';
@@ -54,11 +55,17 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
 
   ///region Events
   void afterViewReady({
+    required Bird? bird,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
+    state = state.copyWith(
+      bird: bird,
+      birdIdFilter: bird?.id,
+    );
+
     getAll(
       onFailure: onFailure,
     );
@@ -190,7 +197,6 @@ class DiseasesController extends AutoDisposeNotifier<DiseasesUiState> {
           data,
           null,
         );
-
 
         if (!networkResponse.isSuccess) {
           state = state.copyWith(

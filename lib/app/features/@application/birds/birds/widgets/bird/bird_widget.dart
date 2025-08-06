@@ -9,6 +9,7 @@ import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
 import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
 import 'package:bird_matching_app/app/features/@application/birds/birds/routing/birds_routing.dart';
+import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird/bird_menu_widget.dart';
 import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
@@ -21,10 +22,10 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../../l10n/providers/app_localization_provider.dart';
-import '../../../../../global_widgets/app_container_widget.dart';
-import '../../core/enum/health_status_enum.dart';
-import '../providers/birds_controller_provider.dart';
+import '../../../../../../../l10n/providers/app_localization_provider.dart';
+import '../../../../../../global_widgets/app_container_widget.dart';
+import '../../../core/enum/health_status_enum.dart';
+import '../../providers/birds_controller_provider.dart';
 
 class BirdWidget extends HookConsumerWidget {
   final int index;
@@ -141,14 +142,26 @@ class BirdWidget extends HookConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppTextWidget(
-                          bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken,
-                          textColor: AppColors.black07,
-                          fontSize: AppDimensions.fontSize18,
-                          fontWeight: FontWeight.w700,
-                          maxLines: 1,
-                        ).addMargin(
-                          bottom: AppDimensions.marginOrPadding04,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppTextWidget(
+                              bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken,
+                              textColor: AppColors.black07,
+                              fontSize: AppDimensions.fontSize18,
+                              fontWeight: FontWeight.w700,
+                              maxLines: 1,
+                            ).addMargin(
+                              bottom: AppDimensions.marginOrPadding04,
+                            ),
+
+                            // Menu
+                            BirdMenuWidget(
+                              index: index,
+                            ),
+                          ],
+
                         ),
 
                         // Color const
