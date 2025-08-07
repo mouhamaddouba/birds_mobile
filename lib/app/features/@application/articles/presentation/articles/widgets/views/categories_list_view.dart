@@ -39,6 +39,7 @@ class CategoriesListView extends ConsumerWidget {
           ),
           child: Wrap(
             alignment: WrapAlignment.start,
+            direction: Axis.horizontal,
             spacing: AppDimensions.marginOrPadding10,
             children: categoriesViewModels!.mapIndexed(
               (

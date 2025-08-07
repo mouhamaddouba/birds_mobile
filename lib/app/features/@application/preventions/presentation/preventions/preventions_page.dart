@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/widgets/views/preventions_floating_action_button_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -59,6 +60,7 @@ class _PreventionsPageState extends ConsumerState<PreventionsPage> {
     return AppBasePage(
       appBar: PreventionsAppBarView(),
       content: PreventionsContent(),
+      floatingActionButton: PreventionsFloatingActionButtonView(),
       withHorizontalPadding: false,
     );
   }

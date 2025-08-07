@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:bird_matching_app/app/routing/app_router_keys.dart';
@@ -57,13 +58,15 @@ class ChooseMarkingsWidget extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppTextWidget(
-      markingsState.value
-              ?.map(
-                (e) => e.name[locale],
-              )
-              .toList()
-              .join(' , ') ??
-          '',
+      markingsState.value?.isEmpty==true
+          ? AppConstants.dashToken
+          : markingsState.value
+                  ?.map(
+                    (e) => e.name[locale],
+                  )
+                  .toList()
+                  .join(', ') ??
+              '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,

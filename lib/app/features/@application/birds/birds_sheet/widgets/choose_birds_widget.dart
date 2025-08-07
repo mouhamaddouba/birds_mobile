@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
 import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
 import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
 import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
 import 'package:bird_matching_app/app/routing/app_router_keys.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../@application/birds/birds/models/bird.dart';
 import '../birds_sheet_view.dart';
 
@@ -37,6 +39,13 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
+
+    final locale = localeKey.split('_').first;
+
     final birdsState = useState<List<Bird>?>(
       birds,
     );
@@ -55,16 +64,20 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     return AppTextWidget(
       birdsState.value
               ?.map(
-                (e) => e.ringNumber,
+                (e) => e.ringNumber.isEmpty ? e.color?.name[locale] : e.ringNumber,
               )
               .toList()
-              .join(' , ') ??
+              .join(', ') ??
           '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,
       suffix: birdsState.value == null
-          ? SizedBox.shrink()
+          ? AppIconWidget(
+              iconData: Icons.arrow_drop_down_outlined,
+              size: AppDimensions.fontSize20,
+              color: isEnabled ? null : context.disabledColor,
+            )
           : AppIconWidget(
               iconData: Icons.clear,
               size: AppDimensions.fontSize20,

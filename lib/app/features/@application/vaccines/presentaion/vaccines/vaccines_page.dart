@@ -10,6 +10,7 @@ import '../../../birds/birds/models/bird.dart';
 import 'vaccines_content.dart';
 import 'providers/vaccines_controller_provider.dart';
 import 'widgets/views/vaccines_app_bar_view.dart';
+import 'widgets/views/vaccines_floating_action_button_view.dart';
 
 class VaccinesPage extends ConsumerStatefulWidget {
   final Bird? bird;
@@ -60,7 +61,7 @@ class _VaccinesPageState extends ConsumerState<VaccinesPage> {
       appBar: VaccinesAppBarView(),
       content: VaccinesContent(),
       withHorizontalPadding: false,
-      // floatingActionButton: VaccinesFloatingActionButtonView(),
+      floatingActionButton: VaccinesFloatingActionButtonView(),
     );
   }
 }

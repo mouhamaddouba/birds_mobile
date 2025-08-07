@@ -7,6 +7,7 @@ import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../../../routing/app_router_utils.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import '../../../birds/birds/models/bird.dart';
 import '../model/vaccine.dart';
 import '../model/vaccine_request.dart';
 import 'ui/vaccine_upsert_ui_state.dart';
@@ -102,7 +103,11 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
           .token,
       data: VaccineRequest(
         id: state.vaccine.id,
-        birdIds: state.birdIds,
+        birdIds: state.birds
+            .map(
+              (e) => e.id,
+            )
+            .toList(),
         vaccineTypeId: state.vaccine.vaccineTypeId ?? 0,
         administeredAt: state.vaccine.dateAdministered ?? DateTime.now(),
         nextDueDate: state.vaccine.nextDueDate ?? DateTime.now(),
@@ -156,10 +161,10 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
   }
 
   void updateBirdIds({
-    required List<int> value,
+    required List<Bird> value,
   }) {
     state = state.copyWith(
-      birdIds: value,
+      birds: value,
     );
   }
 

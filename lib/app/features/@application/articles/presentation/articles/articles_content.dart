@@ -14,7 +14,8 @@ class ArticlesContent extends StatelessWidget {
     BuildContext context,
   ) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Type topic list
         const CategoriesListView(),

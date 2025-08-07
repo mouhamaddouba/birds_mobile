@@ -21,6 +21,12 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
       ),
     );
 
+    final birds = ref
+        .watch(
+          vaccineUpsertControllerProvider,
+        )
+        .birds;
+
     var vaccine = ref
         .read(
           vaccineUpsertControllerProvider,
@@ -31,9 +37,13 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
       label: context.localization.theBirds,
       valueWidget: ChooseBirdsWidget(
         isSingleSelectionMode: false,
-        birds:  vaccine.bird==null?null: [
-          vaccine.bird ?? Bird.defaultObj(),
-        ],
+        birds: birds.isNotEmpty
+            ? birds
+            : vaccine.bird == null
+                ? null
+                : [
+                    vaccine.bird ?? Bird.defaultObj(),
+                  ],
         isEnabled: isEditingMode,
         onChanged: (
           List<Bird>? values,
@@ -55,12 +65,7 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
             ),
           );
           controller.updateBirdIds(
-            value: values
-                    ?.map(
-                      (e) => e.id,
-                    )
-                    .toList() ??
-                [],
+            value: values ?? [],
           );
         },
       ),

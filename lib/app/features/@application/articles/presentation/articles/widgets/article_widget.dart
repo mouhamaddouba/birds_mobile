@@ -49,7 +49,6 @@ class ArticleWidget extends ConsumerWidget {
 
     return AppContainerWidget(
       padding: EdgeInsets.zero,
-      shadowBottom: true,
       onTap: () {
         context.articlesToArticleDetails(
           id: viewModel.data.id,
