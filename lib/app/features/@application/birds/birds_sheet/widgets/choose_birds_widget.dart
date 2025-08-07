@@ -69,7 +69,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
                     (e) => e.ringNumber.isEmpty ? e.color?.name[locale] ?? '' : e.ringNumber,
                   )
                   .toList()
-                  .join(', ') ??
+                  .join(' - ') ??
               '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,

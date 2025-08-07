@@ -65,7 +65,7 @@ class ChooseMarkingsWidget extends HookConsumerWidget {
                     (e) => e.name[locale],
                   )
                   .toList()
-                  .join(', ') ??
+                  .join(' - ') ??
               '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,

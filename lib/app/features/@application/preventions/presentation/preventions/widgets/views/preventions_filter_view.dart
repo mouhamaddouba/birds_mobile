@@ -46,7 +46,7 @@ class PreventionsFilterView extends ConsumerWidget {
                 birds,
               ) {
                 final controller = ref.read(
-                  vaccinesControllerProvider.notifier,
+                  preventionsControllerProvider.notifier,
                 );
                 controller.updateBirdFilter(
                   birdId: birds?.firstOrNull?.id,
