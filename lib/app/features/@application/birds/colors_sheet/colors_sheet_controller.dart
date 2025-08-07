@@ -139,45 +139,23 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-    if (state.search == null || state.search?.isEmpty == true) {
-      return;
-    }
-
+    final viewModels = state.viewModels;
+    final newViewModels = viewModels.map(
+      (e) => ColorViewModel(
+        data: e.data,
+        isSelected: state.selectedIds.contains(
+          e.data.id,
+        ),
+      ),
+    );
     controller.clear();
 
     state = state.copyWith(
       search: '',
       searchViewModels: [
-        ...state.viewModels,
+        ...newViewModels,
       ],
     );
-
-    // getAllColors(
-    //   onFailure: onFailure,
-    // );
-  }
-
-  void closeSearch({
-    required Future<void> Function(
-      String message,
-      DialogTypeEnum dialogTypeEnum,
-    ) onFailure,
-  }) {
-    state = state.copyWith(
-      search: '',
-      paging: state.paging.copyWith(
-        pageNumber: 1,
-        nextPage: -1,
-      ),
-      isPaging: false,
-      // searchViewModels: [
-      //   ...state.viewModels,
-      // ],
-    );
-
-    // getAllColors(
-    //   onFailure: onFailure,
-    // );
   }
 
   void updateState({
@@ -330,7 +308,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
 
     state = state.copyWith(
       selectedIds: updatedSelectedIds.toList(),
-      viewModels: updatedViewModels,
+      // viewModels: updatedViewModels,
       searchViewModels: updatedViewModels,
       selectedViewModels: updatedSelectedViewModels,
       isSelectionModeEnabled: updatedSelectedIds.isNotEmpty,
@@ -340,35 +318,27 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
   void searchViewModel({
     required String? search,
   }) {
-    final appLocalization = ref.read(
-      appLocalizationProvider,
-    );
+    final appLocalization = ref.read(appLocalizationProvider);
     final localeKey = appLocalization.getLocaleKey();
-
     final locale = localeKey.split('_').first;
 
-    var searchViewModel = [
-      ...state.searchViewModels,
-    ];
-
-    if (search == null || search == '') {
-      searchViewModel = [
-        ...state.viewModels,
-      ];
+    if (search == null || search.isEmpty) {
+      state = state.copyWith(
+        searchViewModels: state.viewModels,
+      );
+      return;
     }
 
-    searchViewModel = state.viewModels.where(
+    final filteredList = state.viewModels.where(
       (item) {
         return item.data.name[locale]!.toLowerCase().contains(
-              search!.toLowerCase(),
+              search.toLowerCase(),
             );
       },
     ).toList();
 
     state = state.copyWith(
-      searchViewModels: [
-        ...searchViewModel,
-      ],
+      searchViewModels: filteredList,
     );
   }
 

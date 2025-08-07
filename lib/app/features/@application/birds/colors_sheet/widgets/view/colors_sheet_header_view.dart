@@ -18,7 +18,9 @@ class ColorsSheetHeaderView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return Padding(
-      padding: EdgeInsetsDirectional.only(top: AppDimensions.marginOrPadding10),
+      padding: EdgeInsetsDirectional.only(
+        top: AppDimensions.marginOrPadding10,
+      ),
       child: AppTextWidget(
         title ?? context.localization.theColors,
         textAlign: TextAlign.start,
