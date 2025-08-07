@@ -24,6 +24,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../global_widgets/app_container_widget.dart';
+import '../../../birds_upsert/providers/bird_upsert_health_status_enum_translation_provider.dart';
 import '../../../core/enum/health_status_enum.dart';
 import '../../providers/birds_controller_provider.dart';
 
@@ -161,7 +162,6 @@ class BirdWidget extends HookConsumerWidget {
                               index: index,
                             ),
                           ],
-
                         ),
 
                         // Color const
@@ -174,7 +174,7 @@ class BirdWidget extends HookConsumerWidget {
                           isSpaceBetween: false,
                           valueWidget: Expanded(
                             child: AppTextWidget(
-                              bird.color?.name[locale].toString()??'',
+                              bird.color?.name[locale].toString() ?? '',
                               textColor: AppColors.black03,
                               fontSize: AppDimensions.fontSize14,
                               fontWeight: FontWeight.w700,
@@ -227,7 +227,11 @@ class BirdWidget extends HookConsumerWidget {
 
                             // Status
                             AppTextWidget(
-                              bird.status.toString(),
+                              ref.watch(
+                                birdUpsertHealthStatusTranslationProvider(
+                                  bird.status,
+                                ),
+                              ),
                               textColor:
                                   bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
                               backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key

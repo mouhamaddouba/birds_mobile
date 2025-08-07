@@ -62,13 +62,15 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     );
 
     return AppTextWidget(
-      birdsState.value
-              ?.map(
-                (e) => e.ringNumber.isEmpty ? e.color?.name[locale] : e.ringNumber,
-              )
-              .toList()
-              .join(', ') ??
-          '',
+      birdsState.value == null || birdsState.value?.isEmpty == true
+          ? ''
+          : birdsState.value
+                  ?.map(
+                    (e) => e.ringNumber.isEmpty ? e.color?.name[locale] ?? '' : e.ringNumber,
+                  )
+                  .toList()
+                  .join(', ') ??
+              '',
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,
