@@ -22,6 +22,7 @@ class AppListTileWidget extends HookWidget {
   final double radius;
   final Widget? prefix;
   final Widget? suffix;
+  final Color? arrowColor;
   final bool isSingleRow;
   final EdgeInsetsGeometry? margin;
 
@@ -41,6 +42,7 @@ class AppListTileWidget extends HookWidget {
     this.elevation,
     this.radius = AppDimensions.radius08,
     this.suffix,
+    this.arrowColor,
     this.isSingleRow = true,
     this.isExpandedInitialValue = false,
     this.margin = const EdgeInsetsDirectional.symmetric(
@@ -154,7 +156,7 @@ class AppListTileWidget extends HookWidget {
                         // Icon
                         AppIconWidget(
                           iconData: isExpanded.value ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
-                          color: context.theme.colorScheme.primary,
+                          color: arrowColor ?? context.theme.colorScheme.primary,
                           size: AppDimensions.iconSize20,
                         ),
                       ],

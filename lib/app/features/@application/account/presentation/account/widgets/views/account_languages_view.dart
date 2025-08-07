@@ -23,12 +23,14 @@ class AppSettingsLanguagesView extends ConsumerWidget {
     WidgetRef ref,
   ) {
     return AppListTileWidget(
+      arrowColor: AppColors.black06,
       prefix: AppIconWidget(
         iconData: Icons.language_rounded,
         color: AppColors.black06,
         size: AppDimensions.iconSize22,
       ),
       title: context.localization.language,
+      titleColor: AppColors.black06,
       isSingleRow: false,
       background: context.theme.scaffoldBackgroundColor,
       content: Column(
@@ -37,7 +39,9 @@ class AppSettingsLanguagesView extends ConsumerWidget {
           AppListTileWidget(
             title: context.localization.arabic,
             radius: AppDimensions.radius05,
+            titleColor: AppColors.black06,
             isSingleRow: true,
+            arrowColor: AppColors.black06,
             prefix: AppIconWidget(
               iconData: MdiIcons.abjadArabic,
               color: AppColors.black06,
@@ -89,6 +93,7 @@ class AppSettingsLanguagesView extends ConsumerWidget {
           AppListTileWidget(
             title: context.localization.english,
             radius: AppDimensions.radius05,
+            titleColor: AppColors.black06,
             isSingleRow: true,
             prefix: AppIconWidget(
               iconData: MdiIcons.formatLetterCase,

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:bird_matching_app/l10n/providers/app_localizations_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
@@ -81,10 +82,13 @@ class AccountUpdateController extends AutoDisposeNotifier<AccountUpdateUiState> 
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final appLocalizations = ref.read(
+      appLocalizationsProvider,
+    );
     var validationMessage = '';
 
     if (state.userData?.name == null || state.userData?.name.isEmpty == true) {
-      validationMessage += '- الاسم مطلوبة.';
+      validationMessage += appLocalizations.nameRequired;
       validationMessage += '\n';
     }
 

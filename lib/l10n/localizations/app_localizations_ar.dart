@@ -388,4 +388,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get english => 'الأنكليزية';
+
+  @override
+  String get nameRequired => 'الاسم مطلوب';
 }

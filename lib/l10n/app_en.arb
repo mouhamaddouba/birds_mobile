@@ -126,5 +126,6 @@
   "theMarkings": "The markings",
   "language": "Language",
   "arabic": "Arabic",
-  "english": "English"
+  "english": "English",
+  "nameRequired": "Name required"
 }

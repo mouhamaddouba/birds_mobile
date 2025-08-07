@@ -56,13 +56,17 @@ class AccountUpdateContent extends HookConsumerWidget {
     return Column(
       children: [
         // Space
-        Gap(AppDimensions.height16),
+        Gap(
+          AppDimensions.height16,
+        ),
 
         // Content
         Container(
           decoration: BoxDecoration(
             color: AppColors.white01,
-            borderRadius: BorderRadius.circular(AppDimensions.radius10),
+            borderRadius: BorderRadius.circular(
+              AppDimensions.radius10,
+            ),
             boxShadow: [
               BoxShadow(
                 color: AppColors.gray03,
@@ -192,7 +196,7 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Email
                 AppLabelValueWidget(
-                  label:context.localization.email,
+                  label: context.localization.email,
                   valueWidget: AppTextFieldWidget(
                     text: userData?.email ?? '',
                     isEnabled: false,
@@ -209,7 +213,7 @@ class AccountUpdateContent extends HookConsumerWidget {
 
                 // Submit
                 AppButtonWidget(
-                  text:context.localization.save,
+                  text: context.localization.save,
                   width: AppDimensions.width80,
                   height: AppDimensions.height40,
                   color: AppColors.black05,

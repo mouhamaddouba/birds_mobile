@@ -102,7 +102,7 @@ class BirdsListView extends ConsumerWidget {
             },
           ),
           PositionedDirectional(
-            end: AppDimensions.marginOrPadding10,
+            end: AppDimensions.marginOrPadding16,
             bottom: AppDimensions.marginOrPadding16,
             child: FloatingActionButton(
               backgroundColor: context.theme.primaryColor,

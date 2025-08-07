@@ -126,7 +126,8 @@
   "theMarkings": "العلامات",
   "language": "اللفة",
   "arabic": "العربية",
-  "english": "الأنكليزية"
+  "english": "الأنكليزية",
+  "nameRequired": "الاسم مطلوب"
 
 }
 
