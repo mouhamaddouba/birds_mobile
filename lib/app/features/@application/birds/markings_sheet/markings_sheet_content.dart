@@ -1,5 +1,6 @@
 import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
 import 'package:bird_matching_app/app/features/@application/birds/markings_sheet/widgets/view/birds_sheet_list_view.dart';
+import 'package:bird_matching_app/app/features/@application/birds/markings_sheet/widgets/view/birds_sheet_search_field_view.dart';
 import 'package:bird_matching_app/app/features/@application/birds/markings_sheet/widgets/view/birds_sheet_submit_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -27,12 +28,12 @@ class MarkingsSheetContent extends StatelessWidget {
           child: Column(
             children: [
               // Search
-              // MarkingsSheetSearchFieldView(),
+              MarkingsSheetSearchFieldView(),
 
               // Space
-              // Gap(
-              //   AppDimensions.marginOrPadding16,
-              // ),
+              Gap(
+                AppDimensions.marginOrPadding16,
+              ),
 
               // Markings
               Consumer(
@@ -61,16 +62,16 @@ class MarkingsSheetContent extends StatelessWidget {
                     );
                   }
 
-                  final viewModels = ref.watch(
+                  final searchViewModels = ref.watch(
                     markingsSheetControllerProvider.select(
-                      (value) => value.viewModels,
+                      (value) => value.searchViewModels,
                     ),
                   );
 
                   return Expanded(
                     child: Column(
                       children: [
-                        if (viewModels.isEmpty)
+                        if (searchViewModels.isEmpty)
                           AppNoDataFoundWidget(
                             onRefresh: () {
                               final controller = ref.read(
@@ -95,7 +96,7 @@ class MarkingsSheetContent extends StatelessWidget {
                           ),
 
                         // List view
-                        if (viewModels.isNotEmpty)
+                        if (searchViewModels.isNotEmpty)
                           Expanded(
                             child: MarkingsSheetListView().addMargin(
                               bottom: AppDimensions.marginOrPadding16,

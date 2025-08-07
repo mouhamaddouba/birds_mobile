@@ -36,22 +36,16 @@ class MarkingsSheetSearchFieldView extends HookConsumerWidget {
       textController: searchTextEditingController,
       maxLines: 1,
       textInputAction: TextInputAction.search,
-      onFieldSubmitted: (String text) {
+      onFieldSubmitted: (
+        String text,
+      ) {
         ref
             .read(
-          markingsSheetControllerProvider.notifier,
-        )
-            .search(
-          onFailure: (
-            String message,
-            DialogTypeEnum dialogTypeEnum,
-          ) async {
-            await context.showAlertDialog(
-              message: message,
-              dialogTypeEnum: dialogTypeEnum,
+              markingsSheetControllerProvider.notifier,
+            )
+            .searchViewModel(
+              search: text,
             );
-          },
-        );
       },
       prefixIconData: Icons.search,
       suffixIconData: searchText == null || searchText.isEmpty == true ? null : Icons.clear,

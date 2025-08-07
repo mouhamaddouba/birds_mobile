@@ -39,9 +39,9 @@ class MarkingSheetWidget extends ConsumerWidget {
       ),
     );
 
-    final viewModels = ref.watch(
+    final searchViewModels = ref.watch(
       markingsSheetControllerProvider.select(
-        (value) => value.viewModels,
+        (value) => value.searchViewModels,
       ),
     );
 
@@ -49,7 +49,7 @@ class MarkingSheetWidget extends ConsumerWidget {
       markingsSheetMarkingIndexProvider,
     );
 
-    final viewModel = viewModels[index];
+    final viewModel = searchViewModels[index];
 
     final marking = viewModel.data;
     final isSelected = viewModel.isSelected;
@@ -75,7 +75,7 @@ class MarkingSheetWidget extends ConsumerWidget {
           markingsSheetControllerProvider.notifier,
         );
 
-        controller.selectCategory(
+        controller.select(
           viewModel: viewModel,
         );
       },

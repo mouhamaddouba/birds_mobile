@@ -34,9 +34,6 @@ class MarkingsSheetSubmitView extends ConsumerWidget {
             )
             .toList();
 
-        final controller = ref.read(
-          markingsSheetControllerProvider.notifier,
-        );
         context.pop(
           {
             AppRouterKeys.markings: markings,

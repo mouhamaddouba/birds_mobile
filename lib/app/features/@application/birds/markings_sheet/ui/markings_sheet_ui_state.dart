@@ -15,6 +15,7 @@ class MarkingsSheetUiState {
   final bool isSelectionModeEnabled;
   final bool isSingleSelectionMode;
   final List<int> selectedIds;
+  final List<MarkingViewModel> searchViewModels;
 
   const MarkingsSheetUiState({
     required this.isLoading,
@@ -26,6 +27,7 @@ class MarkingsSheetUiState {
     required this.isSelectionModeEnabled,
     required this.isSingleSelectionMode,
     required this.selectedIds,
+    required this.searchViewModels,
   });
 
   static MarkingsSheetUiState defaultObj() => MarkingsSheetUiState(
@@ -40,6 +42,7 @@ class MarkingsSheetUiState {
         isSelectionModeEnabled: false,
         isSingleSelectionMode: false,
         selectedIds: [],
+        searchViewModels: [],
       );
 
   MarkingsSheetUiState copyWith({
@@ -52,6 +55,7 @@ class MarkingsSheetUiState {
     bool? isSelectionModeEnabled,
     bool? isSingleSelectionMode,
     List<int>? selectedIds,
+    List<MarkingViewModel>? searchViewModels,
   }) =>
       MarkingsSheetUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -61,7 +65,8 @@ class MarkingsSheetUiState {
         viewModels: viewModels ?? this.viewModels,
         selectedViewModels: selectedViewModels ?? this.selectedViewModels,
         isSelectionModeEnabled: isSelectionModeEnabled ?? this.isSelectionModeEnabled,
-          isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
+        isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
         selectedIds: selectedIds ?? this.selectedIds,
+        searchViewModels: searchViewModels ?? this.searchViewModels,
       );
 }

@@ -2,6 +2,7 @@ import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.d
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../core/network/api_caller_provider.dart';
 import '../../../../core/network_response/network_response.dart';
 import '../../../../core/values/constants/app_urls.dart';
@@ -138,18 +139,22 @@ class MarkingsSheetController extends AutoDisposeNotifier<MarkingsSheetUiState> 
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-    if (state.search == null || state.search?.isEmpty == true) {
-      return;
-    }
+    final viewModels = state.viewModels;
+    final newViewModels = viewModels.map(
+      (e) => MarkingViewModel(
+        data: e.data,
+        isSelected: state.selectedIds.contains(
+          e.data.id,
+        ),
+      ),
+    );
+    controller.clear();
 
     state = state.copyWith(
       search: '',
-    );
-
-    controller.clear();
-
-    getAllMarkings(
-      onFailure: onFailure,
+      searchViewModels: [
+        ...newViewModels,
+      ],
     );
   }
 
@@ -238,6 +243,9 @@ class MarkingsSheetController extends AutoDisposeNotifier<MarkingsSheetUiState> 
           viewModels: [
             ...viewModels,
           ],
+          searchViewModels: [
+            ...viewModels,
+          ],
         );
       },
       onError: (
@@ -272,13 +280,13 @@ class MarkingsSheetController extends AutoDisposeNotifier<MarkingsSheetUiState> 
     );
   }
 
-  void selectCategory({
+  void select({
     required MarkingViewModel viewModel,
   }) {
     final Set<int> updatedSelectedIds = Set<int>.from(
       state.selectedIds,
     );
-    final List<MarkingViewModel> updatedViewModels = state.viewModels.map(
+    final List<MarkingViewModel> updatedViewModels = state.searchViewModels.map(
       (
         item,
       ) {
@@ -319,9 +327,39 @@ class MarkingsSheetController extends AutoDisposeNotifier<MarkingsSheetUiState> 
 
     state = state.copyWith(
       selectedIds: updatedSelectedIds.toList(),
-      viewModels: updatedViewModels,
+      // viewModels: updatedViewModels,
+      searchViewModels: updatedViewModels,
       selectedViewModels: updatedSelectedViewModels,
       isSelectionModeEnabled: updatedSelectedIds.isNotEmpty,
+    );
+  }
+
+  void searchViewModel({
+    required String? search,
+  }) {
+    final appLocalization = ref.read(
+      appLocalizationProvider,
+    );
+    final localeKey = appLocalization.getLocaleKey();
+    final locale = localeKey.split('_').first;
+
+    if (search == null || search.isEmpty) {
+      state = state.copyWith(
+        searchViewModels: state.viewModels,
+      );
+      return;
+    }
+
+    final filteredList = state.viewModels.where(
+      (item) {
+        return item.data.name[locale]!.toLowerCase().contains(
+              search.toLowerCase(),
+            );
+      },
+    ).toList();
+
+    state = state.copyWith(
+      searchViewModels: filteredList,
     );
   }
 

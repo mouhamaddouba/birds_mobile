@@ -21,12 +21,16 @@ class MarkingsSheetListView extends HookConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final scrollController = useMarkingsSheetScrollController(
       ref: ref,
-      onError: (String message,
-          DialogTypeEnum dialogTypeEnum,) async {
+      onError: (
+        String message,
+        DialogTypeEnum dialogTypeEnum,
+      ) async {
         await context.showAlertDialog(
           message: message,
           dialogTypeEnum: dialogTypeEnum,
@@ -44,8 +48,10 @@ class MarkingsSheetListView extends HookConsumerWidget {
         );
 
         controller.refresh(
-          onFailure: (String message,
-              DialogTypeEnum dialogTypeEnum,) async {
+          onFailure: (
+            String message,
+            DialogTypeEnum dialogTypeEnum,
+          ) async {
             await context.showAlertDialog(
               message: message,
               dialogTypeEnum: dialogTypeEnum,
@@ -57,25 +63,28 @@ class MarkingsSheetListView extends HookConsumerWidget {
         );
       },
       child: Consumer(
-        builder: (BuildContext context,
-            WidgetRef ref,
-            Widget? child,) {
-          final viewModels = ref.watch(
+        builder: (
+          BuildContext context,
+          WidgetRef ref,
+          Widget? child,
+        ) {
+          final searchViewModels = ref.watch(
             markingsSheetControllerProvider.select(
-                  (value) => value.viewModels,
+              (value) => value.searchViewModels,
             ),
           );
 
-          if (viewModels.isEmpty) {
+          if (searchViewModels.isEmpty) {
             AppNoDataFoundWidget(
               onRefresh: () {
                 final controller = ref.read(
                   markingsSheetControllerProvider.notifier,
                 );
-
                 controller.refresh(
-                  onFailure: (String message,
-                      DialogTypeEnum dialogTypeEnum,) async {
+                  onFailure: (
+                    String message,
+                    DialogTypeEnum dialogTypeEnum,
+                  ) async {
                     await context.showAlertDialog(
                       message: message,
                       dialogTypeEnum: dialogTypeEnum,
@@ -91,13 +100,13 @@ class MarkingsSheetListView extends HookConsumerWidget {
 
           final isPaging = ref.watch(
             markingsSheetControllerProvider.select(
-                  (value) => value.isPaging,
+              (value) => value.isPaging,
             ),
           );
 
           final paging = ref.watch(
             markingsSheetControllerProvider.select(
-                  (value) => value.paging,
+              (value) => value.paging,
             ),
           );
 
@@ -105,11 +114,13 @@ class MarkingsSheetListView extends HookConsumerWidget {
             scrollDirection: Axis.vertical,
             shrinkWrap: true,
             controller: scrollController,
-            itemCount: viewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
+            itemCount: searchViewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
             physics: const AlwaysScrollableScrollPhysics(),
-            itemBuilder: (BuildContext context,
-                int index,) {
-              if (isPaging && index == viewModels.length) {
+            itemBuilder: (
+              BuildContext context,
+              int index,
+            ) {
+              if (isPaging && index == searchViewModels.length) {
                 return const Center(
                   child: Padding(
                     padding: EdgeInsetsDirectional.only(
@@ -120,7 +131,7 @@ class MarkingsSheetListView extends HookConsumerWidget {
                 );
               }
 
-              if (paging.nextPage == -1 && index == viewModels.length) {
+              if (paging.nextPage == -1 && index == searchViewModels.length) {
                 return Center(
                   child: AppTextWidget(
                     context.localization.noMoreData,
@@ -135,12 +146,13 @@ class MarkingsSheetListView extends HookConsumerWidget {
                     index,
                   ),
                 ],
-                child: MarkingSheetWidget(
-                ),
+                child: MarkingSheetWidget(),
               );
             },
-            separatorBuilder: (BuildContext context,
-                int index,) {
+            separatorBuilder: (
+              BuildContext context,
+              int index,
+            ) {
               return Gap(
                 AppDimensions.marginOrPadding10,
               );
