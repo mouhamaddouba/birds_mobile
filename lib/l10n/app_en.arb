@@ -123,5 +123,8 @@
   "splash": "Splash",
   "name": "Name",
   "theColors": "The colors",
-  "theMarkings": "The markings"
+  "theMarkings": "The markings",
+  "language": "Language",
+  "arabic": "Arabic",
+  "english": "English"
 }

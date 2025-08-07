@@ -379,4 +379,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get theMarkings => 'العلامات';
+
+  @override
+  String get language => 'اللفة';
+
+  @override
+  String get arabic => 'العربية';
+
+  @override
+  String get english => 'الأنكليزية';
 }

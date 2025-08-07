@@ -379,4 +379,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get theMarkings => 'The markings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get arabic => 'Arabic';
+
+  @override
+  String get english => 'English';
 }

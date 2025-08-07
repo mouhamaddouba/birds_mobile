@@ -1,3 +1,4 @@
+import 'package:bird_matching_app/app/features/@application/account/presentation/account/widgets/views/account_languages_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -30,13 +31,17 @@ class AccountContent extends ConsumerWidget {
       child: Column(
         children: [
           // Space
-          Gap(AppDimensions.height16),
+          Gap(
+            AppDimensions.height16,
+          ),
 
           // Content
           Container(
             decoration: BoxDecoration(
               color: AppColors.white01,
-              borderRadius: BorderRadius.circular(AppDimensions.radius10),
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radius10,
+              ),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.gray03,
@@ -114,7 +119,7 @@ class AccountContent extends ConsumerWidget {
                   // Contact
                   _getAccountItemWidget(
                     iconPath: AppAssets.call,
-                    title:context.localization.contactUs,
+                    title: context.localization.contactUs,
                     onTap: () {
                       context.accountToAppContact();
                     },
@@ -123,10 +128,14 @@ class AccountContent extends ConsumerWidget {
                   // Divider
                   AppDividerWidget(),
 
+                  AppSettingsLanguagesView(),
+
+                  AppDividerWidget(),
+
                   // Logout
                   _getAccountItemWidget(
                     iconPath: AppAssets.logout,
-                    title:context.localization.logout,
+                    title: context.localization.logout,
                     color: AppColors.red01,
                     onTap: () {
                       context.showAlertDialog(
