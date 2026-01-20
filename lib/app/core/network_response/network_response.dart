@@ -3,13 +3,19 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+const networkResponseRequiredKeys = [
+  'data',
+  'key',
+  'message',
+];
+
 class NetworkResponse<T> {
   final bool isSuccess;
   final String key;
   final String message;
   final Paging? paging;
   final T? data;
-  final List<T>? dataList;
+  final List<T> dataList;
 
   NetworkResponse({
     required this.isSuccess,
@@ -25,7 +31,7 @@ class NetworkResponse<T> {
     T Function(Map<String, dynamic> json)? fromJsonT,
   ]) =>
       NetworkResponse(
-        isSuccess: json['isSuccess'],
+        isSuccess: json['isSuccess'] ?? false,
         key: json['key'] ?? '',
         message: json['message'] ?? '',
         paging: json['paging'] == null
@@ -68,16 +74,16 @@ class NetworkResponse<T> {
     return null;
   }
 
-  static List<T>? _getDataList<T>(
+  static List<T> _getDataList<T>(
     Map<String, dynamic> json,
     T Function(Map<String, dynamic> json)? fromJsonT,
   ) {
     if (fromJsonT == null) {
-      return null;
+      return [];
     }
 
     if (json['data'] == null) {
-      return null;
+      return [];
     }
 
     if (json['data'] is List) {
@@ -90,7 +96,7 @@ class NetworkResponse<T> {
           .toList();
     }
 
-    return null;
+    return [];
   }
 }
 
@@ -158,20 +164,22 @@ class Paging {
 
   factory Paging.fromJson(
     Map<String, dynamic> json,
-  ) =>
-      Paging(
-        totalRecords: json['totalRecords'],
-        pageSize: json['pageSize'],
-        pageNumber: json['pageNumber'],
-        firstPage: json['firstPage'],
-        lastPage: json['lastPage'],
-        previousPage: json['previousPage'],
-        nextPage: json['nextPage'],
-        totalPages: json['totalPages'],
-        firstItem: json['firstItem'],
-        lastItem: json['lastItem'],
-        withPaging: json['withPaging'],
-      );
+  ) {
+    final defaultObj = Paging.defaultObj();
+    return Paging(
+      totalRecords: json['totalRecords'] ?? defaultObj.totalRecords,
+      pageSize: json['pageSize'] ?? defaultObj.pageSize,
+      pageNumber: json['pageNumber'] ?? defaultObj.pageNumber,
+      firstPage: json['firstPage'] ?? defaultObj.firstPage,
+      lastPage: json['lastPage'] ?? defaultObj.lastPage,
+      previousPage: json['previousPage'] ?? defaultObj.previousPage,
+      nextPage: json['nextPage'] ?? defaultObj.nextPage,
+      totalPages: json['totalPages'] ?? defaultObj.totalPages,
+      firstItem: json['firstItem'] ?? defaultObj.firstItem,
+      lastItem: json['lastItem'] ?? defaultObj.lastItem,
+      withPaging: json['withPaging'] ?? defaultObj.withPaging,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'totalRecords': totalRecords,

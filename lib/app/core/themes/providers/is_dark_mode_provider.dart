@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/themes/providers/theme_mode_provider.dart';
+import 'package:birds_mobile/app/core/themes/providers/theme_mode_provider.dart';
 
 final isDarkModeProvider = StateProvider<bool>(
   (ref) {

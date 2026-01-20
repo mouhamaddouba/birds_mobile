@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
 
 abstract class AppConstants {
   static const defaultAbout = """📦 <b>تطبيق عصافير – بوابتك الذكية لعالم الطيور!</b>  

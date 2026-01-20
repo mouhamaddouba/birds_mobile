@@ -1,16 +1,19 @@
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/providers/diseases_upsert_controller_provider.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_diagnosed_at_view.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_next_checkup_at_view.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_notes_field_view.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_symptoms_field_view.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_treatment_field_view.dart';
-import 'package:bird_matching_app/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_vaccine_type_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_progress_widget.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/providers/diseases_upsert_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_diagnosed_at_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_next_checkup_at_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_notes_field_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_symptoms_field_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_treatment_field_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_disease_type_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_dosage_field_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_frequency_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_end_date_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'widgets/views/diseases_upsert_choose_birds_view.dart';
 import 'widgets/views/diseases_upsert_submit_view.dart';
 
@@ -36,68 +39,83 @@ class DiseaseUpsertContent extends ConsumerWidget {
 
     return Column(
       children: [
-        // // Field
+        // Form Fields Section
         Expanded(
           child: SingleChildScrollView(
             child: Column(
               children: [
-                // Birds
-                DiseaseUpsertChooseBirdsView(),
+                // Birds selection view
+                const DiseaseUpsertChooseBirdsView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Disease
-                DiseaseUpsertDiseaseTypeView(),
+                // Disease type selection view
+                const DiseaseUpsertDiseaseTypeView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Diagnosed at
-                DiseasesUpsertDiagnosedAtView(),
+                // Diagnosed date view
+                const DiseasesUpsertDiagnosedAtView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Symptoms
-                DiseaseUpsertSymptomsFieldView(),
+                // Symptoms field view
+                const DiseaseUpsertSymptomsFieldView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Treatment
-                DiseaseUpsertTreatmentFieldView(),
+                // Treatment field view
+                const DiseaseUpsertTreatmentFieldView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Next checkup at
-                DiseasesUpsertNextCheckupAtView(),
+                // Dosage field view
+                const DiseaseUpsertDosageFieldView(),
 
-                // Space
-                Gap(
+                const Gap(
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Notes
-                DiseaseUpsertNotesFieldView(),
+                // Frequency selection view
+                const DiseaseUpsertFrequencyView(),
+
+                const Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // Next checkup date view
+                const DiseasesUpsertNextCheckupAtView(),
+
+                const Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // End date selection view
+                const DiseaseUpsertEndDateView(),
+
+                const Gap(
+                  AppDimensions.marginOrPadding10,
+                ),
+
+                // Notes field view
+                const DiseaseUpsertNotesFieldView(),
               ],
             ),
           ),
         ),
 
-        // Submit
-        DiseaseUpsertSubmitView().addMargin(
+        // Submit action view
+        const DiseaseUpsertSubmitView().addMargin(
           bottom: AppDimensions.marginOrPadding16,
         ),
       ],

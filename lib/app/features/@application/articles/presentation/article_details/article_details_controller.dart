@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
@@ -15,19 +15,19 @@ class ArticleDetailsController extends AutoDisposeNotifier<ArticleDetailsUiState
     final state = _onInit();
 
     ref.onResume(
-          () {
+      () {
         _onResume();
       },
     );
 
     ref.onCancel(
-          () {
+      () {
         _onCancel();
       },
     );
 
     ref.onDispose(
-          () {
+      () {
         _onDispose();
       },
     );
@@ -61,9 +61,9 @@ class ArticleDetailsController extends AutoDisposeNotifier<ArticleDetailsUiState
 
   Future<void> get({
     required Future<void> Function(
-        String message,
-        DialogTypeEnum dialogTypeEnum,
-        ) onFailure,
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
   }) async {
     state = state.copyWith(
       isLoading: true,
@@ -78,11 +78,13 @@ class ArticleDetailsController extends AutoDisposeNotifier<ArticleDetailsUiState
       ),
       token: await ref
           .read(
-        authServiceProvider,
-      )
+            authServiceProvider,
+          )
           .token,
       data: {},
-      onSuccess: (dynamic data,) async {
+      onSuccess: (
+        dynamic data,
+      ) async {
         final networkResponse = NetworkResponse.fromJson<Article>(
           data,
           Article.fromJson,
@@ -106,12 +108,10 @@ class ArticleDetailsController extends AutoDisposeNotifier<ArticleDetailsUiState
           article: networkResponse.data,
         );
       },
-      onError: (key,
-          errorMessage,) async {
-        state = state.copyWith(
-          isLoading: false,
-        );
-
+      onError: (
+        key,
+        errorMessage,
+      ) async {
         state = state.copyWith(
           isLoading: false,
         );
@@ -124,9 +124,9 @@ class ArticleDetailsController extends AutoDisposeNotifier<ArticleDetailsUiState
     );
   }
 
-///endregion Events
+  ///endregion Events
 
-///region Private functions
+  ///region Private functions
 
-///endregion Private functions
+  ///endregion Private functions
 }

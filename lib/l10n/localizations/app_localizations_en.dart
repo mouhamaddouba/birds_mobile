@@ -391,4 +391,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nameRequired => 'Name required';
+
+  @override
+  String get birdOfTheDay => 'Bird of the Day';
+
+  @override
+  String get birdOTD => 'Bird OTD';
+
+  @override
+  String get thePatterns => 'The patterns';
+
+  @override
+  String get patterns => 'Patterns';
+
+  @override
+  String get choosePattern => 'Choose pattern';
+
+  @override
+  String get eggDates => 'Egg Dates';
+
+  @override
+  String get colorModifier => 'Color Modifier';
+
+  @override
+  String get frequency => 'Frequency';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get dosageTasks => 'Dosage Tasks';
+
+  @override
+  String get healthTrackingSubtitle => 'Comprehensive health tracking and monitoring for your birds';
+
+  @override
+  String get searchAndFilter => 'Search and Filter';
+
+  @override
+  String get allYears => 'All Years';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get clearFilters => 'Clear Filters';
 }

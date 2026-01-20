@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 
 class ParentModel {
   final List<Bird> cocks;
@@ -30,8 +30,4 @@ class ParentModel {
       hens: (json['hens'] as List<dynamic>?)?.map((e) => Bird.fromJson(e as Map<String, dynamic>)).toList() ?? [],
     );
   }
-
-
 }
-
-

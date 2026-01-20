@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
-import 'package:bird_matching_app/app/features/@application/auth/core/values/enums/auth_roles_enum.dart';
-import 'package:bird_matching_app/app/features/@application/auth/domain/entities/auth_user_data.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/features/@application/auth/core/values/enums/auth_roles_enum.dart';
+import 'package:birds_mobile/app/features/@application/auth/domain/entities/auth_user_data.dart';
 
 import '../core/values/app_dimensions.dart';
 import '../core/values/constants/app_assets.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 
 import '../core/values/app_fonts.dart';
 

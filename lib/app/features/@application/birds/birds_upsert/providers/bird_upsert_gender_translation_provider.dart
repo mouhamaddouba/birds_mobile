@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/l10n/providers/app_localizations_provider.dart';
+import 'package:birds_mobile/l10n/providers/app_localizations_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../core/enum/gender_enum.dart';

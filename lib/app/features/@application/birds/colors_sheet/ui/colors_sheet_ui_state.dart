@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
 
 import '../../../dashboard/presentation/dashboard/models/color/color_model.dart';
 import '../view_models/color_view_model.dart';
@@ -18,6 +18,7 @@ class ColorsSheetUiState {
   final List<int> selectedIds;
   final List<ColorModel> colors;
   final List<ColorViewModel> searchViewModels;
+  final bool isColorModifier;
 
   const ColorsSheetUiState({
     required this.isLoading,
@@ -31,6 +32,7 @@ class ColorsSheetUiState {
     required this.selectedIds,
     required this.colors,
     required this.searchViewModels,
+    required this.isColorModifier,
   });
 
   static ColorsSheetUiState defaultObj() => ColorsSheetUiState(
@@ -47,6 +49,7 @@ class ColorsSheetUiState {
         selectedIds: [],
         colors: [],
         searchViewModels: [],
+        isColorModifier: false,
       );
 
   ColorsSheetUiState copyWith({
@@ -61,6 +64,7 @@ class ColorsSheetUiState {
     List<int>? selectedIds,
     List<ColorModel>? colors,
     List<ColorViewModel>? searchViewModels,
+    bool? isColorModifier,
   }) =>
       ColorsSheetUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -74,5 +78,6 @@ class ColorsSheetUiState {
         selectedIds: selectedIds ?? this.selectedIds,
         colors: colors ?? this.colors,
         searchViewModels: searchViewModels ?? this.searchViewModels,
+        isColorModifier: isColorModifier ?? this.isColorModifier,
       );
 }

@@ -1,8 +1,8 @@
-import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/core/values/app_fonts.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/values/app_fonts.dart';
+import 'package:birds_mobile/app/core/values/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

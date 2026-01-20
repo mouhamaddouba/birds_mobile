@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
-import 'package:bird_matching_app/app/global_widgets/app_bottom_sheet_template_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
+import 'package:birds_mobile/app/global_widgets/app_bottom_sheet_template_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import 'providers/birds_sheet_controller_provider.dart';
 import 'birds_sheet_content.dart';

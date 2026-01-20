@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
-import 'package:bird_matching_app/app/features/generic/date_time_picker_sheet/widgets/views/date_time_picker_sheet_header_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_bottom_sheet_template_widget.dart';
+import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
+import 'package:birds_mobile/app/features/generic/date_time_picker_sheet/widgets/views/date_time_picker_sheet_header_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_bottom_sheet_template_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/object_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/object_extensions.dart';
 
 class ProvidersObservers extends ProviderObserver {
   @override

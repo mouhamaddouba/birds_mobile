@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
 import 'package:collection/collection.dart';
 
 import '../../../birds/birds/models/bird.dart';
@@ -14,6 +14,8 @@ class Vaccine {
   final DateTime? updatedAt;
   final Bird? bird;
   final VaccineType? vaccineType;
+  final String? frequency;
+  final DateTime? endDate;
 
   Vaccine({
     required this.id,
@@ -26,6 +28,8 @@ class Vaccine {
     required this.updatedAt,
     required this.bird,
     required this.vaccineType,
+    this.frequency,
+    this.endDate,
   });
 
   factory Vaccine.fromJson(Map<String, dynamic> json) {
@@ -33,7 +37,6 @@ class Vaccine {
       id: json['id'] as int?,
       birdId: int.tryParse(json['bird_id'] ?? ''),
       vaccineTypeId: int.tryParse(json['vaccine_type_id'] ?? ''),
-      // dateAdministered: DateTime.tryParse(json['date_administered'] ?? ''),
       dateAdministered: json['date_administered'] == null ? null : (json['date_administered'] as String).parseToDateTime,
       nextDueDate: json['next_due_date'] == null ? null : (json['next_due_date'] as String).parseToDateTime,
       notes: json['notes'] as String?,
@@ -41,6 +44,8 @@ class Vaccine {
       updatedAt: json['updated_at'] == null ? null : (json['updated_at'] as String).parseToDateTime,
       bird: json['bird'] != null ? Bird.fromJson(json['bird']) : null,
       vaccineType: json['vaccine_type'] != null ? VaccineType.fromJson(json['vaccine_type']) : null,
+      frequency: json['frequency'] as String?,
+      endDate: json['end_date'] == null ? null : (json['end_date'] as String).parseToDateTime,
     );
   }
 
@@ -56,6 +61,8 @@ class Vaccine {
       'updated_at': updatedAt?.toIso8601String(),
       'bird': bird?.toJson(),
       'vaccine_type': vaccineType?.toJson(),
+      'frequency': frequency,
+      'end_date': endDate?.toIso8601String(),
     };
   }
 
@@ -74,6 +81,9 @@ class Vaccine {
     Bird? bird,
     bool clearBird = false,
     VaccineType? vaccineType,
+    String? frequency,
+    DateTime? endDate,
+    bool clearEndDate = false,
   }) {
     return Vaccine(
       id: id ?? this.id,
@@ -86,6 +96,8 @@ class Vaccine {
       updatedAt: updatedAt ?? this.updatedAt,
       bird: clearBird ? null : bird ?? this.bird,
       vaccineType: vaccineType ?? this.vaccineType,
+      frequency: frequency ?? this.frequency,
+      endDate: clearEndDate ? null : endDate ?? this.endDate,
     );
   }
 
@@ -102,6 +114,8 @@ class Vaccine {
       updatedAt: null,
       bird: null,
       vaccineType: null,
+      frequency: null,
+      endDate: null,
     );
   }
 }

@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 
 import '../../../../birds/birds/models/bird.dart';
 

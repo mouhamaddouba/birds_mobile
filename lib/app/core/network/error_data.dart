@@ -9,18 +9,11 @@ class AppError {
 
   factory AppError.fromJson(
     Map<String, dynamic> json,
-  ) {
-    final propertyName = json.keys.first;
-    final messages = json.values.first as List<dynamic>;
-    final errorMessages = messages
-        .map(
-          (element) => element.toString(),
-        )
-        .toList();
-
-    return AppError(
-      propertyName: propertyName,
-      errorMessages: errorMessages,
-    );
-  }
+  ) =>
+      AppError(
+        propertyName: json['propertyName'],
+        errorMessages: List<String>.from(
+          json['errorMessages'],
+        ),
+      );
 }

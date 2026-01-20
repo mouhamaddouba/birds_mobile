@@ -62,6 +62,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
     ) onFailure,
     required List<int> selectedIds,
     required bool isSingleSelectionMode,
+    bool isColorModifier = false,
   }) {
     state = state.copyWith(
       paging: state.paging.copyWith(
@@ -70,6 +71,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
       ),
       selectedIds: selectedIds,
       isSingleSelectionMode: isSingleSelectionMode,
+      isColorModifier: isColorModifier,
       isLoading: true,
       viewModels: [],
     );
@@ -178,7 +180,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
       apiCallerProvider,
     );
     await apiCaller.get(
-      url: AppUrls.colors,
+      url: state.isColorModifier ? AppUrls.colorModifiers : AppUrls.colors,
       token: await ref
           .read(
             authServiceProvider,
@@ -206,9 +208,9 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
           return;
         }
 
-        var viewModels = [];
+        final viewModels = <ColorViewModel>[];
         viewModels.addAll(
-          networkResponse.dataList!.map(
+          networkResponse.dataList.map(
             (e) => ColorViewModel(
               data: e,
               isSelected: state.selectedIds.contains(
@@ -220,7 +222,7 @@ class ColorsSheetController extends AutoDisposeNotifier<ColorsSheetUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          colors: networkResponse.dataList!,
+          colors: networkResponse.dataList,
           viewModels: [
             ...viewModels,
           ],

@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import 'ui/account_ui_state.dart';
 

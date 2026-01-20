@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/features/@application/articles/model/artical.dart';
-import 'package:bird_matching_app/app/features/@application/articles/presentation/articles/view_models/category_view_model.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/features/@application/articles/model/artical.dart';
+import 'package:birds_mobile/app/features/@application/articles/presentation/articles/view_models/category_view_model.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:collection/collection.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -88,7 +88,7 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
         List<CategoryViewModel>? newViewModel = [];
 
         newViewModel = networkResponse.dataList
-            ?.mapIndexed(
+            .mapIndexed(
               (index, element) => CategoryViewModel(
                 data: element,
                 isSelected: false,
@@ -208,7 +208,7 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          viewModels: networkResponse.dataList!
+          viewModels: networkResponse.dataList
               .map(
                 (element) => ArticleViewModel(
                   data: element,

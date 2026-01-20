@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/prevention_upsert/providers/prevention_upsert_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/preventions/presentation/prevention_upsert/providers/prevention_upsert_controller_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../core/values/app_dimensions.dart';
@@ -18,10 +18,9 @@ class PreventionUpsertAppBarView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-
     final isLoading = ref.watch(
       preventionUpsertControllerProvider.select(
-            (value) => value.isLoading,
+        (value) => value.isLoading,
       ),
     );
 
@@ -62,7 +61,6 @@ class PreventionUpsertAppBarView extends ConsumerWidget {
             maxLines: 1,
           ),
         ),
-
 
         if (!clearEditingMode)
           AppIconWidget(

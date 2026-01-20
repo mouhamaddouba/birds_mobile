@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/features/@application/auth/presentation/login/models/login_response_dto.dart';
+import 'package:birds_mobile/app/features/@application/auth/presentation/login/models/login_response_dto.dart';
 
 import 'auth_token_dto.dart';
 

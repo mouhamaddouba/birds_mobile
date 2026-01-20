@@ -1,11 +1,11 @@
-import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
+import 'package:birds_mobile/app/global_pages/app_base_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_profile_app_bar_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_profile_app_bar_widget.dart';
 
 import 'app_about_content.dart';
 import 'providers/app_about_controller_provider.dart';

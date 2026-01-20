@@ -119,7 +119,7 @@ class AppStorage {
     required T defaultValue,
   }) async {
     assert(
-    AppStorageKeys.securedKeys.contains(
+      AppStorageKeys.securedKeys.contains(
         key,
       ),
       'Warning: Do not use this method for NON secured keys, use the regular method instead.',
@@ -155,7 +155,7 @@ class AppStorage {
     required T value,
   }) async {
     assert(
-    AppStorageKeys.securedKeys.contains(
+      AppStorageKeys.securedKeys.contains(
         key,
       ),
       'Warning: Do not use this method for NON secured keys, use the regular method instead.',
@@ -175,7 +175,7 @@ class AppStorage {
     required String key,
   }) async {
     assert(
-    AppStorageKeys.securedKeys.contains(
+      AppStorageKeys.securedKeys.contains(
         key,
       ),
       'Warning: Do not use this method for NON secured keys, use the regular method instead.',

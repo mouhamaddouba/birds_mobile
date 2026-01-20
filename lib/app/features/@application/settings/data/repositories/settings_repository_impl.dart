@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
-import 'package:bird_matching_app/app/core/data/data_state.dart';
-import 'package:bird_matching_app/app/core/error/exception_mappers.dart';
-import 'package:bird_matching_app/app/core/error/exceptions.dart';
-import 'package:bird_matching_app/app/core/error/failures.dart';
-import 'package:bird_matching_app/app/core/log/app_log_utils.dart';
-import 'package:bird_matching_app/app/features/@application/settings/domain/entities/mappers/general_setting_mappers.dart';
+import 'package:birds_mobile/app/core/data/data_state.dart';
+import 'package:birds_mobile/app/core/error/exception_mappers.dart';
+import 'package:birds_mobile/app/core/error/exceptions.dart';
+import 'package:birds_mobile/app/core/error/failures.dart';
+import 'package:birds_mobile/app/core/log/app_log_utils.dart';
+import 'package:birds_mobile/app/features/@application/settings/domain/entities/mappers/general_setting_mappers.dart';
 
 import '../../domain/entities/general_setting.dart';
 import '../../domain/repositories/settings_repository.dart';

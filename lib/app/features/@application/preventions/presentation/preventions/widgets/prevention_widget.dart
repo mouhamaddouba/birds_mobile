@@ -1,15 +1,15 @@
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/enums/date_time_type_enum.dart';
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
+import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_list_tile_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
 
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../../l10n/providers/app_localization_provider.dart';
@@ -46,7 +46,6 @@ class PreventionWidget extends ConsumerWidget {
     final localeKey = appLocalization.getLocaleKey();
 
     final locale = localeKey.split('_').first;
-
 
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';

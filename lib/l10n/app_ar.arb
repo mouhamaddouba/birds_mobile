@@ -127,10 +127,21 @@
   "language": "اللفة",
   "arabic": "العربية",
   "english": "الأنكليزية",
-  "nameRequired": "الاسم مطلوب"
-
+  "nameRequired": "الاسم مطلوب",
+  "birdOfTheDay": "طائر اليوم",
+  "birdOTD": "طائر اليوم",
+  "thePatterns": "الأنماط",
+  "patterns": "الأنماط",
+  "choosePattern": "اختر النمط",
+  "eggDates": "مواعيد البيض",
+  "colorModifier": "معدل اللون",
+  "frequency": "التكرار",
+  "endDate": "تاريخ الانتهاء",
+  "select": "اختر",
+  "dosageTasks": "مهام الجرعة",
+  "healthTrackingSubtitle": "تتبع ومراقبة صحة شاملة لطيورك",
+  "searchAndFilter": "البحث والتصفية",
+  "allYears": "كل السنوات",
+  "all": "الكل",
+  "clearFilters": "مسح الفلاتر"
 }
-
-
-
-

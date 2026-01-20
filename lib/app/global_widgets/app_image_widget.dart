@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets_provider.dart';
-import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets_provider.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 
 import '../core/values/app_dimensions.dart';
 import 'app_progress_widget.dart';

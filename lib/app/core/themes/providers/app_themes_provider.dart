@@ -1,6 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
-import 'package:bird_matching_app/app/core/themes/app_themes.dart';
+import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
+import 'package:birds_mobile/app/core/themes/app_themes.dart';
 
 final appThemesProvider = Provider<AppThemes>(
   (ref) {

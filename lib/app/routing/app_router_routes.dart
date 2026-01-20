@@ -1,14 +1,14 @@
-import 'package:bird_matching_app/app/features/@application/account/presentation/account_update/account_update_page.dart';
-import 'package:bird_matching_app/app/features/@application/account/presentation/app_about/app_about_page.dart';
-import 'package:bird_matching_app/app/features/@application/account/presentation/app_contact/app_contact_page.dart';
-import 'package:bird_matching_app/app/features/@application/account/presentation/app_privacy/app_privacy_page.dart';
-import 'package:bird_matching_app/app/features/@application/account/presentation/password_update/password_update_page.dart';
-import 'package:bird_matching_app/app/features/@application/articles/presentation/article_details/article_details_page.dart';
-import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
-import 'package:bird_matching_app/app/features/@application/auth/presentation/login/login_page.dart';
-import 'package:bird_matching_app/app/features/@application/auth/presentation/register/register_page.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
+import 'package:birds_mobile/app/features/@application/account/presentation/account_update/account_update_page.dart';
+import 'package:birds_mobile/app/features/@application/account/presentation/app_about/app_about_page.dart';
+import 'package:birds_mobile/app/features/@application/account/presentation/app_contact/app_contact_page.dart';
+import 'package:birds_mobile/app/features/@application/account/presentation/app_privacy/app_privacy_page.dart';
+import 'package:birds_mobile/app/features/@application/account/presentation/password_update/password_update_page.dart';
+import 'package:birds_mobile/app/features/@application/articles/presentation/article_details/article_details_page.dart';
+import 'package:birds_mobile/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
+import 'package:birds_mobile/app/features/@application/auth/presentation/login/login_page.dart';
+import 'package:birds_mobile/app/features/@application/auth/presentation/register/register_page.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
+import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

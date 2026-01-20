@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:bird_matching_app/l10n/app_localization.dart';
-import 'package:bird_matching_app/l10n/providers/app_localization_provider.dart';
+import 'package:birds_mobile/l10n/app_localization.dart';
+import 'package:birds_mobile/l10n/providers/app_localization_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../app/core/storage/app_storage.dart';

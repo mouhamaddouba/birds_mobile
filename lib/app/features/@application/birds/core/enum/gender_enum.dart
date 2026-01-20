@@ -27,7 +27,7 @@ enum GenderEnum {
       none;
 
   static List<GenderEnum> get types => [
-    hen,
+        hen,
         cock,
       ];
 }

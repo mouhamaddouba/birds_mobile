@@ -16,8 +16,8 @@ class HealthInfo {
   static HealthInfo defaultObj() {
     return HealthInfo(
       vaccineTypes: [],
-      diseaseTypes:  [],
-      preventionTypes:  [],
+      diseaseTypes: [],
+      preventionTypes: [],
     );
   }
 

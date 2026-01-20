@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
 
 class BirdImageWidget extends StatelessWidget {
   final String? image;

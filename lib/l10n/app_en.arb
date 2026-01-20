@@ -127,5 +127,21 @@
   "language": "Language",
   "arabic": "Arabic",
   "english": "English",
-  "nameRequired": "Name required"
+  "nameRequired": "Name required",
+  "birdOfTheDay": "Bird of the Day",
+  "birdOTD": "Bird OTD",
+  "thePatterns": "The patterns",
+  "patterns": "Patterns",
+  "choosePattern": "Choose pattern",
+  "eggDates": "Egg Dates",
+  "colorModifier": "Color Modifier",
+  "frequency": "Frequency",
+  "endDate": "End Date",
+  "select": "Select",
+  "dosageTasks": "Dosage Tasks",
+  "healthTrackingSubtitle": "Comprehensive health tracking and monitoring for your birds",
+  "searchAndFilter": "Search and Filter",
+  "allYears": "All Years",
+  "all": "All",
+  "clearFilters": "Clear Filters"
 }

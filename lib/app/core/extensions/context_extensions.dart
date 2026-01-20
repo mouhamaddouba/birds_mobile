@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/l10n/localizations/app_localizations.dart';
+import 'package:birds_mobile/l10n/localizations/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../global_widgets/app_button_widget.dart';
@@ -79,6 +79,7 @@ extension ContextExtensions on BuildContext {
       },
     );
   }
+
   Future<T?> showAppModalBottomSheet<T>({
     required Widget widget,
     String? barrierLabel,
@@ -120,5 +121,4 @@ extension ContextExtensions on BuildContext {
       anchorPoint: anchorPoint,
     );
   }
-
 }

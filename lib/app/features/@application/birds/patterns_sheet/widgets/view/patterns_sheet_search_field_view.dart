@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
+
+import '../../hooks/patterns_sheet_search_hook.dart';
+import '../../providers/patterns_sheet_controller_provider.dart';
+
+class PatternsSheetSearchFieldView extends HookConsumerWidget {
+  const PatternsSheetSearchFieldView({
+    super.key,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final searchTextEditingController = usePatternsSheetSearch(
+      ref: ref,
+      initialText: '',
+    );
+
+    final searchText = ref.watch(
+      patternsSheetControllerProvider.select(
+        (value) => value.search,
+      ),
+    );
+
+    return AppTextFieldWidget(
+      height: AppDimensions.height40,
+      hintText: context.localization.search,
+      textController: searchTextEditingController,
+      maxLines: 1,
+      textInputAction: TextInputAction.search,
+      onFieldSubmitted: (
+        String text,
+      ) {
+        ref
+            .read(
+              patternsSheetControllerProvider.notifier,
+            )
+            .searchViewModel(
+              search: text,
+            );
+      },
+      prefixIconData: Icons.search,
+      suffixIconData: searchText == null || searchText.isEmpty == true ? null : Icons.clear,
+      onSuffixIconTap: () {
+        ref
+            .read(
+              patternsSheetControllerProvider.notifier,
+            )
+            .clearSearch(
+              controller: searchTextEditingController,
+              onFailure: (
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: dialogTypeEnum,
+                );
+              },
+            );
+      },
+      textAlign: TextAlign.start,
+    );
+  }
+}

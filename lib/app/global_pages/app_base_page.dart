@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/themes/providers/app_themes_provider.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/themes/providers/app_themes_provider.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
 
 import '../core/themes/providers/is_dark_mode_provider.dart';
 import '../core/utils/app_ui_utils.dart';

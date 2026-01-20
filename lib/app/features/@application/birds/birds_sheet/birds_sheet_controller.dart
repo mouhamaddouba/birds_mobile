@@ -1,5 +1,5 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -233,7 +233,7 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
           return;
         }
 
-        final viewModels = networkResponse.dataList!
+        final viewModels = networkResponse.dataList
             .map(
               (element) => BirdViewModel(
                 data: Bird(
@@ -243,12 +243,14 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
                   sireId: element.sireId,
                   damId: element.damId,
                   colorId: element.colorId,
+                  colorModifierId: element.colorModifierId,
                   hatchYear: element.hatchYear,
                   ringNumber: element.ringNumber,
                   sex: element.sex,
                   status: element.status,
                   remarks: element.remarks,
                   isFoster: element.isFoster,
+                  eggDates: element.eggDates,
                   cageNumber: element.cageNumber,
                   maleRingNumber: element.maleRingNumber,
                   henRingNumber: element.henRingNumber,
@@ -256,8 +258,10 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
                   updatedAt: element.updatedAt,
                   deletedAt: element.deletedAt,
                   markings: element.markings,
+                  patterns: element.patterns,
                   primaryImage: element.primaryImage,
                   color: element.color,
+                  colorModifier: element.colorModifier,
                   images: element.images,
                   sire: element.sire,
                   dam: element.dam,

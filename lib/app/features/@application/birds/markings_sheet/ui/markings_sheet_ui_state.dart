@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
 
 import '../view_models/marking_view_model.dart';
 

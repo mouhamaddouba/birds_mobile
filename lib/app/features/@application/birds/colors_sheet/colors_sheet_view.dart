@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -13,12 +13,14 @@ class ColorsSheetView extends ConsumerStatefulWidget {
   final String? title;
   final List<int> selectedIds;
   final bool isSingleSelectionMode;
+  final bool isColorModifier;
 
   const ColorsSheetView({
     super.key,
     this.title,
     required this.selectedIds,
     this.isSingleSelectionMode = false,
+    this.isColorModifier = false,
   });
 
   @override
@@ -30,6 +32,7 @@ class _ColorsSheetViewState extends ConsumerState<ColorsSheetView> {
   Widget build(
     BuildContext context,
   ) {
+    // Sheet template
     return AppBottomSheetTemplateWidget(
       header: ColorsSheetHeaderView(
         title: widget.title,
@@ -47,9 +50,11 @@ class _ColorsSheetViewState extends ConsumerState<ColorsSheetView> {
         final controller = ref.read(
           colorsSheetControllerProvider.notifier,
         );
+
         controller.afterViewReady(
           selectedIds: widget.selectedIds,
           isSingleSelectionMode: widget.isSingleSelectionMode,
+          isColorModifier: widget.isColorModifier,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

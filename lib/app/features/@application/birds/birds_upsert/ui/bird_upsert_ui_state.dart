@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
 
 class BirdUpsertUiState {
   final bool isLoading;

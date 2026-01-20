@@ -73,7 +73,6 @@ enum AppRouterEnum {
     name: 'preventions',
   ),
 
-
   // Disease Upsert
   diseaseUpsert(
     path: '/diseaseUpsert',

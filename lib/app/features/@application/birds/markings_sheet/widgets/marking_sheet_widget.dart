@@ -1,12 +1,12 @@
-import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_container_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 
 import '../../../../../../l10n/app_localization.dart';
 import '../../../../../../l10n/providers/app_localization_provider.dart';
@@ -80,7 +80,6 @@ class MarkingSheetWidget extends ConsumerWidget {
         );
       },
       child: AppTextWidget(
-
         marking.name[locale] ?? AppConstants.dashToken,
         textColor: AppColors.black07,
         fontSize: AppDimensions.fontSize18,

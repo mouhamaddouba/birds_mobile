@@ -1,7 +1,7 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
-import 'package:bird_matching_app/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_search_field_view.dart';
-import 'package:bird_matching_app/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_submit_view.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:birds_mobile/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_search_field_view.dart';
+import 'package:birds_mobile/app/features/@application/birds/colors_sheet/widgets/view/colors_sheet_submit_view.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';

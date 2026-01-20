@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:bird_matching_app/app/core/env/enums/flavor_enum.dart';
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
-import 'package:bird_matching_app/app/core/themes/themes_data/theme_01/theme_01_flavors_colors_light.dart';
+import 'package:birds_mobile/app/core/env/enums/flavor_enum.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/themes/themes_data/theme_01/theme_01_flavors_colors_light.dart';
 
 abstract class Theme01ColorsLight {
   static Color get primary {

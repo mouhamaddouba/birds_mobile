@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:bird_matching_app/app/core/data/data_state.dart';
-import 'package:bird_matching_app/app/core/error/failures.dart';
+import 'package:birds_mobile/app/core/data/data_state.dart';
+import 'package:birds_mobile/app/core/error/failures.dart';
 
 import '../entities/general_setting.dart';
 

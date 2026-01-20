@@ -1,22 +1,22 @@
-import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_constants.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/routing/birds_routing.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/widgets/bird/bird_menu_widget.dart';
-import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_image_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
-import 'package:bird_matching_app/l10n/app_localization.dart';
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:birds_mobile/app/core/storage/app_storage.dart';
+import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/core/values/constants/app_constants.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/routing/birds_routing.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/widgets/bird/bird_menu_widget.dart';
+import 'package:birds_mobile/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/l10n/app_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -74,6 +74,7 @@ class BirdWidget extends HookConsumerWidget {
         final controller = ref.read(
           birdsControllerProvider.notifier,
         );
+
         controller.getAllBirds(
           onFailure: (
             message,
@@ -89,14 +90,16 @@ class BirdWidget extends HookConsumerWidget {
       onLongPress: () async {
         showModalBottomSheet(
           context: context,
-          builder: (context) {
-            // widget: const
+          builder: (
+            context,
+          ) {
             return GeneralOperationSheetView(
               withDelete: true,
               onDelete: () {
                 final controller = ref.read(
                   birdsControllerProvider.notifier,
                 );
+
                 controller.delete(
                   id: bird.id,
                   onFailure: (
@@ -109,6 +112,7 @@ class BirdWidget extends HookConsumerWidget {
                     );
                   },
                 );
+
                 context.pop();
               },
             );
@@ -120,21 +124,19 @@ class BirdWidget extends HookConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // List before expanded
+            // List content row
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Image
+                // Bird Image
                 AppImageWidget(
                   path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
-                  // path: AppAssets.birdsBackground,
                   height: AppDimensions.height100,
                   width: AppDimensions.width100,
                   fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
-                  // fit: isImageNull ? BoxFit.contain : BoxFit.cover,
                 ),
 
-                // Row content card
+                // Bird Details
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(
@@ -143,12 +145,16 @@ class BirdWidget extends HookConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Header info (Ring/Cage Number and Menu)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            // Ring Number for normal birds, Cage Number for foster birds
                             AppTextWidget(
-                              bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken,
+                              bird.isFoster
+                                  ? '${context.localization.cageNumber}: ${bird.cageNumber ?? AppConstants.dashToken}'
+                                  : (bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken),
                               textColor: AppColors.black07,
                               fontSize: AppDimensions.fontSize18,
                               fontWeight: FontWeight.w700,
@@ -164,9 +170,8 @@ class BirdWidget extends HookConsumerWidget {
                           ],
                         ),
 
-                        // Color const
+                        // Color view
                         AppLabelValueWidget(
-                          // label: context.localization.color,
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -185,55 +190,95 @@ class BirdWidget extends HookConsumerWidget {
                           bottom: AppDimensions.marginOrPadding04,
                         ),
 
-                        AppLabelValueWidget(
-                          // label: context.localization.markings,
-                          labelTextColor: AppColors.black03,
-                          labelFontSize: AppDimensions.fontSize14,
-                          labelFontWeight: FontWeight.w400,
-                          isVertical: false,
-                          isSpaceBetween: false,
-                          valueWidget: Expanded(
-                            child: AppTextWidget(
-                              bird.markings.isEmpty
-                                  ? context.localization.noFound
-                                  : bird.markings
-                                      .map(
-                                        (e) => e.name[locale],
-                                      )
-                                      .toList()
-                                      .join('_'),
-                              textColor: AppColors.black03,
-                              fontSize: AppDimensions.fontSize14,
-                              fontWeight: FontWeight.w700,
-                              maxLines: AppConstants.maxLines1,
+                        // Markings (normal birds only)
+                        if (!bird.isFoster)
+                          AppLabelValueWidget(
+                            labelTextColor: AppColors.black03,
+                            labelFontSize: AppDimensions.fontSize14,
+                            labelFontWeight: FontWeight.w400,
+                            isVertical: false,
+                            isSpaceBetween: false,
+                            valueWidget: Expanded(
+                              child: AppTextWidget(
+                                bird.markings.isEmpty
+                                    ? context.localization.noFound
+                                    : bird.markings
+                                        .map(
+                                          (e) => e.name[locale],
+                                        )
+                                        .toList()
+                                        .join('_'),
+                                textColor: AppColors.black03,
+                                fontSize: AppDimensions.fontSize14,
+                                fontWeight: FontWeight.w700,
+                                maxLines: AppConstants.maxLines1,
+                              ),
                             ),
+                          ).addMargin(
+                            bottom: AppDimensions.marginOrPadding04,
                           ),
-                        ).addMargin(
-                          bottom: AppDimensions.marginOrPadding04,
-                        ),
 
+                        // Patterns (normal birds only)
+                        if (!bird.isFoster)
+                          AppLabelValueWidget(
+                            labelTextColor: AppColors.black03,
+                            labelFontSize: AppDimensions.fontSize14,
+                            labelFontWeight: FontWeight.w400,
+                            isVertical: false,
+                            isSpaceBetween: false,
+                            valueWidget: Expanded(
+                              child: AppTextWidget(
+                                bird.patterns.isEmpty
+                                    ? context.localization.noFound
+                                    : bird.patterns
+                                        .map(
+                                          (e) => e.name[locale],
+                                        )
+                                        .toList()
+                                        .join('_'),
+                                textColor: AppColors.black03,
+                                fontSize: AppDimensions.fontSize14,
+                                fontWeight: FontWeight.w700,
+                                maxLines: AppConstants.maxLines1,
+                              ),
+                            ),
+                          ).addMargin(
+                            bottom: AppDimensions.marginOrPadding04,
+                          ),
+
+                        // Bottom row (Hatch Year/Foster badge and Status)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            // HatchYear
-                            AppTextWidget(
-                              bird.hatchYear.toString(),
-                              textColor: AppColors.black07,
-                              fontSize: AppDimensions.fontSize16,
-                              fontWeight: FontWeight.w500,
-                              maxLines: AppConstants.maxLines1,
-                              isFlexible: true,
-                            ),
+                            // HatchYear for normal birds, Foster badge for foster birds
+                            if (bird.isFoster)
+                              AppTextWidget(
+                                context.localization.foster,
+                                textColor: Colors.white,
+                                backgroundColor: AppColors.blue,
+                                withBackground: true,
+                                backgroundRadius: AppDimensions.radius04,
+                                fontSize: AppDimensions.fontSize12,
+                                fontWeight: FontWeight.w600,
+                              )
+                            else
+                              AppTextWidget(
+                                bird.hatchYear.toString(),
+                                textColor: AppColors.black07,
+                                fontSize: AppDimensions.fontSize16,
+                                fontWeight: FontWeight.w500,
+                                maxLines: AppConstants.maxLines1,
+                                isFlexible: true,
+                              ),
 
-                            // Status
+                            // Health Status
                             AppTextWidget(
                               ref.watch(
                                 birdUpsertHealthStatusTranslationProvider(
                                   bird.status,
                                 ),
                               ),
-                              textColor:
-                                  bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key ? Colors.white : Colors.white,
+                              textColor: Colors.white,
                               backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
                                   ? AppColors.red01
                                   : AppColors.green07,
@@ -248,7 +293,6 @@ class BirdWidget extends HookConsumerWidget {
                                 iconPath: AppAssets.healthy,
                                 size: AppDimensions.iconSize16,
                                 color: AppColors.white01,
-                                // color: status.color,
                               ),
                             ),
                           ],
@@ -256,7 +300,7 @@ class BirdWidget extends HookConsumerWidget {
                       ],
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ],

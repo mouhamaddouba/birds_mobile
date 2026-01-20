@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/providers/preventions_controller_provider.dart';
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/providers/preventions_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
 
 import '../../hook/prevention_upsert_dosage_hook.dart';
 import '../../providers/prevention_upsert_controller_provider.dart';
@@ -33,20 +33,21 @@ class PreventionUpsertDosageFieldView extends HookConsumerWidget {
     final dosage = prevention.dosage;
 
     final dosageTextEditingController = usePreventionUpsertDosage(
-      initialText: dosage ?? '',
+      initialText: dosage,
       ref: ref,
     );
 
     useEffect(
       () {
         if (dosageTextEditingController.text != dosage) {
-          dosageTextEditingController.text = dosage ?? '';
+          dosageTextEditingController.text = dosage;
         }
 
         return () {};
       },
     );
 
+    // Dosage input field
     return AppLabelValueWidget(
       label: context.localization.dosage,
       valueWidget: AppTextFieldWidget(
@@ -55,7 +56,7 @@ class PreventionUpsertDosageFieldView extends HookConsumerWidget {
         enableSuggestions: false,
         autocorrect: false,
         textController: dosageTextEditingController,
-        text: dosage ?? '',
+        text: dosage,
         hintText: ' ',
         maxLines: 2,
         minLines: 2,

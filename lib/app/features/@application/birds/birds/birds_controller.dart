@@ -1,13 +1,14 @@
-import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/view_models/bird_view_model.dart';
+import 'dart:math';
+import 'package:birds_mobile/app/core/network/api_caller_provider.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/features/@application/auth/providers/auth_service_provider.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/view_models/bird_view_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'ui/birds_ui_state.dart';
 
 class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
@@ -85,12 +86,12 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     );
     await apiCaller.get(
       url: AppUrls.birdsGetAll(
-        state.perPage,
+        state.page,
         state.search,
         state.sex,
         state.status,
         state.colorId,
-        state.hatchYear,
+        state.year,
         state.isFoster == true ? 1 : 0,
       ),
       token: await ref
@@ -122,7 +123,7 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          viewModels: networkResponse.dataList!
+          viewModels: networkResponse.dataList
               .map(
                 (element) => BirdViewModel(
                   bird: element,
@@ -130,6 +131,8 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
               )
               .toList(),
         );
+
+        _updateBirdOfTheDay();
       },
       onError: (
         key,
@@ -252,6 +255,7 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     state = state.copyWith(
       showBirds: true,
       isFoster: true,
+      page: 1, // Reset to page 1
     );
 
     getAllBirds(
@@ -268,6 +272,32 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     state = state.copyWith(
       showBirds: true,
       isFoster: false,
+      page: 1, // Reset to page 1
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
+  void updateFilter({
+    String? search,
+    String? sex,
+    String? status,
+    int? colorId,
+    int? year,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      search: search ?? state.search,
+      sex: sex ?? state.sex,
+      status: status ?? state.status,
+      colorId: colorId ?? state.colorId,
+      year: year ?? state.year,
+      page: 1, // Reset to page 1 on filter change
     );
 
     getAllBirds(
@@ -340,6 +370,26 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
   ///endregion Events
 
   ///region Private functions
+  void _updateBirdOfTheDay() {
+    if (state.viewModels.isEmpty) {
+      state = state.copyWith(
+        birdOfTheDay: null,
+      );
+      return;
+    }
+
+    // Seed Random with the current date (YYYYMMDD) to ensure the same bird is picked all day
+    final now = DateTime.now();
+    final seed = now.year * 10000 + now.month * 100 + now.day;
+    final random = Random(seed);
+
+    final index = random.nextInt(
+      state.viewModels.length,
+    );
+    state = state.copyWith(
+      birdOfTheDay: state.viewModels[index],
+    );
+  }
 
   ///endregion Private functions
 }

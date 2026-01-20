@@ -1,71 +1,76 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds/view_models/bird_view_model.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/view_models/bird_view_model.dart';
 
 class BirdsUiState {
   final bool isLoading;
-  final int perPage;
+  final int page;
   final String search;
   final String sex;
   final String status;
   final int? colorId;
-  final int? hatchYear;
+  final int? year;
   final bool isFoster;
   final bool showBirds;
   final int? markingId;
   final List<BirdViewModel> viewModels;
+  final BirdViewModel? birdOfTheDay;
 
   BirdsUiState({
     required this.isLoading,
-    required this.perPage,
+    required this.page,
     required this.search,
     required this.sex,
     required this.status,
     required this.colorId,
-    required this.hatchYear,
+    required this.year,
     required this.isFoster,
     required this.showBirds,
     required this.markingId,
     required this.viewModels,
+    this.birdOfTheDay,
   });
 
   BirdsUiState.defaultObj()
       : this(
           isLoading: true,
-          perPage: 15,
+          page: 1,
           search: '',
           sex: '',
           status: '',
           colorId: null,
-          hatchYear: null,
+          year: null,
           isFoster: false,
           showBirds: false,
           markingId: null,
           viewModels: [],
+          birdOfTheDay: null,
         );
 
   BirdsUiState copyWith({
     bool? isLoading,
-    int? perPage,
+    int? page,
     String? search,
     String? sex,
     String? status,
     int? colorId,
-    int? hatchYear,
+    int? year,
     bool? isFoster,
     bool? showBirds,
     int? markingId,
     List<BirdViewModel>? viewModels,
+    BirdViewModel? birdOfTheDay,
   }) =>
       BirdsUiState(
         isLoading: isLoading ?? this.isLoading,
-        perPage: perPage ?? this.perPage,
+        page: page ?? this.page,
         search: search ?? this.search,
         sex: sex ?? this.sex,
         status: status ?? this.status,
-        hatchYear: hatchYear ?? this.hatchYear,
+        year: year ?? this.year,
         isFoster: isFoster ?? this.isFoster,
         showBirds: showBirds ?? this.showBirds,
         colorId: colorId ?? this.colorId,
         markingId: markingId ?? this.markingId,
         viewModels: viewModels ?? this.viewModels,
+        birdOfTheDay: birdOfTheDay ?? this.birdOfTheDay,
       );
 }

@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

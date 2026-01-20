@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/l10n/providers/locale_provider.dart';
+import 'package:birds_mobile/l10n/providers/locale_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

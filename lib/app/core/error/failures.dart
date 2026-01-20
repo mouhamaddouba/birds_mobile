@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
 
 import '../values/app_strings.dart';
 

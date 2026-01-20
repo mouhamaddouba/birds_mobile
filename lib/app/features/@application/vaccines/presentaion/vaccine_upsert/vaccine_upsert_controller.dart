@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
@@ -8,8 +8,8 @@ import '../../../../../core/values/constants/app_urls.dart';
 import '../../../../../routing/app_router_utils.dart';
 import '../../../auth/providers/auth_service_provider.dart';
 import '../../../birds/birds/models/bird.dart';
+import '../../domain/entities/mappers/vaccine_mappers.dart';
 import '../model/vaccine.dart';
-import '../model/vaccine_request.dart';
 import 'ui/vaccine_upsert_ui_state.dart';
 
 class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> {
@@ -101,18 +101,15 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
             authServiceProvider,
           )
           .token,
-      data: VaccineRequest(
-        id: state.vaccine.id,
-        birdIds: state.birds
-            .map(
-              (e) => e.id,
-            )
-            .toList(),
-        vaccineTypeId: state.vaccine.vaccineTypeId ?? 0,
-        administeredAt: state.vaccine.dateAdministered ?? DateTime.now(),
-        nextDueDate: state.vaccine.nextDueDate ?? DateTime.now(),
-        notes: state.vaccine.notes,
-      ).toJson(),
+      data: state.vaccine
+          .toDto(
+            birdIds: state.birds
+                .map(
+                  (e) => e.id,
+                )
+                .toList(),
+          )
+          .toJson(),
       onSuccess: (
         dynamic data,
       ) async {
@@ -174,6 +171,27 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
     state = state.copyWith(
       vaccine: state.vaccine.copyWith(
         notes: value,
+      ),
+    );
+  }
+
+  void updateFrequency({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      vaccine: state.vaccine.copyWith(
+        frequency: value,
+      ),
+    );
+  }
+
+  void updateEndDate({
+    required DateTime? value,
+  }) {
+    state = state.copyWith(
+      vaccine: state.vaccine.copyWith(
+        endDate: value,
+        clearEndDate: value == null,
       ),
     );
   }

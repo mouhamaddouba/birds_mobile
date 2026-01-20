@@ -391,4 +391,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nameRequired => 'الاسم مطلوب';
+
+  @override
+  String get birdOfTheDay => 'طائر اليوم';
+
+  @override
+  String get birdOTD => 'طائر اليوم';
+
+  @override
+  String get thePatterns => 'الأنماط';
+
+  @override
+  String get patterns => 'الأنماط';
+
+  @override
+  String get choosePattern => 'اختر النمط';
+
+  @override
+  String get eggDates => 'مواعيد البيض';
+
+  @override
+  String get colorModifier => 'معدل اللون';
+
+  @override
+  String get frequency => 'التكرار';
+
+  @override
+  String get endDate => 'تاريخ الانتهاء';
+
+  @override
+  String get select => 'اختر';
+
+  @override
+  String get dosageTasks => 'مهام الجرعة';
+
+  @override
+  String get healthTrackingSubtitle => 'تتبع ومراقبة صحة شاملة لطيورك';
+
+  @override
+  String get searchAndFilter => 'البحث والتصفية';
+
+  @override
+  String get allYears => 'كل السنوات';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get clearFilters => 'مسح الفلاتر';
 }

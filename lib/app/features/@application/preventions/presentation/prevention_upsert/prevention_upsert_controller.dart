@@ -1,14 +1,14 @@
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../../../routing/app_router_utils.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import '../../domain/entities/mappers/prevention_mappers.dart';
 import '../../models/prevention.dart';
-import '../../models/prevention_request.dart';
 import 'ui/prevention_upsert_ui_state.dart';
 
 class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiState> {
@@ -100,15 +100,11 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
             authServiceProvider,
           )
           .token,
-      data: PreventionRequest(
-        id: state.prevention.id,
-        birdIds: state.birdIds,
-        preventionTypeId: state.prevention.preventionTypeId,
-        administeredAt: state.prevention.administeredAt ?? DateTime.now(),
-        nextDueDate: state.prevention.nextDueDate ?? DateTime.now(),
-        dosage: state.prevention.dosage,
-        notes: state.prevention.notes,
-      ).toJson(),
+      data: state.prevention
+          .toDto(
+            birdIds: state.birdIds,
+          )
+          .toJson(),
       onSuccess: (
         dynamic data,
       ) async {
@@ -161,6 +157,37 @@ class PreventionUpsertController extends AutoDisposeNotifier<PreventionUpsertUiS
   }) {
     state = state.copyWith(
       birdIds: value,
+    );
+  }
+
+  void updateDosage({
+    required String value,
+  }) {
+    state = state.copyWith(
+      prevention: state.prevention.copyWith(
+        dosage: value,
+      ),
+    );
+  }
+
+  void updateFrequency({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      prevention: state.prevention.copyWith(
+        frequency: value,
+      ),
+    );
+  }
+
+  void updateEndDate({
+    required DateTime? value,
+  }) {
+    state = state.copyWith(
+      prevention: state.prevention.copyWith(
+        endDate: value,
+        clearEndDate: value == null,
+      ),
     );
   }
 

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_button_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_field_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
 
 import '../../../../../global_widgets/app_default_dialog_widget.dart';
 import 'hooks/password_update_confirm_new_password.dart';
@@ -114,11 +114,11 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                         // New password confirmation
                         AppLabelValueWidget(
-                          label:  context.localization.confirmPassword,
+                          label: context.localization.confirmPassword,
                           valueWidget: AppTextFieldWidget(
                             textController: confirmNewPasswordTextEditingController,
                             textAlign: TextAlign.start,
-                            hintText:   context.localization.confirmPassword,
+                            hintText: context.localization.confirmPassword,
                           ),
                           isRequired: true,
                         ),
@@ -134,7 +134,7 @@ class PasswordUpdateContent extends ConsumerWidget {
 
                 // Submit
                 AppButtonWidget(
-                  text:   context.localization.save,
+                  text: context.localization.save,
                   width: AppDimensions.width80,
                   height: AppDimensions.height40,
                   color: AppColors.black05,

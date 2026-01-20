@@ -24,7 +24,7 @@ class DiseaseUpsertUiState {
           isEditingMode: false,
           clearEditingMode: false,
           diseaseTypes: [],
-    birdIds: [],
+          birdIds: [],
         );
 
   DiseaseUpsertUiState copyWith({

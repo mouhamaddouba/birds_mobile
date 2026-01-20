@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:bird_matching_app/app/features/@application/auth/domain/entities/auth_user_data.dart';
+import 'package:birds_mobile/app/features/@application/auth/domain/entities/auth_user_data.dart';
 
 class AccountUpdateUiState {
   final bool isLoading;

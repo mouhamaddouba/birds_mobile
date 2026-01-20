@@ -1,9 +1,9 @@
-import 'package:bird_matching_app/app/core/data/remote_data_state.dart';
-import 'package:bird_matching_app/app/core/error/exceptions.dart';
-import 'package:bird_matching_app/app/core/network/api_caller.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/features/@application/auth/application/auth_service.dart';
+import 'package:birds_mobile/app/core/data/remote_data_state.dart';
+import 'package:birds_mobile/app/core/error/exceptions.dart';
+import 'package:birds_mobile/app/core/network/api_caller.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/features/@application/auth/application/auth_service.dart';
 
 import '../models/remote/response/settings_general_response_dto.dart';
 
@@ -24,10 +24,9 @@ class SettingsRemoteDataSourceImpl implements SettingsRemoteDataSource {
   Future<RemoteDataState<SettingsGeneralResponseDto>?> general() async {
     RemoteDataState<SettingsGeneralResponseDto>? dataState;
 
-    await apiCaller.post(
-      token: '', // await authService.token,
+    await apiCaller.get(
       url: AppUrls.settingsGeneral,
-      data: {},
+      token: '', // await authService.token,
       onSuccess: (dynamic data) {
         final networkResponse = NetworkResponse.fromJson<SettingsGeneralResponseDto>(
           data,

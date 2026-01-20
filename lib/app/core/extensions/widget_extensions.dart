@@ -85,8 +85,8 @@ extension WidgetExtensions on Widget {
   }
 
   bool _isEmptyWidget(
-      Widget? widget,
-      ) {
+    Widget? widget,
+  ) {
     return widget == null || (widget is SizedBox && (widget.width == 0.0 || widget.height == 0.0)) || widget.runtimeType == Placeholder;
   }
 }

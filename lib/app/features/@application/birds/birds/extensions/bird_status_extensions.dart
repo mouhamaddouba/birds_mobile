@@ -1,5 +1,5 @@
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 
 mixin Selectable {

@@ -1,7 +1,6 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/prevention_upsert/providers/prevention_upsert_controller_provider.dart';
-import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_label_value_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -12,10 +11,11 @@ import '../../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../../global_widgets/app_drop_down_widget.dart';
 import '../../../../../../../global_widgets/app_text_widget.dart';
-import '../../../../models/prevention.dart';
+import '../../../../models/disease.dart';
+import '../../providers/diseases_upsert_controller_provider.dart';
 
-class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
-  const PreventionUpsertPreventionTypeView({
+class DiseaseUpsertDiseaseTypeView extends HookConsumerWidget {
+  const DiseaseUpsertDiseaseTypeView({
     super.key,
   });
 
@@ -25,27 +25,27 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
     WidgetRef ref,
   ) {
     final isEditingMode = ref.watch(
-      preventionUpsertControllerProvider.select(
+      diseaseUpsertControllerProvider.select(
         (value) => value.isEditingMode,
       ),
     );
 
-    final preventionTypes = ref.watch(
-      preventionUpsertControllerProvider.select(
-        (value) => value.preventionTypes,
+    final diseaseTypes = ref.watch(
+      diseaseUpsertControllerProvider.select(
+        (value) => value.diseaseTypes,
       ),
     );
 
-    var prevention = ref
+    var disease = ref
         .read(
-          preventionUpsertControllerProvider,
+          diseaseUpsertControllerProvider,
         )
-        .prevention;
+        .disease;
 
-    final itemState = useState<PreventionType?>(
-      PreventionType.fromKey(
-        preventionTypes,
-        prevention.preventionType?.id,
+    final itemState = useState<DiseaseType?>(
+      DiseaseType.fromKey(
+        diseaseTypes,
+        disease.diseaseType?.id ?? 0,
       ),
     );
 
@@ -57,17 +57,18 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
     final locale = localeKey.split('_').first;
 
     return AppLabelValueWidget(
-      label: context.localization.preventionType,
-      valueWidget: AppDropDownWidget<PreventionType>(
+      label: context.localization.diseaseType,
+      valueWidget: AppDropDownWidget<DiseaseType>(
         isEnabled: isEditingMode,
         value: itemState.value,
-        items: preventionTypes,
+        items: diseaseTypes,
+        // isEnabled: isEditingMode,
         builder: (
           BuildContext context,
           int index,
         ) {
           return AppTextWidget(
-            preventionTypes[index].name[locale] ?? '',
+            diseaseTypes[index].name[locale] ?? '',
             withBackground: true,
             backgroundVerticalPadding: AppDimensions.marginOrPadding10,
           );
@@ -82,23 +83,23 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
           ),
         ),
         onChanged: (
-          PreventionType? value,
+          DiseaseType? value,
         ) {
           itemState.value = value;
 
-          prevention = ref
+          disease = ref
               .read(
-                preventionUpsertControllerProvider,
+                diseaseUpsertControllerProvider,
               )
-              .prevention;
+              .disease;
 
           final controller = ref.read(
-            preventionUpsertControllerProvider.notifier,
+            diseaseUpsertControllerProvider.notifier,
           );
-          controller.updatePrevention(
-            value: prevention.copyWith(
-              preventionType: value,
-              preventionTypeId: value?.id,
+          controller.updateDisease(
+            value: disease.copyWith(
+              diseaseType: value,
+              diseaseTypeId: value?.id,
             ),
           );
         },

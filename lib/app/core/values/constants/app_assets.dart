@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter/material.dart';
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
 
 @immutable
 class AppAssets {
@@ -86,4 +86,3 @@ class AppAssets {
   static final imageDefault = '$_imagesFlavors/logo/img_logo_white.png';
   static final imageTest = '$_imagesFlavors/image_test.png';
 }
-

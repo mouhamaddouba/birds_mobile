@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
-import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
+import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
+import 'package:birds_mobile/app/global_pages/app_base_page.dart';
 
 import '../../models/disease.dart';
 import 'diseases_upsert_content.dart';

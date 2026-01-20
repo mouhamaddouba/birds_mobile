@@ -1,5 +1,6 @@
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
@@ -87,7 +88,9 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
       apiCallerProvider,
     );
     await apiCaller.get(
-      url: AppUrls.healthDashboardGetAll(),
+      url: AppUrls.healthDashboardGetAll(
+        birdId: state.birdId,
+      ),
       token: await ref
           .read(
             authServiceProvider,
@@ -213,6 +216,24 @@ class HealthDashboardController extends AutoDisposeNotifier<HealthDashboardUiSta
     );
 
     getAllInfo(
+      onFailure: onFailure,
+    );
+  }
+
+  void updateBird({
+    required Bird? bird,
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      bird: bird,
+      birdId: bird?.id,
+      clearBird: bird == null,
+    );
+
+    getAll(
       onFailure: onFailure,
     );
   }

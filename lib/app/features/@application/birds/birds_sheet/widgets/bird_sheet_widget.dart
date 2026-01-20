@@ -1,12 +1,12 @@
-import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/widget_extensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_container_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 
 import '../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../core/values/app_colors.dart';
@@ -146,7 +146,7 @@ class BirdSheetWidget extends ConsumerWidget {
                         isSpaceBetween: false,
                         valueWidget: Expanded(
                           child: AppTextWidget(
-                            bird.color?.name[locale].toString()??'',
+                            bird.color?.name[locale].toString() ?? '',
                             textColor: AppColors.black03,
                             fontSize: AppDimensions.fontSize14,
                             fontWeight: FontWeight.w700,
@@ -157,6 +157,7 @@ class BirdSheetWidget extends ConsumerWidget {
                         bottom: AppDimensions.marginOrPadding04,
                       ),
 
+                      // Markings
                       AppLabelValueWidget(
                         // label: context.localization.markings,
                         labelTextColor: AppColors.black03,
@@ -169,6 +170,34 @@ class BirdSheetWidget extends ConsumerWidget {
                             bird.markings.isEmpty
                                 ? context.localization.noFound
                                 : bird.markings
+                                    .map(
+                                      (e) => e.name[locale],
+                                    )
+                                    .toList()
+                                    .join('_'),
+                            textColor: AppColors.black03,
+                            fontSize: AppDimensions.fontSize14,
+                            fontWeight: FontWeight.w700,
+                            maxLines: AppConstants.maxLines1,
+                          ),
+                        ),
+                      ).addMargin(
+                        bottom: AppDimensions.marginOrPadding04,
+                      ),
+
+                      // Patterns
+                      AppLabelValueWidget(
+                        // label: context.localization.patterns,
+                        labelTextColor: AppColors.black03,
+                        labelFontSize: AppDimensions.fontSize14,
+                        labelFontWeight: FontWeight.w400,
+                        isVertical: false,
+                        isSpaceBetween: false,
+                        valueWidget: Expanded(
+                          child: AppTextWidget(
+                            bird.patterns.isEmpty
+                                ? context.localization.noFound
+                                : bird.patterns
                                     .map(
                                       (e) => e.name[locale],
                                     )

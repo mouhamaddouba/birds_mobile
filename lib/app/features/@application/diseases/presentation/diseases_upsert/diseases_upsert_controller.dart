@@ -1,14 +1,14 @@
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/ref_extensions.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../../../routing/app_router_utils.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import '../../domain/entities/mappers/disease_mappers.dart';
 import '../../models/disease.dart';
-import '../../models/disease_request.dart';
 import 'ui/diseases_upsert_ui_state.dart';
 
 class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> {
@@ -100,16 +100,11 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
             authServiceProvider,
           )
           .token,
-      data: DiseaseRequest(
-        birdIds: state.birdIds,
-        id: state.disease.id,
-        diseaseTypeId: state.disease.diseaseTypeId,
-        diagnosedAt: state.disease.diagnosedAt?.toIso8601String(),
-        symptoms: state.disease.symptoms,
-        treatment: state.disease.treatment,
-        nextCheckupAt: state.disease.nextCheckupAt?.toIso8601String(),
-        notes: state.disease.notes,
-      ).toJson(),
+      data: state.disease
+          .toDto(
+            birdIds: state.birdIds,
+          )
+          .toJson(),
       onSuccess: (
         dynamic data,
       ) async {
@@ -183,6 +178,37 @@ class DiseaseUpsertController extends AutoDisposeNotifier<DiseaseUpsertUiState> 
     state = state.copyWith(
       disease: state.disease.copyWith(
         treatment: value,
+      ),
+    );
+  }
+
+  void updateDosage({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      disease: state.disease.copyWith(
+        dosage: value,
+      ),
+    );
+  }
+
+  void updateFrequency({
+    required String? value,
+  }) {
+    state = state.copyWith(
+      disease: state.disease.copyWith(
+        frequency: value,
+      ),
+    );
+  }
+
+  void updateEndDate({
+    required DateTime? value,
+  }) {
+    state = state.copyWith(
+      disease: state.disease.copyWith(
+        endDate: value,
+        clearEndDate: value == null,
       ),
     );
   }

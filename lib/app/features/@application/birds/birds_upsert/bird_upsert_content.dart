@@ -1,6 +1,6 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_button_view.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_form_view.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_images_view.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_button_view.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_form_view.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_images_view.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -34,7 +34,6 @@ class BirdUpsertContent extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           // Image
           BirdUpsertImagesView(),
 

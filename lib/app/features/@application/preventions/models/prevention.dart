@@ -14,6 +14,8 @@ class Prevention {
   final DateTime? updatedAt;
   final Bird? bird;
   final PreventionType? preventionType;
+  final String? frequency;
+  final DateTime? endDate;
 
   Prevention({
     required this.id,
@@ -27,6 +29,8 @@ class Prevention {
     required this.updatedAt,
     required this.bird,
     required this.preventionType,
+    this.frequency,
+    this.endDate,
   });
 
   factory Prevention.fromJson(Map<String, dynamic> json) {
@@ -42,6 +46,8 @@ class Prevention {
       updatedAt: DateTime.parse(json['updated_at']),
       bird: Bird.fromJson(json['bird']),
       preventionType: PreventionType.fromJson(json['prevention_type']),
+      frequency: json['frequency'] as String?,
+      endDate: json['end_date'] == null ? null : DateTime.parse(json['end_date']),
     );
   }
 
@@ -58,6 +64,8 @@ class Prevention {
       'updated_at': updatedAt?.toIso8601String(),
       'bird': bird?.toJson(),
       'prevention_type': preventionType?.toJson(),
+      'frequency': frequency,
+      'end_date': endDate?.toIso8601String(),
     };
   }
 
@@ -76,6 +84,9 @@ class Prevention {
     Bird? bird,
     bool clearBird = false,
     PreventionType? preventionType,
+    String? frequency,
+    DateTime? endDate,
+    bool clearEndDate = false,
   }) {
     return Prevention(
       id: id ?? this.id,
@@ -89,6 +100,8 @@ class Prevention {
       updatedAt: updatedAt ?? this.updatedAt,
       bird: clearBird ? null : bird ?? this.bird,
       preventionType: preventionType ?? this.preventionType,
+      frequency: frequency ?? this.frequency,
+      endDate: clearEndDate ? null : endDate ?? this.endDate,
     );
   }
 
@@ -105,6 +118,8 @@ class Prevention {
       updatedAt: null,
       bird: null,
       preventionType: null,
+      frequency: null,
+      endDate: null,
     );
   }
 }

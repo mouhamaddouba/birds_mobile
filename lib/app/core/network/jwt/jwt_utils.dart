@@ -1,7 +1,7 @@
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 
 abstract class JwtUtils {
-  static DateTime extractExpirationDate({
+  static DateTime? tryExtractExpirationDate({
     required String token,
   }) {
     try {
@@ -9,9 +9,10 @@ abstract class JwtUtils {
         token,
       );
 
-      final exp = jwt.payload['exp'];
+      final exp = jwt.payload['exp'] as int?;
 
       if (exp == null) {
+        return null;
         throw Exception(
           'Token does not contain expiration claim',
         );
@@ -19,8 +20,10 @@ abstract class JwtUtils {
 
       return DateTime.fromMillisecondsSinceEpoch(
         exp * 1000,
-      ).toUtc();
+        isUtc: true,
+      );
     } catch (exception) {
+      return null;
       throw Exception(
         'Failed to extract expiration date: $exception',
       );
@@ -31,15 +34,27 @@ abstract class JwtUtils {
     required String token,
   }) {
     try {
-      final expirationDate = extractExpirationDate(
+      final expirationDate = tryExtractExpirationDate(
         token: token,
       );
 
-      return DateTime.now().toUtc().isAfter(
-            expirationDate,
+      if (expirationDate == null) {
+        return true;
+      }
+
+      final nowWithSkew = DateTime.now().toUtc().add(
+            _getSkewBuffer(),
           );
+
+      return nowWithSkew.isAfter(
+        expirationDate,
+      );
     } catch (exception) {
       return true;
     }
   }
+
+  static Duration _getSkewBuffer() => const Duration(
+        seconds: 30,
+      );
 }

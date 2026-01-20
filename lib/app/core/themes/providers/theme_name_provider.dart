@@ -1,5 +1,5 @@
-import 'package:bird_matching_app/app/core/storage/app_storage.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
+import 'package:birds_mobile/app/core/storage/app_storage.dart';
+import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../app_themes.dart';

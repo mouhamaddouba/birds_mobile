@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
 
 import '../../../model/category.dart';
 import '../view_models/article_view_model.dart';

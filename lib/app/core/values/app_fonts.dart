@@ -1,5 +1,5 @@
-import 'package:bird_matching_app/app/core/env/enums/flavor_enum.dart';
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/enums/flavor_enum.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
 
 abstract class AppFonts {
   static const tajawal = 'Tajawal';

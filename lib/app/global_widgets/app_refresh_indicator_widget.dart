@@ -1,5 +1,5 @@
-import 'package:bird_matching_app/app/core/extensions/colors_extensions.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 

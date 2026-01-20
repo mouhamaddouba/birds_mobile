@@ -33,13 +33,13 @@ if (keystorePropertiesFile.exists()) {
 def flutterNdkVersion = localProperties.getProperty('flutter.ndkVersion', '27.0.12077973')
 
 android {
-    namespace = "com.novers.bird_matching_app"
+    namespace = "com.novers.birds_mobile"
     compileSdk = 35
     ndkVersion "27.0.12077973"
 
     defaultConfig {
-        applicationId = "com.novers.bird_matching_app"
-        minSdkVersion 23
+        applicationId = "com.novers.birds_mobile"
+        minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName

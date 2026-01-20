@@ -1,13 +1,13 @@
-import 'package:bird_matching_app/app/features/@application/auth/presentation/forget_password/forget_password_content.dart';
+import 'package:birds_mobile/app/features/@application/auth/presentation/forget_password/forget_password_content.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/utils/app_function_utils.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
-import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/global_pages/app_base_page.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../global_widgets/app_image_widget.dart';
 import 'providers/forget_password_controller_provider.dart';

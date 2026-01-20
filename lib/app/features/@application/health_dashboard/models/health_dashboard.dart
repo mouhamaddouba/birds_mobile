@@ -363,7 +363,10 @@ class ActiveDisease {
   final DateTime diagnosedAt;
   final String symptoms;
   final String treatment;
+  final String? dosage;
+  final String? frequency;
   final DateTime nextCheckupAt;
+  final DateTime? endDate;
   final String? notes;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -377,7 +380,10 @@ class ActiveDisease {
     required this.diagnosedAt,
     required this.symptoms,
     required this.treatment,
+    required this.dosage,
+    required this.frequency,
     required this.nextCheckupAt,
+    required this.endDate,
     required this.notes,
     required this.createdAt,
     required this.updatedAt,
@@ -393,7 +399,10 @@ class ActiveDisease {
       diagnosedAt: DateTime.parse(json['diagnosed_at']),
       symptoms: json['symptoms'] ?? '',
       treatment: json['treatment'] ?? '',
+      dosage: json['dosage'],
+      frequency: json['frequency'],
       nextCheckupAt: DateTime.parse(json['next_checkup_at']),
+      endDate: json['end_date'] != null ? DateTime.parse(json['end_date']) : null,
       notes: json['notes'],
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
@@ -410,7 +419,10 @@ class ActiveDisease {
       'diagnosed_at': diagnosedAt.toIso8601String(),
       'symptoms': symptoms,
       'treatment': treatment,
+      'dosage': dosage,
+      'frequency': frequency,
       'next_checkup_at': nextCheckupAt.toIso8601String(),
+      'end_date': endDate?.toIso8601String(),
       'notes': notes,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
@@ -427,7 +439,10 @@ class ActiveDisease {
     DateTime? diagnosedAt,
     String? symptoms,
     String? treatment,
+    String? dosage,
+    String? frequency,
     DateTime? nextCheckupAt,
+    DateTime? endDate,
     String? notes,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -441,7 +456,10 @@ class ActiveDisease {
       diagnosedAt: diagnosedAt ?? this.diagnosedAt,
       symptoms: symptoms ?? this.symptoms,
       treatment: treatment ?? this.treatment,
+      dosage: dosage ?? this.dosage,
+      frequency: frequency ?? this.frequency,
       nextCheckupAt: nextCheckupAt ?? this.nextCheckupAt,
+      endDate: endDate ?? this.endDate,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -463,11 +481,14 @@ class ActiveDisease {
       ),
       symptoms: '',
       treatment: '',
+      dosage: '',
+      frequency: '',
       nextCheckupAt: DateTime.now().add(
         Duration(
           days: 7,
         ),
       ),
+      endDate: null,
       notes: '',
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),

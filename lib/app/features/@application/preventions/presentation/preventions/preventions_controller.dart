@@ -1,14 +1,16 @@
-import 'package:bird_matching_app/app/features/@application/preventions/presentation/preventions/view_models/prevention_view_model.dart';
+import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/view_models/prevention_view_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../auth/providers/auth_service_provider.dart';
 import '../../../birds/birds/models/bird.dart';
-import '../../models/prevention.dart';
+import '../../data/models/remote/response/prevention_grouped_response_dto.dart';
+import '../../domain/entities/mappers/prevention_mappers.dart';
+
 import 'ui/preventions_ui_state.dart';
 
 class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
@@ -61,12 +63,10 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-
     state = state.copyWith(
       bird: bird,
       birdIdFilter: bird?.id,
     );
-
 
     getAll(
       onFailure: onFailure,
@@ -107,9 +107,9 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<Prevention>(
+        final networkResponse = NetworkResponse.fromJson<PreventionGroupedResponseDto>(
           data,
-          Prevention.fromJson,
+          PreventionGroupedResponseDto.fromJson,
         );
 
         if (!networkResponse.isSuccess) {
@@ -125,9 +125,12 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
           return;
         }
 
+        // Map grouped list to flat domain list
+        final flatList = networkResponse.dataList.toDomain();
+
         state = state.copyWith(
           isLoading: false,
-          viewModels: networkResponse.dataList!
+          viewModels: flatList
               .map(
                 (element) => PreventionViewModel(
                   data: element,

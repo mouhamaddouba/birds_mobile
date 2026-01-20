@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
 
 import '../../l10n/providers/is_rtl_provider.dart';
 import '../core/values/app_colors.dart';
@@ -16,8 +16,8 @@ class AppSwitchWidget extends HookConsumerWidget {
   final Widget? activeChild;
   final Widget? inactiveChild;
   final Function(
-      bool value,
-      )? onChanged;
+    bool value,
+  )? onChanged;
 
   final bool isTextFirst;
   final bool isExpandedText;
@@ -37,9 +37,9 @@ class AppSwitchWidget extends HookConsumerWidget {
 
   @override
   Widget build(
-      BuildContext context,
-      WidgetRef ref,
-      ) {
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final isRtl = ref.watch(
       isRtlProvider,
     );
@@ -49,7 +49,7 @@ class AppSwitchWidget extends HookConsumerWidget {
     );
 
     isChecked.addListener(
-          () {
+      () {
         onChanged?.call(
           isChecked.value,
         );
@@ -72,10 +72,10 @@ class AppSwitchWidget extends HookConsumerWidget {
       ValueListenableBuilder(
         valueListenable: isChecked,
         builder: (
-            BuildContext context,
-            bool value,
-            Widget? child,
-            ) {
+          BuildContext context,
+          bool value,
+          Widget? child,
+        ) {
           return AdvancedSwitch(
             initialValue: initialValue,
             controller: isEnabled ? isChecked : null,

@@ -1,4 +1,3 @@
-
 import '../@application/birds/birds/models/bird.dart';
 
 class User {

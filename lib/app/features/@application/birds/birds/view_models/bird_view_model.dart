@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 
 class BirdViewModel {
   final Bird bird;

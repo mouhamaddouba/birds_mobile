@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/data/data_state.dart';
-import 'package:bird_matching_app/app/core/error/failures.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
+import 'package:birds_mobile/app/core/data/data_state.dart';
+import 'package:birds_mobile/app/core/error/failures.dart';
+import 'package:birds_mobile/app/core/storage/app_storage.dart';
+import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
 
 import '../../domain/entities/general_setting.dart';
 import '../../domain/use_cases/settings_general_use_case.dart';

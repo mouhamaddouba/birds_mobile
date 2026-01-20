@@ -23,7 +23,7 @@ abstract class AppStrings {
   static const edit = 'edit';
   static const caption = 'caption';
 
-  static const  locationFailure = 'locationFailure';
+  static const locationFailure = 'locationFailure';
   static const locationServicesDisabled = 'locationServicesDisabled';
   static const locationEnableWindows = 'locationEnableWindows';
   static const locationPermissionsDenied = 'locationPermissionsDenied';

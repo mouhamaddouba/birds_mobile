@@ -9,7 +9,10 @@ class Disease {
   final DateTime? diagnosedAt;
   final String? symptoms;
   final String? treatment;
+  final String? dosage;
+  final String? frequency;
   final DateTime? nextCheckupAt;
+  final DateTime? endDate;
   final String? notes;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -23,7 +26,10 @@ class Disease {
     required this.diagnosedAt,
     required this.symptoms,
     required this.treatment,
+    required this.dosage,
+    required this.frequency,
     required this.nextCheckupAt,
+    required this.endDate,
     required this.notes,
     required this.createdAt,
     required this.updatedAt,
@@ -39,7 +45,10 @@ class Disease {
       diagnosedAt: DateTime.tryParse(json['diagnosed_at']) ?? DateTime.now(),
       symptoms: json['symptoms'] ?? '',
       treatment: json['treatment'] ?? '',
+      dosage: json['dosage'],
+      frequency: json['frequency'],
       nextCheckupAt: DateTime.tryParse(json['next_checkup_at']) ?? DateTime.now(),
+      endDate: json['end_date'] != null ? DateTime.tryParse(json['end_date']) : null,
       notes: json['notes'] as String?,
       createdAt: DateTime.tryParse(json['created_at']) ?? DateTime.now(),
       updatedAt: DateTime.tryParse(json['updated_at']) ?? DateTime.now(),
@@ -56,7 +65,10 @@ class Disease {
       'diagnosed_at': diagnosedAt?.toIso8601String(),
       'symptoms': symptoms,
       'treatment': treatment,
+      'dosage': dosage,
+      'frequency': frequency,
       'next_checkup_at': nextCheckupAt?.toIso8601String(),
+      'end_date': endDate?.toIso8601String(),
       'notes': notes,
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
@@ -74,8 +86,12 @@ class Disease {
     bool clearDiagnosedAt = false,
     String? symptoms,
     String? treatment,
+    String? dosage,
+    String? frequency,
     DateTime? nextCheckupAt,
     bool clearCheckupAt = false,
+    DateTime? endDate,
+    bool clearEndDate = false,
     String? notes,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -90,7 +106,10 @@ class Disease {
       diagnosedAt: clearDiagnosedAt ? null : diagnosedAt ?? this.diagnosedAt,
       symptoms: symptoms ?? this.symptoms,
       treatment: treatment ?? this.treatment,
+      dosage: dosage ?? this.dosage,
+      frequency: frequency ?? this.frequency,
       nextCheckupAt: clearCheckupAt ? null : nextCheckupAt ?? this.nextCheckupAt,
+      endDate: clearEndDate ? null : endDate ?? this.endDate,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -108,7 +127,10 @@ class Disease {
       diagnosedAt: null,
       symptoms: null,
       treatment: null,
+      dosage: null,
+      frequency: null,
       nextCheckupAt: null,
+      endDate: null,
       notes: null,
       createdAt: null,
       updatedAt: null,

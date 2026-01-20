@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -226,9 +226,9 @@ class MarkingsSheetController extends AutoDisposeNotifier<MarkingsSheetUiState> 
           return;
         }
 
-        var viewModels = [];
+        final viewModels = <MarkingViewModel>[];
         viewModels.addAll(
-          networkResponse.dataList!.map(
+          networkResponse.dataList.map(
             (e) => MarkingViewModel(
               data: e,
               isSelected: state.selectedIds.contains(

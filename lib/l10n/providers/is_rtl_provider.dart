@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/l10n/app_localization.dart';
+import 'package:birds_mobile/l10n/app_localization.dart';
 
 import 'locale_provider.dart';
 

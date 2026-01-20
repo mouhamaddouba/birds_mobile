@@ -1,14 +1,14 @@
-import 'package:bird_matching_app/app/core/extensions/string_extensions.dart';
-import 'package:bird_matching_app/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
-import 'package:bird_matching_app/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
+import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
+import 'package:birds_mobile/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_list_tile_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_ripple_widget.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/features/generic/general_operations_sheet/general_operations_sheet_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_list_tile_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
 
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../../l10n/providers/app_localization_provider.dart';
@@ -47,7 +47,6 @@ class VaccineWidget extends ConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
-
     final viewModel = viewModels[index];
     final name = viewModel.data.bird?.ringNumber ?? '';
     final vaccineType = viewModel.data.vaccineType?.name[locale] ?? '';
@@ -68,7 +67,7 @@ class VaccineWidget extends ConsumerWidget {
             ),
           ],
         ),
-        subtitle: vaccineType ?? '',
+        subtitle: vaccineType,
       ),
       onLongPress: () {
         _deleteAndEdit(

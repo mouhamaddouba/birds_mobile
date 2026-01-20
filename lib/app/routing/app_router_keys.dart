@@ -76,7 +76,7 @@ abstract class AppRouterKeys {
   static const store = 'store';
   static const id = 'id';
   static const bird = 'bird';
-  static const birds= 'birds';
+  static const birds = 'birds';
   static const vaccine = 'vaccine';
   static const vaccineTypes = 'vaccineTypes';
   static const prevention = 'prevention';
@@ -87,4 +87,5 @@ abstract class AppRouterKeys {
   static const isFoster = 'isFoster';
   static const colors = 'colors';
   static const markings = 'markings';
+  static const patterns = 'patterns';
 }

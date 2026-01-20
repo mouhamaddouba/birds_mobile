@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class AppNotFoundPage extends StatelessWidget {
   const AppNotFoundPage({
     super.key,

@@ -1,10 +1,10 @@
-import 'package:bird_matching_app/app/features/@application/birds/birds/birds_page.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/birds_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/values/app_colors.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_assets.dart';
-import 'package:bird_matching_app/app/global_pages/app_base_page.dart';
-import 'package:bird_matching_app/app/global_widgets/app_tab_bar_widget.dart';
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/global_pages/app_base_page.dart';
+import 'package:birds_mobile/app/global_widgets/app_tab_bar_widget.dart';
 import '../../../account/presentation/account/account_page.dart';
 import '../../../articles/presentation/articles/articles_page.dart';
 import '../../../health_dashboard/presentation/health_dashboard/health_dashboard_page.dart';

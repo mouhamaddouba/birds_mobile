@@ -1,8 +1,8 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/ref_extensions.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage.dart';
-import 'package:bird_matching_app/app/core/storage/app_storage_provider.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/routing/dashboard_routing.dart';
+import 'package:birds_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:birds_mobile/app/core/storage/app_storage.dart';
+import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/routing/dashboard_routing.dart';
 
 import '../../../../core/network/api_caller_provider.dart';
 import '../../../../core/network_response/network_response.dart';

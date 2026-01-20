@@ -2,10 +2,10 @@ import 'package:flutter/material.dart' hide Localizations;
 import 'package:flutter/services.dart';
 import 'package:get_time_ago/get_time_ago.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
-import 'package:bird_matching_app/app/core/env/env_ui_configs.dart';
-import 'package:bird_matching_app/app/core/themes/providers/theme_data_tuple_provider.dart';
-import 'package:bird_matching_app/app/core/themes/providers/theme_mode_provider.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/env_ui_configs.dart';
+import 'package:birds_mobile/app/core/themes/providers/theme_data_tuple_provider.dart';
+import 'package:birds_mobile/app/core/themes/providers/theme_mode_provider.dart';
 
 import 'app/core/riverpod/riverpod_utils.dart';
 import 'app/core/themes/providers/app_themes_provider.dart';
@@ -21,8 +21,10 @@ class App extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,
-      WidgetRef ref,) {
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     RiverpodUtils.setRef(
       ref: ref,
     );
@@ -47,7 +49,6 @@ class App extends ConsumerWidget {
       localeProvider,
     );
 
-
     final isDarkMode = ref.watch(
       isDarkModeProvider,
     );
@@ -65,8 +66,10 @@ class App extends ConsumerWidget {
       routerConfig: goRouter,
 
       // Builder
-      builder: (BuildContext context,
-          Widget? child,) {
+      builder: (
+        BuildContext context,
+        Widget? child,
+      ) {
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: appThemes.systemUiOverlayStyle(
             isDarkMode: isDarkMode,
@@ -89,7 +92,9 @@ class App extends ConsumerWidget {
       locale: locale,
 
       // Title
-      onGenerateTitle: (BuildContext context,) {
+      onGenerateTitle: (
+        BuildContext context,
+      ) {
         return EnvUiConfigs.appName;
       },
     );

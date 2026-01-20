@@ -1,16 +1,24 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/error/exceptions.dart';
+import 'package:birds_mobile/app/core/extensions/object_extensions.dart';
+import 'package:birds_mobile/app/core/log/app_log_utils.dart';
+import 'package:birds_mobile/app/core/network/error_data.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/extensions/object_extensions.dart';
-import 'package:bird_matching_app/app/core/log/app_log_utils.dart';
-import 'package:bird_matching_app/app/core/network/error_data.dart';
 
-import '../../routing/app_router_provider.dart';
-import '../../routing/app_router_routes.dart';
+import '../values/constants/app_constants.dart';
 import '../values/constants/app_urls.dart';
+import 'app_dio_utils.dart';
 import 'enums/app_status_code_enums.dart';
+import 'interceptors/app_dio_auth_interceptor.dart';
+import 'interceptors/app_dio_error_interceptor.dart';
 import 'interceptors/app_dio_logger_interceptor.dart';
+
+const authorizationHeader = 'Authorization';
 
 class ApiCaller {
   static const _tag = '';
@@ -28,8 +36,7 @@ class ApiCaller {
       BaseOptions(
         followRedirects: false,
         validateStatus: (int? status) {
-          // return status != null && status >= 200 && status < 300;
-          return status != null && status >= 200 && status < 500;
+          return status != null && status >= 200 && status < 300;
         },
         baseUrl: AppUrls.apiUrl,
         connectTimeout: const Duration(
@@ -43,15 +50,22 @@ class ApiCaller {
         ),
         responseType: ResponseType.json,
         headers: {
-          'User-Agent': 'Mozilla/5.0',
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
+          // EnvConfigs.headerApplicationKey: EnvConfigs.headerApplicationValue,
         },
       ),
     );
 
-    _dio.interceptors.add(
-      AppDioLoggerInterceptor(),
+    _dio.interceptors.addAll(
+      [
+        AppDioLoggerInterceptor(),
+        AppDioAuthInterceptor(
+          dio: _dio,
+          ref: ref,
+        ),
+        AppDioErrorInterceptor(
+          ref: ref,
+        ),
+      ],
     );
   }
 
@@ -225,7 +239,7 @@ class ApiCaller {
 
           return _dio.get(
             url,
-            data: data,
+            data: data.isEmpty ? null : data,
             queryParameters: queryParameters,
             options: requestOptions,
             cancelToken: cancelToken,
@@ -235,6 +249,172 @@ class ApiCaller {
         onSuccess: onSuccess,
         onError: onError,
       );
+
+  Future<void> downloadFile({
+    required String token,
+    required String url,
+    Map<String, dynamic> data = const {},
+    Map<String, dynamic> queryParameters = const {},
+    required String pathToSave,
+    required CancelToken cancelToken,
+    bool byChunks = false, // Only for large files and need to study use-case
+    required Function(dynamic data) onSuccess,
+    required Function(
+      String? key,
+      String errorMessage,
+    ) onError,
+    Function(int sent, int total)? onReceiveProgress,
+  }) async =>
+      await _call(
+        actionCallback: () async {
+          final requestOptions = await _getRequestOptions(
+            token: token,
+            responseType: ResponseType.stream,
+            receiveTimeout: const Duration(
+              minutes: 10,
+            ),
+            sentTimeout: const Duration(
+              minutes: 10,
+            ),
+          );
+
+          final response = await AppDioUtils.downloadWithChunks(
+            dio: _dio,
+            url: url,
+            pathToSave: pathToSave,
+            options: requestOptions,
+            maxChunkCount: byChunks ? AppConstants.maxChunksCount : 1,
+            cancelToken: cancelToken,
+            onReceiveProgress: onReceiveProgress,
+          );
+
+          final isSuccess = AppStatusCodeEnum.isSuccess(
+            code: response.statusCode ?? AppStatusCodeEnum.internalServerError.code,
+          );
+
+          if (isSuccess) {
+            await onSuccess(
+              response.data,
+            );
+          }
+
+          return response;
+        },
+        onSuccess: (dynamic data) {},
+        onError: onError,
+      );
+
+  Future<void> downloadFileAsBytesAndSave({
+    required String token,
+    required String url,
+    Map<String, dynamic> data = const {},
+    Map<String, dynamic> queryParameters = const {},
+    required String pathToSave,
+    CancelToken? cancelToken,
+    required Function(dynamic data) onSuccess,
+    required Function(
+      String? key,
+      String errorMessage,
+    ) onError,
+    Function(int sent, int total)? onReceiveProgress,
+  }) async =>
+      await _call(
+        actionCallback: () async {
+          final requestOptions = await _getRequestOptions(
+            token: token,
+            responseType: ResponseType.bytes,
+            receiveTimeout: const Duration(
+              minutes: 10,
+            ),
+            sentTimeout: const Duration(
+              minutes: 10,
+            ),
+          );
+
+          Response<List<int>> response = await _dio.get<List<int>>(
+            url,
+            data: data,
+            queryParameters: queryParameters,
+            options: requestOptions,
+            cancelToken: cancelToken,
+            onReceiveProgress: onReceiveProgress,
+          );
+
+          if (response.statusCode == AppStatusCodeEnum.success.code) {
+            final savedFile = await File(
+              pathToSave,
+            ).create(
+              recursive: true,
+            );
+
+            await savedFile.writeAsBytes(
+              response.data!,
+              mode: FileMode.writeOnlyAppend,
+              flush: true,
+            );
+          }
+
+          return response;
+        },
+        onSuccess: onSuccess,
+        onError: onError,
+      );
+
+  Future<Uint8List> downloadFileAsBytes({
+    required String token,
+    required String url,
+    Map<String, dynamic> data = const {},
+    Map<String, dynamic> queryParameters = const {},
+    CancelToken? cancelToken,
+    required Function(dynamic data) onSuccess,
+    required Function(
+      String? key,
+      String errorMessage,
+    ) onError,
+    Function(int sent, int total)? onReceiveProgress,
+  }) async {
+    late Uint8List fileBytes;
+
+    await _call(
+      actionCallback: () async {
+        final requestOptions = await _getRequestOptions(
+          token: token,
+          responseType: ResponseType.bytes,
+          receiveTimeout: const Duration(
+            minutes: 10,
+          ),
+          sentTimeout: const Duration(
+            minutes: 10,
+          ),
+        );
+
+        Response<List<int>> response = await _dio.get<List<int>>(
+          url,
+          data: data,
+          queryParameters: queryParameters,
+          options: requestOptions,
+          cancelToken: cancelToken,
+          onReceiveProgress: onReceiveProgress,
+        );
+
+        if (response.statusCode == AppStatusCodeEnum.success.code) {
+          fileBytes = Uint8List.fromList(
+            response.data!,
+          );
+
+          onSuccess(
+            response.data!,
+          );
+        }
+
+        return response;
+      },
+      onSuccess: onSuccess,
+      onError: onError,
+    );
+
+    return fileBytes;
+  }
 
   Future<void> uploadFile({
     required String token,
@@ -307,6 +487,14 @@ class ApiCaller {
         onSuccess: onSuccess,
         onError: onError,
       );
+    } on ServerException catch (exception, stackTrace) {
+      _exceptionHandling(
+        exception: exception,
+        stackTrace: stackTrace,
+        onError: onError,
+      );
+
+      // rethrow;
     } on DioException catch (exception, stackTrace) {
       if (exception.response?.statusCode == AppStatusCodeEnum.badRequest.code) {
         final message = _processApiErrors(
@@ -327,7 +515,7 @@ class ApiCaller {
         onError: onError,
       );
 
-      rethrow;
+      // rethrow;
     } on Exception catch (exception, stackTrace) {
       _exceptionHandling(
         exception: exception,
@@ -335,7 +523,7 @@ class ApiCaller {
         onError: onError,
       );
 
-      rethrow;
+      // rethrow;
     }
   }
 
@@ -348,12 +536,16 @@ class ApiCaller {
   }) async {
     final authorizationHeaders = <String, dynamic>{};
     if (token.isNotEmpty) {
-      authorizationHeaders['Authorization'] = 'Bearer $token';
+      authorizationHeaders[authorizationHeader] = 'Bearer $token';
     }
+    // final localName = ref.read(
+    //   localeNameForApiProvider,
+    // );
 
     final requestOptions = options ?? Options();
     requestOptions.headers = requestOptions.headers ?? {};
     // requestOptions.headers!['culture'] = 'ar-SA';
+    requestOptions.headers!['Accept-Language'] = 'ar-SA';
     requestOptions.headers!.addAll(
       authorizationHeaders,
     );
@@ -394,31 +586,6 @@ class ApiCaller {
         message = response.data['message'] ?? '';
       }
 
-      if (appStatusCodeEnum == AppStatusCodeEnum.unAuthorized) {
-        final router = ref.read(
-          goRouterProvider,
-        );
-
-        try {
-          while (router.canPop()) {
-            router.pop();
-          }
-        } catch (exception) {
-          AppLogUtils.errorLog(
-            message: 'Routing navigating to login failed.',
-            exception: exception,
-          );
-        }
-
-        if (router.state.fullPath != AppRouterEnum.login.path) {
-          router.replace(
-            AppRouterEnum.login.path,
-          );
-        }
-
-        return;
-      }
-
       if (appStatusCodeEnum == AppStatusCodeEnum.badRequest) {
         message = _processApiErrors(
           response: response.data,
@@ -431,6 +598,12 @@ class ApiCaller {
 
       if (message.isEmpty) {
         message = appStatusCodeEnum.messageKey;
+
+        // ref.read(
+        //   appGlobalWordsTranslationProvider(
+        //     appStatusCodeEnum.messageKey,
+        //   ),
+        // );
       }
 
       message = message.trim();
@@ -513,27 +686,19 @@ class ApiCaller {
     );
     final parsedJson = jsonDecode(
       errorsJson,
-    ) as Map<String, dynamic>;
+    );
 
-    final errors = parsedJson.entries
-        .map<AppError>(
-          (entry) => AppError(
-            propertyName: entry.key,
-            errorMessages: (entry.value as List)
-                .map<String>(
-                  (element) => element.toString(),
-                )
-                .toList(),
-          ),
-        )
-        .toList();
+    final errors = List<AppError>.from(
+      parsedJson.map(
+        (element) => AppError.fromJson(
+          element,
+        ),
+      ),
+    );
 
     final message = errors.fold(
       '',
-      (
-        String message,
-        AppError appError,
-      ) {
+      (String message, AppError appError) {
         var errorMessages = appError.errorMessages.join(
           '\n- ',
         );

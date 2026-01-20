@@ -1,13 +1,13 @@
 import 'dart:io';
-import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/features/@application/auth/providers/auth_service_provider.dart';
-import 'package:bird_matching_app/app/features/@application/birds/birds/models/bird.dart';
-import 'package:bird_matching_app/app/routing/app_router_utils.dart';
+import 'package:birds_mobile/app/core/network/api_caller_provider.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/features/@application/auth/providers/auth_service_provider.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/routing/app_router_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'ui/bird_upsert_ui_state.dart';
 
 class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
@@ -177,6 +177,11 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       'status': state.bird.status,
       'remarks': state.bird.remarks,
       'markings[]': state.bird.markings
+          .map(
+            (e) => e.id,
+          )
+          .toList(),
+      'patterns[]': state.bird.patterns
           .map(
             (e) => e.id,
           )

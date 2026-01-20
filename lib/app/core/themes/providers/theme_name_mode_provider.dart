@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/themes/providers/is_dark_mode_provider.dart';
+import 'package:birds_mobile/app/core/themes/providers/is_dark_mode_provider.dart';
 
 import '../../values/constants/app_constants.dart';
 import 'theme_name_provider.dart';

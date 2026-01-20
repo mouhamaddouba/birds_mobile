@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:bird_matching_app/app/core/network_response/network_response.dart';
+import 'package:birds_mobile/app/core/network_response/network_response.dart';
 import '../../../../birds/birds/models/bird.dart';
 import '../view_models/vaccine_view_model.dart';
 

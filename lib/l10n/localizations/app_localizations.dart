@@ -862,6 +862,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name required'**
   String get nameRequired;
+
+  /// No description provided for @birdOfTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird of the Day'**
+  String get birdOfTheDay;
+
+  /// No description provided for @birdOTD.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird OTD'**
+  String get birdOTD;
+
+  /// No description provided for @thePatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'The patterns'**
+  String get thePatterns;
+
+  /// No description provided for @patterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get patterns;
+
+  /// No description provided for @choosePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pattern'**
+  String get choosePattern;
+
+  /// No description provided for @eggDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg Dates'**
+  String get eggDates;
+
+  /// No description provided for @colorModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Modifier'**
+  String get colorModifier;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @dosageTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage Tasks'**
+  String get dosageTasks;
+
+  /// No description provided for @healthTrackingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comprehensive health tracking and monitoring for your birds'**
+  String get healthTrackingSubtitle;
+
+  /// No description provided for @searchAndFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and Filter'**
+  String get searchAndFilter;
+
+  /// No description provided for @allYears.
+  ///
+  /// In en, this message translates to:
+  /// **'All Years'**
+  String get allYears;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filters'**
+  String get clearFilters;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

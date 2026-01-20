@@ -1,10 +1,10 @@
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
-import 'package:bird_matching_app/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/color/color_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/marking/marking_model.dart';
+import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/network/api_caller_provider.dart';
-import 'package:bird_matching_app/app/core/values/constants/app_urls.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/core/network/api_caller_provider.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network_response/network_response.dart';
 import '../../../auth/providers/auth_service_provider.dart';
@@ -127,7 +127,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
   //
   //       state = state.copyWith(
   //         isLoading: false,
-  //         colors: networkResponse.dataList!,
+  //         colors: networkResponse.dataList,
   //       );
   //     },
   //     onError: (
@@ -190,7 +190,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          marking: networkResponse.dataList!,
+          marking: networkResponse.dataList,
         );
       },
       onError: (
@@ -253,7 +253,7 @@ class DashboardController extends AutoDisposeNotifier<DashboardUiState> {
 
         state = state.copyWith(
           isLoading: false,
-          collections: networkResponse.dataList!,
+          collections: networkResponse.dataList,
         );
       },
       onError: (

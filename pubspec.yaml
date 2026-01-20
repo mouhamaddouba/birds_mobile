@@ -1,4 +1,4 @@
-name: bird_matching_app
+name: birds_mobile
 description: "A new Flutter project."
 
 publish_to: 'none'
@@ -6,7 +6,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
+  sdk: ^3.6.0
   # sdk: ^3.7.2
 
 dependencies:

@@ -1,8 +1,8 @@
-import 'package:bird_matching_app/app/core/extensions/context_extensions.dart';
-import 'package:bird_matching_app/app/core/values/app_dimensions.dart';
-import 'package:bird_matching_app/app/global_widgets/app_icon_widget.dart';
-import 'package:bird_matching_app/app/global_widgets/app_text_widget.dart';
-import 'package:bird_matching_app/app/routing/app_router_keys.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/routing/app_router_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -19,6 +19,7 @@ class ChooseColorsWidget extends HookConsumerWidget {
     List<ColorModel>? colors,
   )? onChanged;
   final bool isEnabled;
+  final bool isColorModifier;
 
   const ChooseColorsWidget({
     super.key,
@@ -27,6 +28,7 @@ class ChooseColorsWidget extends HookConsumerWidget {
     this.isSingleSelectionMode = false,
     this.onChanged,
     required this.isEnabled,
+    this.isColorModifier = false,
   });
 
   @override
@@ -38,17 +40,6 @@ class ChooseColorsWidget extends HookConsumerWidget {
       colors,
     );
 
-    // useEffect(
-    //   () {
-    //     colorsState.value = colors;
-    //
-    //     return () {};
-    //   },
-    //   [
-    //     colors,
-    //   ],
-    // );
-
     final appLocalization = ref.read(
       appLocalizationProvider,
     );
@@ -56,10 +47,14 @@ class ChooseColorsWidget extends HookConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
+    // Display selected colors or modifiers
     return AppTextWidget(
       colorsState.value
               ?.map(
-                (e) => e.name[locale],
+                (
+                  e,
+                ) =>
+                    e.name[locale],
               )
               .toList()
               .join(' - ') ??
@@ -68,7 +63,7 @@ class ChooseColorsWidget extends HookConsumerWidget {
       isAutoSized: true,
       withBackground: true,
       suffix: colorsState.value == null
-          ? SizedBox.shrink()
+          ? const SizedBox.shrink()
           : AppIconWidget(
               iconData: Icons.clear,
               size: AppDimensions.fontSize20,
@@ -91,11 +86,15 @@ class ChooseColorsWidget extends HookConsumerWidget {
                   title: title,
                   selectedIds: colors
                           ?.map(
-                            (e) => e.id,
+                            (
+                              e,
+                            ) =>
+                                e.id,
                           )
                           .toList() ??
                       [],
                   isSingleSelectionMode: isSingleSelectionMode,
+                  isColorModifier: isColorModifier,
                 ),
               );
 

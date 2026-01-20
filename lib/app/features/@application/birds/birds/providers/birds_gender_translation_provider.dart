@@ -1,0 +1,19 @@
+import 'package:birds_mobile/l10n/providers/app_localizations_provider.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../core/enum/gender_enum.dart';
+
+final birdsGenderTranslationProvider = Provider.family.autoDispose<String, String>(
+  (ref, key) {
+    final localization = ref.watch(
+      appLocalizationsProvider,
+    );
+
+    final words = {
+      GenderEnum.hen.key: localization.hen,
+      GenderEnum.cock.key: localization.cock,
+    };
+
+    return words[key] ?? '';
+  },
+);

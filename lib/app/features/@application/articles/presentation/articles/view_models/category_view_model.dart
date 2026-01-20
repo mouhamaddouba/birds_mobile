@@ -1,4 +1,3 @@
-
 import '../../../model/category.dart';
 
 class CategoryViewModel {
@@ -9,7 +8,6 @@ class CategoryViewModel {
     required this.data,
     required this.isSelected,
   });
-
 
   CategoryViewModel copyWith({
     Category? data,

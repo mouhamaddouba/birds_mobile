@@ -3,8 +3,8 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
-import 'package:bird_matching_app/app/core/env/env_configs_keys.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/env_configs_keys.dart';
 
 import 'app.dart';
 import 'app/core/values/constants/app_constants.dart';

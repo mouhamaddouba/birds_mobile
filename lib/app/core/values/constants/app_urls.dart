@@ -1,4 +1,4 @@
-import 'package:bird_matching_app/app/core/env/env_configs.dart';
+import 'package:birds_mobile/app/core/env/env_configs.dart';
 
 abstract class AppUrls {
   // static var serverUrl = EnvConfigs.serverUrl;
@@ -25,22 +25,22 @@ abstract class AppUrls {
       '${id != null ? 'id=$id' : ''}';
 
   static String birdsGetAll(
-    int? perPage,
+    int? page,
     String? search,
     String? sex,
     String? status,
     int? colorId,
-    int? hatchYear,
+    int? year,
     int? isFoster,
   ) =>
       'birds/getAll?'
-      '${perPage != null ? 'per_page=$perPage' : ''}'
-      '${search != null ? '&search=$search' : ''}'
-      '${sex != null ? '&sex=$sex' : ''}'
-      '${status != null ? '&status=$status' : ''}'
+      '${search != null && search.isNotEmpty ? 'search=$search' : ''}'
+      '${sex != null && sex.isNotEmpty ? '&sex=$sex' : ''}'
+      '${status != null && status.isNotEmpty ? '&status=$status' : ''}'
       '${colorId != null ? '&color_id=$colorId' : ''}'
-      '${hatchYear != null ? '&hatch_year=$hatchYear' : ''}'
-      '${isFoster != null ? '&is_foster=$isFoster' : ''}';
+      '${year != null ? '&year=$year' : ''}'
+      '${isFoster != null ? '&foster=$isFoster' : ''}'
+      '${page != null ? '&page=$page' : ''}';
 
   static String get postBird => 'birds/upsert';
 
@@ -81,7 +81,12 @@ abstract class AppUrls {
   /// endregion Articles
 
   /// Get Health Dashboard
-  static String healthDashboardGetAll() => 'health/getAll';
+  static String healthDashboardGetAll({
+    int? birdId,
+  }) =>
+      'health/getAll?'
+      '${birdId != null ? 'bird_id=$birdId' : ''}';
+
   static String healthPredefinedItems() => 'health/predefined-items';
 
   ///region Vaccines
@@ -169,6 +174,10 @@ abstract class AppUrls {
   static String get colors => 'birds/colors/getAll';
 
   static String get markings => 'birds/markings/getAll';
+
+  static String get patterns => 'birds/patterns/getAll';
+
+  static String get colorModifiers => 'birds/color-modifiers/getAll';
 
   static String get parents => 'birds/parents/getAll';
 

@@ -1,12 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:bird_matching_app/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../auth/providers/auth_service_provider.dart';
 import '../../../birds/birds/models/bird.dart';
-import '../model/vaccine.dart';
+
+import '../../data/models/remote/response/vaccine_grouped_response_dto.dart';
+import '../../domain/entities/mappers/vaccine_mappers.dart';
 import 'ui/vaccines_ui_state.dart';
 import 'view_models/vaccine_view_model.dart';
 
@@ -98,9 +100,9 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
       onSuccess: (
         dynamic data,
       ) async {
-        final networkResponse = NetworkResponse.fromJson<Vaccine>(
+        final networkResponse = NetworkResponse.fromJson<VaccineGroupedResponseDto>(
           data,
-          Vaccine.fromJson,
+          VaccineGroupedResponseDto.fromJson,
         );
 
         if (!networkResponse.isSuccess) {
@@ -116,9 +118,12 @@ class VaccinesController extends AutoDisposeNotifier<VaccinesUiState> {
           return;
         }
 
+        // Map grouped list to flat domain list
+        final flatList = networkResponse.dataList.toDomain();
+
         state = state.copyWith(
           isLoading: false,
-          viewModels: networkResponse.dataList!
+          viewModels: flatList
               .map(
                 (element) => VaccineViewModel(
                   data: element,

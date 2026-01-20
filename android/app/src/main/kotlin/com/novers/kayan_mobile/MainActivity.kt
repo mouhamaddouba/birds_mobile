@@ -1,4 +1,4 @@
-package com.novers.bird_matching_app
+package com.novers.birds_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 
