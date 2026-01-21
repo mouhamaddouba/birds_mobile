@@ -32,15 +32,41 @@ abstract class AppUrls {
     int? colorId,
     int? year,
     int? isFoster,
-  ) =>
-      'birds/getAll?'
-      '${search != null && search.isNotEmpty ? 'search=$search' : ''}'
-      '${sex != null && sex.isNotEmpty ? '&sex=$sex' : ''}'
-      '${status != null && status.isNotEmpty ? '&status=$status' : ''}'
-      '${colorId != null ? '&color_id=$colorId' : ''}'
-      '${year != null ? '&year=$year' : ''}'
-      '${isFoster != null ? '&foster=$isFoster' : ''}'
-      '${page != null ? '&page=$page' : ''}';
+  ) {
+    final queryParams = <String, dynamic>{};
+
+    if (search != null && search.isNotEmpty) {
+      queryParams['search'] = search;
+    }
+    if (sex != null && sex.isNotEmpty) {
+      queryParams['sex'] = sex;
+    }
+    if (status != null && status.isNotEmpty) {
+      queryParams['status'] = status;
+    }
+    if (colorId != null) {
+      queryParams['color_id'] = colorId;
+    }
+    if (year != null) {
+      queryParams['year'] = year;
+    }
+    if (isFoster != null) {
+      queryParams['foster'] = isFoster;
+    }
+    if (page != null) {
+      queryParams['page'] = page;
+    }
+
+    final queryString = queryParams.entries
+        .map(
+          (e) => '${e.key}=${Uri.encodeComponent(
+            e.value.toString(),
+          )}',
+        )
+        .join('&');
+
+    return 'birds/getAll${queryString.isNotEmpty ? '?$queryString' : ''}';
+  }
 
   static String get postBird => 'birds/upsert';
 

@@ -28,7 +28,9 @@ class NetworkResponse<T> {
 
   static NetworkResponse<T> fromJson<T>(
     Map<String, dynamic> json, [
-    T Function(Map<String, dynamic> json)? fromJsonT,
+    T Function(
+      Map<String, dynamic> json,
+    )? fromJsonT,
   ]) =>
       NetworkResponse(
         isSuccess: json['isSuccess'] ?? false,

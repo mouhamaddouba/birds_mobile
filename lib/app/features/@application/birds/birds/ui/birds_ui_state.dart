@@ -31,7 +31,7 @@ class BirdsUiState {
 
   BirdsUiState.defaultObj()
       : this(
-          isLoading: true,
+          isLoading: false,
           page: 1,
           search: '',
           sex: '',
@@ -51,11 +51,11 @@ class BirdsUiState {
     String? search,
     String? sex,
     String? status,
-    int? colorId,
-    int? year,
+    int? colorId = -1,
+    int? year = -1,
     bool? isFoster,
     bool? showBirds,
-    int? markingId,
+    int? markingId = -1,
     List<BirdViewModel>? viewModels,
     BirdViewModel? birdOfTheDay,
   }) =>
@@ -65,11 +65,11 @@ class BirdsUiState {
         search: search ?? this.search,
         sex: sex ?? this.sex,
         status: status ?? this.status,
-        year: year ?? this.year,
+        year: year == -1 ? this.year : year,
         isFoster: isFoster ?? this.isFoster,
         showBirds: showBirds ?? this.showBirds,
-        colorId: colorId ?? this.colorId,
-        markingId: markingId ?? this.markingId,
+        colorId: colorId == -1 ? this.colorId : colorId,
+        markingId: markingId == -1 ? this.markingId : markingId,
         viewModels: viewModels ?? this.viewModels,
         birdOfTheDay: birdOfTheDay ?? this.birdOfTheDay,
       );

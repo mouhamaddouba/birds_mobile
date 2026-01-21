@@ -1,6 +1,8 @@
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/birds/core/enum/health_status_enum.dart';
 import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -28,12 +30,12 @@ class BirdsStatsCardsWidget extends ConsumerWidget {
     final totalBirds = viewModels.length;
     final breedingReady = viewModels
         .where(
-          (bird) => bird.bird.status == 'Healthy' && bird.bird.sex.isNotEmpty,
+          (bird) => bird.bird.status == HealthStatusEnum.healthy.key && bird.bird.sex.isNotEmpty,
         )
         .length;
     final healthMonitored = viewModels
         .where(
-          (bird) => bird.bird.status == 'Healthy',
+          (bird) => bird.bird.status == HealthStatusEnum.healthy.key,
         )
         .length;
 
@@ -56,7 +58,7 @@ class BirdsStatsCardsWidget extends ConsumerWidget {
           ),
 
           const Gap(
-            AppDimensions.marginOrPadding10,
+            AppDimensions.marginOrPadding14,
           ),
 
           // Breeding Ready and Health Monitored Row
@@ -72,7 +74,7 @@ class BirdsStatsCardsWidget extends ConsumerWidget {
                     Colors.pink.withValues(alpha: 0.05),
                   ],
                   count: breedingReady,
-                  label: 'Breeding Ready',
+                  label: context.localization.breedingReady,
                   isSmall: true,
                 ),
               ),
@@ -91,7 +93,7 @@ class BirdsStatsCardsWidget extends ConsumerWidget {
                     Colors.green.withValues(alpha: 0.05),
                   ],
                   count: healthMonitored,
-                  label: 'Health Monitored',
+                  label: context.localization.healthMonitored,
                   isSmall: true,
                 ),
               ),
@@ -127,68 +129,83 @@ class _StatCard extends StatelessWidget {
   ) {
     return AppContainerWidget(
       padding: EdgeInsets.all(
-        isSmall ? AppDimensions.marginOrPadding12 : AppDimensions.marginOrPadding16,
+        isSmall ? AppDimensions.marginOrPadding14 : AppDimensions.marginOrPadding18,
       ),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: gradientColors,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radius08,
-          ),
-        ),
-        child: Row(
-          children: [
-            // Icon
-            Container(
-              padding: EdgeInsets.all(
-                isSmall ? AppDimensions.marginOrPadding08 : AppDimensions.marginOrPadding12,
+      borderRadius: AppDimensions.radius12,
+      shadowTop: true,
+      shadowBottom: true,
+      shadowStart: true,
+      shadowEnd: true,
+      shadowColor: iconColor.applyOpacity(
+        value: 0.12,
+      ),
+      shadowBlurRadius: 8,
+      shadowSpreadRadius: 0,
+      child: Row(
+        children: [
+          // Icon
+          Container(
+            padding: EdgeInsets.all(
+              isSmall ? AppDimensions.marginOrPadding10 : AppDimensions.marginOrPadding14,
+            ),
+            decoration: BoxDecoration(
+              color: iconColor.applyOpacity(
+                value: 0.15,
               ),
-              decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.radius08,
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radius10,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: iconColor.applyOpacity(
+                    value: 0.2,
+                  ),
+                  blurRadius: 6,
+                  offset: const Offset(
+                    0,
+                    2,
+                  ),
                 ),
-              ),
-              child: Icon(
-                icon,
-                color: iconColor,
-                size: isSmall ? AppDimensions.iconSize24 : AppDimensions.iconSize32,
-              ),
+              ],
             ),
+            child: Icon(
+              icon,
+              color: iconColor,
+              size: isSmall ? AppDimensions.iconSize28 : AppDimensions.iconSize36,
+            ),
+          ),
 
-            const Gap(
-              AppDimensions.marginOrPadding12,
-            ),
+          const Gap(
+            AppDimensions.marginOrPadding14,
+          ),
 
-            // Count and Label
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppTextWidget(
-                    '$count',
-                    textColor: context.theme.colorScheme.onSurface,
-                    fontSize: isSmall ? AppDimensions.fontSize20 : AppDimensions.fontSize24,
-                    fontWeight: FontWeight.bold,
+          // Count and Label
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppTextWidget(
+                  '$count',
+                  textColor: context.theme.colorScheme.onSurface,
+                  fontSize: isSmall ? AppDimensions.fontSize22 : AppDimensions.fontSize24,
+                  fontWeight: FontWeight.w800,
+                ),
+                const Gap(
+                  AppDimensions.marginOrPadding04,
+                ),
+                AppTextWidget(
+                  label,
+                  textColor: context.theme.colorScheme.onSurface.applyOpacity(
+                    value: 0.65,
                   ),
-                  const Gap(
-                    AppDimensions.marginOrPadding04,
-                  ),
-                  AppTextWidget(
-                    label,
-                    textColor: context.theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    fontSize: isSmall ? AppDimensions.fontSize12 : AppDimensions.fontSize14,
-                    maxLines: 2,
-                  ),
-                ],
-              ),
+                  fontSize: isSmall ? AppDimensions.fontSize12 : AppDimensions.fontSize14,
+                  fontWeight: FontWeight.w500,
+                  maxLines: 2,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

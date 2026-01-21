@@ -1,8 +1,6 @@
 import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
-import 'package:birds_mobile/app/core/storage/app_storage.dart';
-import 'package:birds_mobile/app/core/storage/app_storage_provider.dart';
 import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
@@ -16,9 +14,7 @@ import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
-import 'package:birds_mobile/l10n/app_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -121,6 +117,14 @@ class BirdWidget extends HookConsumerWidget {
       },
       child: AppContainerWidget(
         padding: EdgeInsets.zero,
+        borderRadius: AppDimensions.radius12,
+        shadowBottom: true,
+        shadowEnd: true,
+        shadowColor: AppColors.black01.applyOpacity(
+          value: 0.08,
+        ),
+        shadowBlurRadius: 4,
+        shadowSpreadRadius: 0,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -129,18 +133,28 @@ class BirdWidget extends HookConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Bird Image
-                AppImageWidget(
-                  path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
-                  height: AppDimensions.height100,
-                  width: AppDimensions.width100,
-                  fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
+                ClipRRect(
+                  borderRadius: const BorderRadiusDirectional.only(
+                    topStart: Radius.circular(
+                      AppDimensions.radius12,
+                    ),
+                    bottomStart: Radius.circular(
+                      AppDimensions.radius12,
+                    ),
+                  ),
+                  child: AppImageWidget(
+                    path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
+                    height: AppDimensions.height100,
+                    width: AppDimensions.width100,
+                    fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
+                  ),
                 ),
 
                 // Bird Details
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(
-                      AppDimensions.marginOrPadding10,
+                      AppDimensions.marginOrPadding12,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,6 +186,7 @@ class BirdWidget extends HookConsumerWidget {
 
                         // Color view
                         AppLabelValueWidget(
+                          label: '${context.localization.color}: ',
                           labelTextColor: AppColors.black03,
                           labelFontSize: AppDimensions.fontSize14,
                           labelFontWeight: FontWeight.w400,
@@ -193,6 +208,7 @@ class BirdWidget extends HookConsumerWidget {
                         // Markings (normal birds only)
                         if (!bird.isFoster)
                           AppLabelValueWidget(
+                            label: '${context.localization.markings}: ',
                             labelTextColor: AppColors.black03,
                             labelFontSize: AppDimensions.fontSize14,
                             labelFontWeight: FontWeight.w400,
@@ -221,6 +237,7 @@ class BirdWidget extends HookConsumerWidget {
                         // Patterns (normal birds only)
                         if (!bird.isFoster)
                           AppLabelValueWidget(
+                            label: '${context.localization.patterns}: ',
                             labelTextColor: AppColors.black03,
                             labelFontSize: AppDimensions.fontSize14,
                             labelFontWeight: FontWeight.w400,
@@ -255,11 +272,10 @@ class BirdWidget extends HookConsumerWidget {
                               AppTextWidget(
                                 context.localization.foster,
                                 textColor: Colors.white,
-                                backgroundColor: AppColors.blue,
-                                withBackground: true,
-                                backgroundRadius: AppDimensions.radius04,
                                 fontSize: AppDimensions.fontSize12,
                                 fontWeight: FontWeight.w600,
+                                backgroundColor: AppColors.blue,
+                                isChip: true,
                               )
                             else
                               AppTextWidget(

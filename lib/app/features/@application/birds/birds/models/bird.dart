@@ -63,7 +63,9 @@ class Bird {
     required this.dam,
   });
 
-  factory Bird.fromJson(Map<String, dynamic> json) {
+  factory Bird.fromJson(
+    Map<String, dynamic> json,
+  ) {
     return Bird(
       id: json['id'] ?? 0,
       birdId: json['bird_id'] ?? '',
@@ -85,14 +87,56 @@ class Bird {
       createdAt: json['created_at'] ?? DateTime.now().toIso8601String(),
       updatedAt: json['updated_at'] ?? DateTime.now().toIso8601String(),
       deletedAt: json['deleted_at'],
-      markings: (json['markings'] as List?)?.map((e) => Marking.fromJson(e)).toList() ?? [],
-      patterns: (json['patterns'] as List?)?.map((e) => Pattern.fromJson(e)).toList() ?? [],
-      primaryImage: json['primary_image'] != null ? Image.fromJson(json['primary_image']) : null,
-      color: json['color'] != null ? ColorModel.fromJson(json['color']) : ColorModel.defaultObj(),
-      colorModifier: json['color_modifier'] != null ? ColorModel.fromJson(json['color_modifier']) : null,
-      images: json['images'] != null ? (json['images'] as List).map((e) => Image.fromJson(e)).toList() : [],
-      sire: json['sire'] != null ? Bird.fromJson(json['sire']) : null,
-      dam: json['dam'] != null ? Bird.fromJson(json['dam']) : null,
+      markings: (json['markings'] as List?)
+              ?.map(
+                (e) => Marking.fromJson(
+                  e,
+                ),
+              )
+              .toList() ??
+          [],
+      patterns: (json['patterns'] as List?)
+              ?.map(
+                (e) => Pattern.fromJson(
+                  e,
+                ),
+              )
+              .toList() ??
+          [],
+      primaryImage: json['primary_image'] != null
+          ? Image.fromJson(
+              json['primary_image'],
+            )
+          : null,
+      color: json['color'] != null
+          ? ColorModel.fromJson(
+              json['color'],
+            )
+          : ColorModel.defaultObj(),
+      colorModifier: json['color_modifier'] != null
+          ? ColorModel.fromJson(
+              json['color_modifier'],
+            )
+          : null,
+      images: json['images'] != null
+          ? (json['images'] as List)
+              .map(
+                (e) => Image.fromJson(
+                  e,
+                ),
+              )
+              .toList()
+          : [],
+      sire: json['sire'] != null
+          ? Bird.fromJson(
+              json['sire'],
+            )
+          : null,
+      dam: json['dam'] != null
+          ? Bird.fromJson(
+              json['dam'],
+            )
+          : null,
     );
   }
 
@@ -239,10 +283,14 @@ class Marking {
     required this.pivot,
   });
 
-  factory Marking.fromJson(Map<String, dynamic> json) {
+  factory Marking.fromJson(
+    Map<String, dynamic> json,
+  ) {
     return Marking(
       id: json['id'],
-      name: Map<String, String>.from(json['name']),
+      name: Map<String, String>.from(
+        json['name'],
+      ),
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
       pivot: json['pivot'] ?? {},
@@ -297,24 +345,22 @@ class Marking {
 class Pattern {
   final int id;
   final Map<String, String> name;
-  final String createdAt;
-  final String updatedAt;
   final Map<String, dynamic> pivot;
 
   Pattern({
     required this.id,
     required this.name,
-    required this.createdAt,
-    required this.updatedAt,
     required this.pivot,
   });
 
-  factory Pattern.fromJson(Map<String, dynamic> json) {
+  factory Pattern.fromJson(
+    Map<String, dynamic> json,
+  ) {
     return Pattern(
       id: json['id'],
-      name: Map<String, String>.from(json['name']),
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      name: Map<String, String>.from(
+        json['name'],
+      ),
       pivot: json['pivot'] ?? {},
     );
   }
@@ -323,8 +369,6 @@ class Pattern {
     return {
       'id': id,
       'name': name, // Map<String, String>
-      'created_at': createdAt,
-      'updated_at': updatedAt,
       'pivot': pivot, // Map<String, dynamic>
     };
   }
@@ -339,8 +383,6 @@ class Pattern {
     return Pattern(
       id: id ?? this.id,
       name: name ?? this.name,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
       pivot: pivot ?? this.pivot,
     );
   }
@@ -348,8 +390,6 @@ class Pattern {
   static Pattern get defaultObj => Pattern(
         id: 0,
         name: {},
-        createdAt: DateTime.now().toIso8601String(),
-        updatedAt: DateTime.now().toIso8601String(),
         pivot: {},
       );
 
@@ -359,7 +399,9 @@ class Pattern {
   ) =>
       patterns
           .where(
-            (element) => ids.contains(element.id),
+            (element) => ids.contains(
+              element.id,
+            ),
           )
           .toList();
 }
@@ -383,7 +425,9 @@ class Image {
     required this.updatedAt,
   });
 
-  factory Image.fromJson(Map<String, dynamic> json) {
+  factory Image.fromJson(
+    Map<String, dynamic> json,
+  ) {
     return Image(
       id: json['id'],
       birdId: json['bird_id'],

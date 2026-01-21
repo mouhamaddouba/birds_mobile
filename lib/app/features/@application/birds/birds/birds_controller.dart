@@ -60,9 +60,15 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-    getAllBirds(
-      onFailure: onFailure,
-    );
+    if (state.isFoster) {
+      showFoster(
+        onFailure: onFailure,
+      );
+    } else {
+      showBirds(
+        onFailure: onFailure,
+      );
+    }
   }
 
   void updateState({
@@ -84,16 +90,19 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     final apiCaller = ref.read(
       apiCallerProvider,
     );
+
+    final url = AppUrls.birdsGetAll(
+      state.page,
+      state.search,
+      state.sex,
+      state.status,
+      state.colorId,
+      state.year,
+      state.isFoster == true ? 1 : 0,
+    );
+
     await apiCaller.get(
-      url: AppUrls.birdsGetAll(
-        state.page,
-        state.search,
-        state.sex,
-        state.status,
-        state.colorId,
-        state.year,
-        state.isFoster == true ? 1 : 0,
-      ),
+      url: url,
       token: await ref
           .read(
             authServiceProvider,
@@ -284,8 +293,8 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     String? search,
     String? sex,
     String? status,
-    int? colorId,
-    int? year,
+    int? colorId = -1,
+    int? year = -1,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -295,8 +304,8 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       search: search ?? state.search,
       sex: sex ?? state.sex,
       status: status ?? state.status,
-      colorId: colorId ?? state.colorId,
-      year: year ?? state.year,
+      colorId: colorId == -1 ? state.colorId : colorId,
+      year: year == -1 ? state.year : year,
       page: 1, // Reset to page 1 on filter change
     );
 

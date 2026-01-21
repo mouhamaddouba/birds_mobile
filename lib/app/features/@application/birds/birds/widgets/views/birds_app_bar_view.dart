@@ -1,18 +1,9 @@
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
-import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
-import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
-import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_action_view.dart';
-import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_field_search_view.dart';
-import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
-import '../../../../../../../l10n/app_localization.dart';
-import '../../../../../../../l10n/providers/app_localization_provider.dart';
 
 class BirdsAppBarView extends ConsumerWidget {
   const BirdsAppBarView({
@@ -53,15 +44,11 @@ class BirdsAppBarView extends ConsumerWidget {
               fontWeight: FontWeight.w700,
               onTap: () {},
             ),
+
+            // Actions
+            // if (showBirds) const BirdsActionView(),
           ],
         ),
-
-        Gap(
-          AppDimensions.height10,
-        ),
-
-        /// Search field
-        if (showBirds) BirdsFieldSearchView(),
       ],
     );
   }

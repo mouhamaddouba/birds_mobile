@@ -67,7 +67,7 @@ class BirdsSliverList extends ConsumerWidget {
           ) {
             return Padding(
               padding: EdgeInsets.only(
-                bottom: index < viewModels.length - 1 ? AppDimensions.marginOrPadding10 : 0,
+                bottom: index < viewModels.length - 1 ? AppDimensions.marginOrPadding16 : 0,
               ),
               child: BirdWidget(
                 index: index,

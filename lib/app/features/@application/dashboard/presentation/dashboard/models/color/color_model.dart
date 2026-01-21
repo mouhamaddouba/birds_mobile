@@ -11,7 +11,12 @@ class ColorModel {
     required this.isActive,
   });
 
-  ColorModel.defaultObj() : this(id: 0, name: {}, isActive: true);
+  ColorModel.defaultObj()
+      : this(
+          id: 0,
+          name: {},
+          isActive: true,
+        );
 
   ColorModel copyWith({
     int? id,
@@ -24,10 +29,14 @@ class ColorModel {
         isActive: isActive ?? this.isActive,
       );
 
-  factory ColorModel.fromJson(Map<String, dynamic> json) {
+  factory ColorModel.fromJson(
+    Map<String, dynamic> json,
+  ) {
     return ColorModel(
       id: json['id'] as int,
-      name: Map<String, String>.from(json['name'] as Map),
+      name: Map<String, String>.from(
+        json['name'] as Map,
+      ),
       isActive: json['is_active'] as bool,
     );
   }

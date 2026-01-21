@@ -108,7 +108,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get isFoster => 'Is foster';
 
   @override
-  String get noFound => 'No found';
+  String get noFound => 'Not found';
 
   @override
   String get foster => 'Foster';
@@ -439,4 +439,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilters => 'Clear Filters';
+
+  @override
+  String get breedingReady => 'Breeding Ready';
+
+  @override
+  String get healthMonitored => 'Health Monitored';
+
+  @override
+  String get breedingStatusInProgress => 'In Progress';
+
+  @override
+  String get breedingStatusSuccessful => 'Successful';
+
+  @override
+  String get breedingStatusFailed => 'Failed';
+
+  @override
+  String get breedingStatusFertilityProblems => 'Fertility Problems';
+
+  @override
+  String get breedingStatusHenNotLaying => 'Hen Not Laying';
+
+  @override
+  String get breedingStatusCockNotFilling => 'Cock Not Fertilizing';
+
+  @override
+  String get breedingStatusAbandoned => 'Abandoned';
+
+  @override
+  String get breedingStatusSwapped => 'Swapped';
+
+  @override
+  String get breedingStatusFostered => 'Fostered';
+
+  @override
+  String get frequencyDaily => 'Daily';
+
+  @override
+  String get frequencyBiDaily => 'Twice Daily';
+
+  @override
+  String get frequencyWeekly => 'Weekly';
+
+  @override
+  String get frequencyBiWeekly => 'Bi-weekly';
+
+  @override
+  String get frequencyMonthly => 'Monthly';
+
+  @override
+  String get frequencyBiMonthly => 'Bi-monthly';
+
+  @override
+  String get frequencyHalfYear => 'Half Year';
+
+  @override
+  String get frequencyYearly => 'Yearly';
+
+  @override
+  String get selectFrequency => 'Select Frequency';
 }

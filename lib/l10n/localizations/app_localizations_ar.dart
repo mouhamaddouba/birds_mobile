@@ -108,7 +108,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get isFoster => 'هل هو حاضن';
 
   @override
-  String get noFound => 'لايوجد';
+  String get noFound => 'غير موجود';
 
   @override
   String get foster => 'حاضن';
@@ -439,4 +439,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearFilters => 'مسح الفلاتر';
+
+  @override
+  String get breedingReady => 'جاهز للتزاوج';
+
+  @override
+  String get healthMonitored => 'تمت مراقبته صحياً';
+
+  @override
+  String get breedingStatusInProgress => 'قيد التقدم';
+
+  @override
+  String get breedingStatusSuccessful => 'ناجح';
+
+  @override
+  String get breedingStatusFailed => 'فشل';
+
+  @override
+  String get breedingStatusFertilityProblems => 'مشاكل الخصوبة';
+
+  @override
+  String get breedingStatusHenNotLaying => 'الأنثى لا تبيض';
+
+  @override
+  String get breedingStatusCockNotFilling => 'الذكر لا يلقح';
+
+  @override
+  String get breedingStatusAbandoned => 'مهجور';
+
+  @override
+  String get breedingStatusSwapped => 'تم التبديل';
+
+  @override
+  String get breedingStatusFostered => 'تم التبني';
+
+  @override
+  String get frequencyDaily => 'يومياً';
+
+  @override
+  String get frequencyBiDaily => 'مرتين يومياً';
+
+  @override
+  String get frequencyWeekly => 'أسبوعياً';
+
+  @override
+  String get frequencyBiWeekly => 'كل أسبوعين';
+
+  @override
+  String get frequencyMonthly => 'شهرياً';
+
+  @override
+  String get frequencyBiMonthly => 'كل شهرين';
+
+  @override
+  String get frequencyHalfYear => 'كل نصف سنة';
+
+  @override
+  String get frequencyYearly => 'سنوياً';
+
+  @override
+  String get selectFrequency => 'اختر التكرار';
 }

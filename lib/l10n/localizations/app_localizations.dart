@@ -296,7 +296,7 @@ abstract class AppLocalizations {
   /// No description provided for @noFound.
   ///
   /// In en, this message translates to:
-  /// **'No found'**
+  /// **'Not found'**
   String get noFound;
 
   /// No description provided for @foster.
@@ -958,6 +958,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear Filters'**
   String get clearFilters;
+
+  /// No description provided for @breedingReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeding Ready'**
+  String get breedingReady;
+
+  /// No description provided for @healthMonitored.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Monitored'**
+  String get healthMonitored;
+
+  /// No description provided for @breedingStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get breedingStatusInProgress;
+
+  /// No description provided for @breedingStatusSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful'**
+  String get breedingStatusSuccessful;
+
+  /// No description provided for @breedingStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get breedingStatusFailed;
+
+  /// No description provided for @breedingStatusFertilityProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertility Problems'**
+  String get breedingStatusFertilityProblems;
+
+  /// No description provided for @breedingStatusHenNotLaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Hen Not Laying'**
+  String get breedingStatusHenNotLaying;
+
+  /// No description provided for @breedingStatusCockNotFilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cock Not Fertilizing'**
+  String get breedingStatusCockNotFilling;
+
+  /// No description provided for @breedingStatusAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned'**
+  String get breedingStatusAbandoned;
+
+  /// No description provided for @breedingStatusSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Swapped'**
+  String get breedingStatusSwapped;
+
+  /// No description provided for @breedingStatusFostered.
+  ///
+  /// In en, this message translates to:
+  /// **'Fostered'**
+  String get breedingStatusFostered;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencyBiDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Twice Daily'**
+  String get frequencyBiDaily;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyBiWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Bi-weekly'**
+  String get frequencyBiWeekly;
+
+  /// No description provided for @frequencyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get frequencyMonthly;
+
+  /// No description provided for @frequencyBiMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Bi-monthly'**
+  String get frequencyBiMonthly;
+
+  /// No description provided for @frequencyHalfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Half Year'**
+  String get frequencyHalfYear;
+
+  /// No description provided for @frequencyYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get frequencyYearly;
+
+  /// No description provided for @selectFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Frequency'**
+  String get selectFrequency;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -9,6 +9,7 @@ import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class BirdsFieldSearchView extends HookConsumerWidget {
@@ -31,6 +32,20 @@ class BirdsFieldSearchView extends HookConsumerWidget {
       ref: ref,
       initialText: searchText,
     );
+
+    useEffect(
+      () {
+        if (searchText != searchTextEditingController.text) {
+          searchTextEditingController.text = searchText;
+        }
+
+        return null;
+      },
+      [
+        searchText,
+      ],
+    );
+
     return AppTextFieldWidget(
       height: AppDimensions.height40,
       hintText: context.localization.search,
