@@ -27,7 +27,7 @@ class _VaccineUpsertPageState extends ConsumerState<VaccineUpsertPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           vaccineUpsertControllerProvider.notifier,

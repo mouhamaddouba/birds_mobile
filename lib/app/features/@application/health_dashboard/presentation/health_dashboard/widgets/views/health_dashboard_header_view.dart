@@ -28,116 +28,121 @@ class HealthDashboardHeaderView extends ConsumerWidget {
     return AppContainerWidget(
       width: double.infinity,
       color: Colors.transparent,
-      padding: EdgeInsets.zero,
-      child: Container(
-        // We still need a decorated container for the gradient if AppContainer doesn't support it directly
-        // but let's see if we can use BoxDecoraton on AppContainer.
-        // AppContainerWidget uses its own internal Container with BoxDecoration.
-        // It has a 'color' property but not 'decoration'.
-        // So for gradient, we might need to wrap or modify.
-        // Actually, AppContainerWidget has a 'color' param that goes into its internal container's decoration.
-        // Let's use standard container if we NEED gradient, but use AppContainer for the outer padding/radius if possible.
-        // However, the rules say "Use AppContainerWidget instead of Container".
-        // If I need a gradient, I'll use Container inside AppContainer or just standard Container if it's the only way for gradient.
-        // Wait, I'll use AppContainerWidget for the base and wrap a decorated container if needed, OR just use Container for the gradient but follow all other rules.
-        // Let's try to stick to AppContainer as much as possible.
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              const Color(
-                0xFF8B2D26,
-              ), // Dark Red/Brown
-              const Color(
-                0xFFA6392D,
-              ), // Lighter Red
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(
-              AppDimensions.radius20,
-            ),
-          ),
-        ),
-        padding: EdgeInsets.all(
-          AppDimensions.marginOrPadding20,
-        ).copyWith(
-          top: MediaQuery.of(context).padding.top + AppDimensions.marginOrPadding10,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Title
-            AppTextWidget(
-              context.localization.healthManagement,
-              fontSize: AppDimensions.fontSize24,
-              fontWeight: FontWeight.bold,
-              textColor: Colors.white,
-            ),
-
-            Gap(
-              AppDimensions.marginOrPadding04,
-            ),
-
-            // Subtitle
-            AppTextWidget(
-              context.localization.healthTrackingSubtitle,
-              fontSize: AppDimensions.fontSize14,
-              textColor: Colors.white.applyOpacity(
-                value: 0.9,
-              ),
-              maxLines: 2,
-            ),
-
-            Gap(
-              AppDimensions.marginOrPadding20,
-            ),
-
-            // Total Birds Capsule
-            _buildCapsule(
-              icon: Icons.favorite,
-              label: "${statistics.totalBirds} ${context.localization.totalBirds.replaceAll('Total ', '')}",
-              color: Colors.redAccent.applyOpacity(
-                value: 0.2,
-              ),
-              textColor: Colors.white,
-            ),
-
-            Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-            // Total Vaccines Capsule
-            _buildCapsule(
-              icon: Icons.vaccines,
-              label: "${statistics.totalVaccines} ${context.localization.vaccines}",
-              color: Colors.white.applyOpacity(
-                value: 0.2,
-              ),
-              textColor: Colors.white,
-            ),
-
-            Gap(
-              AppDimensions.marginOrPadding10,
-            ),
-
-            // Total Preventions Capsule
-            _buildCapsule(
-              icon: Icons.shield,
-              label: "${statistics.totalPreventions} ${context.localization.preventions}",
-              color: Colors.white.applyOpacity(
-                value: 0.2,
-              ),
-              textColor: Colors.white,
-            ),
+      padding: EdgeInsetsDirectional.all(
+        AppDimensions.marginOrPadding16,
+      ),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            const Color(
+              0xFF8B2D26,
+            ), // Dark Red/Brown
+            const Color(
+              0xFFA6392D,
+            ), // Lighter Red
           ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
         ),
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(
+            AppDimensions.radius20,
+          ),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Space
+          Gap(
+            MediaQuery.of(context).padding.top + AppDimensions.marginOrPadding10,
+          ),
+
+          // Title
+          AppTextWidget(
+            context.localization.healthManagement,
+            fontSize: AppDimensions.fontSize24,
+            fontWeight: FontWeight.bold,
+            textColor: Colors.white,
+          ),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding04,
+          ),
+
+          // Subtitle
+          AppTextWidget(
+            context.localization.healthTrackingSubtitle,
+            fontSize: AppDimensions.fontSize14,
+            textColor: Colors.white.applyOpacity(
+              value: 0.9,
+            ),
+            maxLines: 2,
+          ),
+
+          // Space
+          Gap(
+            AppDimensions.marginOrPadding20,
+          ),
+
+          // Total Birds Capsule
+          _getCapsuleWidget(
+            icon: Icons.favorite,
+            label: "${statistics.totalBirds} ${context.localization.totalBirds.replaceAll('Total ', '')}",
+            color: Colors.redAccent.applyOpacity(
+              value: 0.2,
+            ),
+            textColor: Colors.white,
+          ),
+
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Total Vaccines Capsule
+          _getCapsuleWidget(
+            icon: Icons.vaccines,
+            label: "${statistics.totalVaccines} ${context.localization.vaccines}",
+            color: Colors.white.applyOpacity(
+              value: 0.2,
+            ),
+            textColor: Colors.white,
+          ),
+
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Total Preventions Capsule
+          _getCapsuleWidget(
+            icon: Icons.shield,
+            label: "${statistics.totalPreventions} ${context.localization.preventions}",
+            color: Colors.white.applyOpacity(
+              value: 0.2,
+            ),
+            textColor: Colors.white,
+          ),
+
+          Gap(
+            AppDimensions.marginOrPadding10,
+          ),
+
+          // Active Diseases Capsule
+          _getCapsuleWidget(
+            icon: Icons.coronavirus,
+            label: "${statistics.activeDiseases} ${context.localization.activeDiseases}",
+            color: Colors.white.applyOpacity(
+              value: 0.2,
+            ),
+            textColor: Colors.white,
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildCapsule({
+  Widget _getCapsuleWidget({
     required IconData icon,
     required String label,
     required Color color,

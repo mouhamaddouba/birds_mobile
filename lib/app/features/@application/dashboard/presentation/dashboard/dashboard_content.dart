@@ -12,7 +12,7 @@ import '../../core/values/enums/dashboard_page_enum.dart';
 import 'providers/dashboard_controller_provider.dart';
 
 class DashboardContent extends ConsumerWidget {
-  final employeeItems = [
+  final items = [
     AppTabBarItem(
       key: DashboardPageEnum.birds.key,
       iconPath: AppAssets.bird,
@@ -31,7 +31,7 @@ class DashboardContent extends ConsumerWidget {
     ),
   ];
 
-  final employeePages = {
+  final pages = {
     DashboardPageEnum.birds.key: BirdsPage(),
     DashboardPageEnum.health.key: HealthDashboardPage(),
     DashboardPageEnum.article.key: ArticlesPage(),
@@ -47,24 +47,11 @@ class DashboardContent extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isEmployee = ref.watch(
-      dashboardControllerProvider.select(
-        (value) => value.isEmployee,
-      ),
-    );
-
-    if (isEmployee == null) {
-      return const SizedBox.shrink();
-    }
-
     final currentPageKey = ref.watch(
       dashboardControllerProvider.select(
         (value) => value.currentPageKey,
       ),
     );
-
-    final items = employeeItems;
-    final pages = employeePages;
 
     final selectedIndex = items.indexWhere(
       (element) => element.key == currentPageKey,
@@ -90,7 +77,7 @@ class DashboardContent extends ConsumerWidget {
         },
       ),
       withHorizontalPadding: false,
-      overlapSystemBars: true,
+      overlapSystemBars: false,
     );
   }
 }

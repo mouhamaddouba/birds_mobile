@@ -32,7 +32,7 @@ class BirdUpsertEggDatesView extends HookConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    final bird = ref.watch(
+    final bird = ref.read(
       birdUpsertControllerProvider.select(
         (value) => value.bird,
       ),

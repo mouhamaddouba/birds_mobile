@@ -27,7 +27,7 @@ class _DiseaseUpsertPageState extends ConsumerState<DiseaseUpsertPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           diseaseUpsertControllerProvider.notifier,

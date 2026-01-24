@@ -31,8 +31,8 @@ class HealthDashboardListView extends ConsumerWidget {
             viewAllOnPressed: () {
               context.healthDashboardToVaccines();
             },
-            child: const _EmptyStateCard(
-              message: "No upcoming vaccines", // TODO: Localization
+            child: _EmptyStateCard(
+              message: context.localization.noUpcomingVaccines,
             ),
           ),
 
@@ -46,8 +46,8 @@ class HealthDashboardListView extends ConsumerWidget {
             viewAllOnPressed: () {
               context.healthDashboardToPreventions();
             },
-            child: const _EmptyStateCard(
-              message: "No upcoming preventions", // TODO: Localization
+            child: _EmptyStateCard(
+              message: context.localization.noUpcomingPreventions,
             ),
           ),
 
@@ -61,8 +61,8 @@ class HealthDashboardListView extends ConsumerWidget {
             viewAllOnPressed: () {
               context.healthDashboardToDiseases();
             },
-            child: const _EmptyStateCard(
-              message: "No active diseases or cures", // TODO: Localization
+            child: _EmptyStateCard(
+              message: context.localization.noActiveDiseases,
             ),
           ),
         ],

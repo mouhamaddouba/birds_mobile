@@ -31,7 +31,7 @@ class _DateTimePickerSheetViewState extends ConsumerState<DateTimePickerSheetVie
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () async {
         final controller = ref.read(
           dateTimePickerSheetControllerProvider.notifier,

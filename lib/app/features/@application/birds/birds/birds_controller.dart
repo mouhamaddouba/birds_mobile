@@ -293,8 +293,12 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     String? search,
     String? sex,
     String? status,
-    int? colorId = -1,
-    int? year = -1,
+    int? colorId,
+    int? year,
+    int? markingId,
+    bool clearColorId = false,
+    bool clearYear = false,
+    bool clearMarkingId = false,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -304,13 +308,13 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       search: search ?? state.search,
       sex: sex ?? state.sex,
       status: status ?? state.status,
-      colorId: colorId == -1 ? state.colorId : colorId,
-      year: year == -1 ? state.year : year,
+      colorId: colorId,
+      year: year,
+      markingId: markingId,
+      clearColorId: clearColorId,
+      clearYear: clearYear,
+      clearMarkingId: clearMarkingId,
       page: 1, // Reset to page 1 on filter change
-    );
-
-    getAllBirds(
-      onFailure: onFailure,
     );
   }
 
@@ -361,6 +365,36 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     );
   }
 
+  void clearSex() {
+    state = state.copyWith(
+      sex: '',
+    );
+  }
+
+  void clearStatus() {
+    state = state.copyWith(
+      status: '',
+    );
+  }
+
+  void clearColor() {
+    state = state.copyWith(
+      clearColorId: true,
+    );
+  }
+
+  void clearYear() {
+    state = state.copyWith(
+      clearYear: true,
+    );
+  }
+
+  void clearMarking() {
+    state = state.copyWith(
+      clearMarkingId: true,
+    );
+  }
+
   void closeSearch({
     required Future<void> Function(
       String message,
@@ -376,13 +410,34 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     );
   }
 
+  void clearFilters({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      search: '',
+      sex: '',
+      status: '',
+      clearColorId: true,
+      clearYear: true,
+      clearMarkingId: true,
+      page: 1,
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
+    );
+  }
+
   ///endregion Events
 
   ///region Private functions
   void _updateBirdOfTheDay() {
     if (state.viewModels.isEmpty) {
       state = state.copyWith(
-        birdOfTheDay: null,
+        clearBirdOfTheDay: true,
       );
       return;
     }

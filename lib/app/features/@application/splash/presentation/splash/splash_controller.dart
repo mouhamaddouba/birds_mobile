@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/log/app_log_utils.dart';
 import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/features/@application/auth/providers/auth_next_step_service_provider.dart';
@@ -140,15 +141,12 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
     ErrorWidget.builder = (
       FlutterErrorDetails details,
     ) {
-      return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.red01,
-          title: Text(
-            'An error occurred',
+      return Material(
+        color: AppColors.red01,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(
+            AppDimensions.marginOrPadding16,
           ),
-        ),
-        backgroundColor: AppColors.red01,
-        body: SingleChildScrollView(
           child: AppTextWidget(
             details.toString(),
             textColor: AppColors.white01,

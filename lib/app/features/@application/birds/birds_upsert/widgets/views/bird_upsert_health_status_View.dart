@@ -22,17 +22,22 @@ class BirdUpsertHealthStatusView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     final healthStatusState = useState<HealthStatusEnum>(
       HealthStatusEnum.fromKey(
         bird.status,
       ),
     );
+
+    useEffect(() {
+      healthStatusState.value = HealthStatusEnum.fromKey(bird.status);
+      return null;
+    }, [bird.status]);
 
     final isEditingMode = ref.watch(
       birdUpsertControllerProvider.select(
@@ -81,7 +86,7 @@ class BirdUpsertHealthStatusView extends HookConsumerWidget {
         ) {
           healthStatusState.value = value!;
 
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -92,7 +97,7 @@ class BirdUpsertHealthStatusView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               status: value.key,
             ),
           );

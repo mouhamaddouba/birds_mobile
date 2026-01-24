@@ -106,7 +106,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
         dynamic data,
       ) async {
         final networkResponse = NetworkResponse.fromJson<Bird>(
-          data,
+          data['bird'],
           Bird.fromJson,
         );
 
@@ -174,6 +174,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       'ring_number': state.bird.ringNumber,
       'sex': state.bird.sex,
       'color_id': state.bird.colorId,
+      'color_modifier_id': state.bird.colorModifierId,
       'status': state.bird.status,
       'remarks': state.bird.remarks,
       'markings[]': state.bird.markings
@@ -186,7 +187,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
             (e) => e.id,
           )
           .toList(),
-      'images[] ': state.imagesToUpload.map(
+      'images[]': state.imagesToUpload.map(
         (element) {
           return MultipartFile.fromFileSync(
             element.path,

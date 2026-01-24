@@ -131,13 +131,14 @@ class _StatCard extends StatelessWidget {
       padding: EdgeInsets.all(
         isSmall ? AppDimensions.marginOrPadding14 : AppDimensions.marginOrPadding18,
       ),
+      color: context.theme.scaffoldBackgroundColor,
       borderRadius: AppDimensions.radius12,
       shadowTop: true,
       shadowBottom: true,
       shadowStart: true,
       shadowEnd: true,
       shadowColor: iconColor.applyOpacity(
-        value: 0.12,
+        value: 0.05,
       ),
       shadowBlurRadius: 8,
       shadowSpreadRadius: 0,

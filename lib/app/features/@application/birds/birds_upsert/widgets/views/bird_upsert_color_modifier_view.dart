@@ -36,11 +36,11 @@ class BirdUpsertColorModifierView extends HookConsumerWidget {
       ),
     );
 
-    final bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     // Color modifier selection section
     return AppLabelValueWidget(

@@ -40,11 +40,11 @@ class BirdUpsertRingNumberView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     // Ring Number
     // Ring number label and widget
@@ -60,7 +60,7 @@ class BirdUpsertRingNumberView extends HookConsumerWidget {
         onChanged: (
           value,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -71,7 +71,7 @@ class BirdUpsertRingNumberView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               ringNumber: value,
             ),
           );

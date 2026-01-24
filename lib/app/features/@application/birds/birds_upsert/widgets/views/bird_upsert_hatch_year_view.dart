@@ -40,11 +40,11 @@ class BirdUpsertHatchYearView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     // Hatch year selection label and widget
     return AppLabelValueWidget(
@@ -60,7 +60,7 @@ class BirdUpsertHatchYearView extends HookConsumerWidget {
         onChanged: (
           value,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -71,7 +71,7 @@ class BirdUpsertHatchYearView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               hatchYear: int.parse(
                 value,
               ),

@@ -12,8 +12,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class BirdsGenderView extends HookConsumerWidget {
+  final bool showLabel;
+
   const BirdsGenderView({
     super.key,
+    this.showLabel = true,
   });
 
   @override
@@ -31,64 +34,80 @@ class BirdsGenderView extends HookConsumerWidget {
       sex.isEmpty ? null : GenderEnum.fromKey(sex),
     );
 
+    useEffect(
+      () {
+        genderState.value = sex.isEmpty ? null : GenderEnum.fromKey(sex);
+        return null;
+      },
+      [
+        sex,
+      ],
+    );
+
+    final valueWidget = AppDropDownWidget<GenderEnum>(
+      value: genderState.value,
+      items: GenderEnum.types,
+      builder: (
+        BuildContext context,
+        int index,
+      ) {
+        return AppTextWidget(
+          ref.watch(
+            birdsGenderTranslationProvider(
+              GenderEnum.values[index].key,
+            ),
+          ),
+          withBackground: true,
+          backgroundVerticalPadding: AppDimensions.marginOrPadding10,
+        );
+      },
+      selectedItem: AppTextWidget(
+        genderState.value == null
+            ? context.localization.all
+            : ref.watch(
+                birdsGenderTranslationProvider(
+                  genderState.value!.key,
+                ),
+              ),
+        textColor: context.theme.colorScheme.onSurface,
+        withBackground: true,
+        backgroundColor: context.theme.cardColor,
+        suffix: AppIconWidget(
+          iconData: Icons.arrow_drop_down_rounded,
+          color: context.theme.colorScheme.onSurface,
+        ),
+      ),
+      onChanged: (
+        GenderEnum? value,
+      ) {
+        genderState.value = value;
+
+        final controller = ref.read(
+          birdsControllerProvider.notifier,
+        );
+
+        controller.updateFilter(
+          sex: value?.key ?? '',
+          onFailure: (
+            message,
+            dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
+        );
+      },
+    );
+
+    if (!showLabel) {
+      return valueWidget;
+    }
+
     return AppLabelValueWidget(
       label: context.localization.sex,
-      valueWidget: AppDropDownWidget<GenderEnum>(
-        value: genderState.value,
-        items: GenderEnum.types,
-        builder: (
-          BuildContext context,
-          int index,
-        ) {
-          return AppTextWidget(
-            ref.watch(
-              birdsGenderTranslationProvider(
-                GenderEnum.values[index].key,
-              ),
-            ),
-            withBackground: true,
-            backgroundVerticalPadding: AppDimensions.marginOrPadding10,
-          );
-        },
-        selectedItem: AppTextWidget(
-          genderState.value == null
-              ? context.localization.all
-              : ref.watch(
-                  birdsGenderTranslationProvider(
-                    genderState.value!.key,
-                  ),
-                ),
-          textColor: context.theme.colorScheme.onSurface,
-          withBackground: true,
-          backgroundColor: context.theme.cardColor,
-          suffix: AppIconWidget(
-            iconData: Icons.arrow_drop_down_rounded,
-            color: context.theme.colorScheme.onSurface,
-          ),
-        ),
-        onChanged: (
-          GenderEnum? value,
-        ) {
-          genderState.value = value;
-
-          final controller = ref.read(
-            birdsControllerProvider.notifier,
-          );
-
-          controller.updateFilter(
-            sex: value?.key ?? '',
-            onFailure: (
-              message,
-              dialogTypeEnum,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-              );
-            },
-          );
-        },
-      ),
+      valueWidget: valueWidget,
     );
   }
 }

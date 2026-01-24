@@ -150,19 +150,44 @@ class BirdOfTheDayCardWidget extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppTextWidget(
-                          context.localization.birdOfTheDay,
-                          textColor: AppColors.white01.withValues(
-                            alpha: 0.9,
-                          ),
-                          fontSize: AppDimensions.fontSize12,
-                          fontWeight: FontWeight.w500,
+                        Row(
+                          children: [
+                            // Title
+                            AppTextWidget(
+                              context.localization.birdOfTheDay,
+                              textColor: AppColors.white01.withValues(
+                                alpha: 0.9,
+                              ),
+                              fontSize: AppDimensions.fontSize12,
+                              fontWeight: FontWeight.w500,
+                            ),
+
+                            // Foster Chip
+                            if (bird.isFoster) ...[
+                              // Space
+                              const Gap(
+                                AppDimensions.marginOrPadding08,
+                              ),
+
+                              // Foster
+                              AppTextWidget(
+                                context.localization.foster,
+                                textColor: Colors.white,
+                                fontSize: AppDimensions.fontSize10,
+                                fontWeight: FontWeight.w600,
+                                backgroundColor: AppColors.blue,
+                                isChip: true,
+                              ),
+                            ],
+                          ],
                         ),
                         const Gap(
                           AppDimensions.marginOrPadding04,
                         ),
                         AppTextWidget(
-                          bird.ringNumber.isNotEmpty ? bird.ringNumber : AppConstants.dashToken,
+                          bird.isFoster
+                              ? '${context.localization.cageNumber}: ${bird.cageNumber ?? AppConstants.dashToken}'
+                              : (bird.ringNumber.isNotEmpty ? bird.ringNumber : AppConstants.dashToken),
                           textColor: AppColors.white01,
                           fontSize: AppDimensions.fontSize18,
                           fontWeight: FontWeight.bold,
@@ -185,7 +210,7 @@ class BirdOfTheDayCardWidget extends ConsumerWidget {
                             ),
                             Expanded(
                               child: AppTextWidget(
-                                bird.color?.name[locale] ?? '',
+                                bird.color?.name[locale]?.toString() ?? bird.color?.name.values.firstOrNull?.toString() ?? '',
                                 textColor: AppColors.white01.withValues(
                                   alpha: 0.8,
                                 ),

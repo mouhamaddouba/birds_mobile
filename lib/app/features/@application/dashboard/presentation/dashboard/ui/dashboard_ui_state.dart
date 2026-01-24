@@ -3,6 +3,7 @@ import 'package:birds_mobile/app/features/@application/dashboard/presentation/da
 import 'package:birds_mobile/app/features/@application/dashboard/presentation/dashboard/models/parent/parent_model.dart';
 
 import '../../../../birds/birds/models/bird.dart';
+import '../../../core/values/enums/dashboard_page_enum.dart';
 
 class DashboardUiState {
   final bool isLoading;
@@ -28,7 +29,7 @@ class DashboardUiState {
   DashboardUiState.defaultObj()
       : this(
           isLoading: true,
-          currentPageKey: '',
+          currentPageKey: DashboardPageEnum.birds.key,
           colors: const [],
           marking: const [],
           bird: const [],

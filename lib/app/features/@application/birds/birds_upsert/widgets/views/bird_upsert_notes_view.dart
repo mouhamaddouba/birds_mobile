@@ -30,11 +30,11 @@ class BirdUpsertNotesView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.notes,
@@ -47,7 +47,7 @@ class BirdUpsertNotesView extends HookConsumerWidget {
         minLines: 6,
         textInputAction: TextInputAction.next,
         onChanged: (value) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -58,7 +58,7 @@ class BirdUpsertNotesView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               remarks: value,
             ),
           );

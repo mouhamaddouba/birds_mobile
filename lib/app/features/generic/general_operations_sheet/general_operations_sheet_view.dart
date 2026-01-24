@@ -25,7 +25,7 @@ class GeneralOperationSheetView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           generalOperationSheetControllerProvider.notifier,

@@ -30,18 +30,21 @@ class HealthDashboardContent extends ConsumerWidget {
             AppDimensions.marginOrPadding16,
           ),
 
+          // Filter
           const HealthDashboardFilterView(),
 
+          // Space
           Gap(
             AppDimensions.marginOrPadding20,
           ),
 
           // Statistics section
-          const HealthDashboardStatisticsView(),
+          // const HealthDashboardStatisticsView(),
 
-          Gap(
-            AppDimensions.marginOrPadding20,
-          ),
+          // Space
+          // Gap(
+          //   AppDimensions.marginOrPadding20,
+          // ),
 
           // Quick Actions section
           const HealthDashboardQuickActionsView(),

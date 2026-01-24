@@ -1,19 +1,15 @@
-import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
-import 'package:birds_mobile/app/features/@application/birds/birds/routing/birds_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../../../core/values/app_colors.dart';
 import '../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../global_widgets/app_no_data_found_widget.dart';
-import '../../../../../../global_widgets/app_icon_widget.dart';
 import '../../../../../../global_widgets/app_progress_widget.dart';
 import '../../providers/birds_controller_provider.dart';
 import '../bird/bird_widget.dart';
 
 /// Birds list as Sliver widgets for CustomScrollView
-class BirdsSliverList extends ConsumerWidget {
-  const BirdsSliverList({
+class BirdsListView extends ConsumerWidget {
+  const BirdsListView({
     super.key,
   });
 

@@ -13,7 +13,9 @@ enum HealthStatusEnum {
     required this.key,
   });
 
-  factory HealthStatusEnum.fromKey(String key) =>
+  factory HealthStatusEnum.fromKey(
+    String key,
+  ) =>
       HealthStatusEnum.values.firstWhereOrNull(
         (element) => element.key == key,
       ) ??

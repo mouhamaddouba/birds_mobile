@@ -27,7 +27,7 @@ class _PreventionUpsertPageState extends ConsumerState<PreventionUpsertPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           preventionUpsertControllerProvider.notifier,

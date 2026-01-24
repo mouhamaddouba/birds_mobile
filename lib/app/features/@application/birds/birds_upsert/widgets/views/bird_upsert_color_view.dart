@@ -25,11 +25,11 @@ class BirdUpsertColorView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.chooseAColor,
@@ -45,7 +45,7 @@ class BirdUpsertColorView extends HookConsumerWidget {
         onChanged: (
           colors,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -55,7 +55,7 @@ class BirdUpsertColorView extends HookConsumerWidget {
             birdUpsertControllerProvider.notifier,
           );
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               colorId: colors?.firstOrNull?.id,
             ),
           );

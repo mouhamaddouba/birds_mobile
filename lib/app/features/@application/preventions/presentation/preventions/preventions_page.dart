@@ -29,7 +29,7 @@ class _PreventionsPageState extends ConsumerState<PreventionsPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           preventionsControllerProvider.notifier,

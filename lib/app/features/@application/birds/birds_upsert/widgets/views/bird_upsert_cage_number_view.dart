@@ -40,11 +40,11 @@ class BirdUpsertCageNumberView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     // Cage number label and widget
     return AppLabelValueWidget(
@@ -61,7 +61,7 @@ class BirdUpsertCageNumberView extends HookConsumerWidget {
         onChanged: (
           value,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -72,7 +72,7 @@ class BirdUpsertCageNumberView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               cageNumber: value.isEmpty
                   ? null
                   : int.parse(

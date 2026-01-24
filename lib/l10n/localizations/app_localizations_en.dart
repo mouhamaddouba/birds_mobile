@@ -499,4 +499,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectFrequency => 'Select Frequency';
+
+  @override
+  String get noUpcomingVaccines => 'No upcoming vaccines';
+
+  @override
+  String get noUpcomingPreventions => 'No upcoming preventions';
+
+  @override
+  String get noActiveDiseases => 'No active diseases or cures';
 }

@@ -28,11 +28,11 @@ class BirdUpsertIsFosterView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     return Row(
       children: [
@@ -45,7 +45,7 @@ class BirdUpsertIsFosterView extends HookConsumerWidget {
           isEnabled: isEditingMode,
           initialValue: bird.isFoster,
           onChanged: (value) {
-            bird = ref
+            final currentBird = ref
                 .read(
                   birdUpsertControllerProvider,
                 )
@@ -56,7 +56,7 @@ class BirdUpsertIsFosterView extends HookConsumerWidget {
             );
 
             controller.updateBird(
-              value: bird.copyWith(
+              value: currentBird.copyWith(
                 isFoster: value,
               ),
             );

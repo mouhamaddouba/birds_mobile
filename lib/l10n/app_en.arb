@@ -163,5 +163,8 @@
   "frequencyBiMonthly": "Bi-monthly",
   "frequencyHalfYear": "Half Year",
   "frequencyYearly": "Yearly",
-  "selectFrequency": "Select Frequency"
+  "selectFrequency": "Select Frequency",
+  "noUpcomingVaccines": "No upcoming vaccines",
+  "noUpcomingPreventions": "No upcoming preventions",
+  "noActiveDiseases": "No active diseases or cures"
 }

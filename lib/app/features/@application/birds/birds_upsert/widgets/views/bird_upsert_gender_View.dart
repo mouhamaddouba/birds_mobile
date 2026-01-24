@@ -39,17 +39,22 @@ class BirdUpsertGenderView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     final genderState = useState<GenderEnum?>(
       GenderEnum.fromKey(
         bird.sex,
       ),
     );
+
+    useEffect(() {
+      genderState.value = GenderEnum.fromKey(bird.sex);
+      return null;
+    }, [bird.sex]);
 
     // Gender selection label and widget
     return AppLabelValueWidget(
@@ -75,7 +80,7 @@ class BirdUpsertGenderView extends HookConsumerWidget {
         selectedItem: AppTextWidget(
           ref.watch(
             birdUpsertGenderTranslationProvider(
-              genderState.value!.key,
+              genderState.value?.key ?? '',
             ),
           ),
           textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
@@ -90,7 +95,7 @@ class BirdUpsertGenderView extends HookConsumerWidget {
         ) {
           genderState.value = value;
 
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -101,7 +106,7 @@ class BirdUpsertGenderView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               sex: value?.key,
             ),
           );

@@ -499,4 +499,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectFrequency => 'اختر التكرار';
+
+  @override
+  String get noUpcomingVaccines => 'لا توجد لقاحات قادمة';
+
+  @override
+  String get noUpcomingPreventions => 'لا توجد وقايات قادمة';
+
+  @override
+  String get noActiveDiseases => 'لا توجد أمراض أو علاجات نشطة';
 }

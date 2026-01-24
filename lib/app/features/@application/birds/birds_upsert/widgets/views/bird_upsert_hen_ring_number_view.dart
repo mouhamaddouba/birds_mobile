@@ -40,11 +40,11 @@ class BirdUpsertHenRingNumberView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.henRingNumber,
@@ -57,7 +57,7 @@ class BirdUpsertHenRingNumberView extends HookConsumerWidget {
         minLines: 1,
         textInputAction: TextInputAction.next,
         onChanged: (value) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -68,7 +68,7 @@ class BirdUpsertHenRingNumberView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               henRingNumber: value,
             ),
           );

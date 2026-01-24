@@ -1078,6 +1078,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Frequency'**
   String get selectFrequency;
+
+  /// No description provided for @noUpcomingVaccines.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming vaccines'**
+  String get noUpcomingVaccines;
+
+  /// No description provided for @noUpcomingPreventions.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming preventions'**
+  String get noUpcomingPreventions;
+
+  /// No description provided for @noActiveDiseases.
+  ///
+  /// In en, this message translates to:
+  /// **'No active diseases or cures'**
+  String get noActiveDiseases;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

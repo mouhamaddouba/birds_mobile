@@ -25,7 +25,7 @@ class _ArticleDetailsPageState extends ConsumerState<ArticleDetailsPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           articleDetailsControllerProvider.notifier,

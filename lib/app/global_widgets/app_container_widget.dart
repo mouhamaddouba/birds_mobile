@@ -26,6 +26,7 @@ class AppContainerWidget extends ConsumerWidget {
   final void Function()? onTap;
   final EdgeInsetsGeometry padding;
   final BoxBorder? border;
+  final BoxDecoration? decoration;
 
   const AppContainerWidget({
     super.key,
@@ -50,6 +51,7 @@ class AppContainerWidget extends ConsumerWidget {
       AppDimensions.marginOrPadding08,
     ),
     this.border,
+    this.decoration,
   });
 
   @override
@@ -197,11 +199,12 @@ class AppContainerWidget extends ConsumerWidget {
               padding: padding,
               height: height,
               width: width,
-              decoration: BoxDecoration(
-                color: color ?? context.theme.colorScheme.surface,
-                border: border,
-                borderRadius: borderRadiusDirectional,
-              ),
+              decoration: decoration ??
+                  BoxDecoration(
+                    color: color ?? context.theme.colorScheme.surface,
+                    border: border,
+                    borderRadius: borderRadiusDirectional,
+                  ),
               child: child,
             ),
           ),

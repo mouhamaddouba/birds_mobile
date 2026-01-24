@@ -42,7 +42,7 @@ class _MarkingsSheetViewState extends ConsumerState<MarkingsSheetView> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () async {
         final controller = ref.read(
           markingsSheetControllerProvider.notifier,

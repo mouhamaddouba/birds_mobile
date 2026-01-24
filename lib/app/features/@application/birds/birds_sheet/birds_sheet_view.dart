@@ -31,22 +31,10 @@ class BirdsSheetView extends ConsumerStatefulWidget {
 
 class _BirdsSheetViewState extends ConsumerState<BirdsSheetView> {
   @override
-  Widget build(
-    BuildContext context,
-  ) {
-    return AppBottomSheetTemplateWidget(
-      header: BirdsSheetHeaderView(
-        title: widget.title,
-      ),
-      content: const BirdsSheetContent(),
-    );
-  }
-
-  @override
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () async {
         final controller = ref.read(
           birdsSheetControllerProvider.notifier,
@@ -67,6 +55,18 @@ class _BirdsSheetViewState extends ConsumerState<BirdsSheetView> {
           },
         );
       },
+    );
+  }
+
+  @override
+  Widget build(
+    BuildContext context,
+  ) {
+    return AppBottomSheetTemplateWidget(
+      header: BirdsSheetHeaderView(
+        title: widget.title,
+      ),
+      content: const BirdsSheetContent(),
     );
   }
 }

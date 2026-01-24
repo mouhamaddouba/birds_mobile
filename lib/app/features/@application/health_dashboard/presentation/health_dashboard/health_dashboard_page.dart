@@ -23,7 +23,7 @@ class _HealthDashboardPageState extends ConsumerState<HealthDashboardPage> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () {
         final controller = ref.read(
           healthDashboardControllerProvider.notifier,

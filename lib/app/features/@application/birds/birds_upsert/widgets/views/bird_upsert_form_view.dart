@@ -30,61 +30,59 @@ class BirdUpsertFormView extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding20,
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding20,
+        ),
 
-          // Cage Number (foster only)
-          BirdUpsertCageNumberView(),
+        // Cage Number (foster only)
+        BirdUpsertCageNumberView(),
 
-          // Hatch year (normal only)
-          BirdUpsertHatchYearView(),
+        // Hatch year (normal only)
+        BirdUpsertHatchYearView(),
 
-          // Ring Number (normal only)
-          BirdUpsertRingNumberView(),
+        // Ring Number (normal only)
+        BirdUpsertRingNumberView(),
 
-          // Gender (normal only)
-          BirdUpsertGenderView(),
+        // Gender (normal only)
+        BirdUpsertGenderView(),
 
-          // Bird color
-          BirdUpsertColorView(),
+        // Bird color
+        BirdUpsertColorView(),
 
-          // HealthStatus
-          BirdUpsertHealthStatusView(),
+        // HealthStatus
+        BirdUpsertHealthStatusView(),
 
-          // Sire (normal only)
-          BirdUpsertSireView(),
+        // Sire (normal only)
+        BirdUpsertSireView(),
 
-          // Dam (normal only)
-          BirdUpsertDamView(),
+        // Dam (normal only)
+        BirdUpsertDamView(),
 
-          // Notes
-          BirdUpsertNotesView(),
+        // Notes
+        BirdUpsertNotesView(),
 
-          // Color Modifier (normal only - optional)
-          const BirdUpsertColorModifierView(),
+        // Color Modifier (normal only - optional)
+        const BirdUpsertColorModifierView(),
 
-          // Pattern (normal only)
-          const BirdUpsertPatternView(),
+        // Pattern (normal only)
+        const BirdUpsertPatternView(),
 
-          // Marking (normal only)
-          const BirdUpsertMarkingView(),
+        // Marking (normal only)
+        const BirdUpsertMarkingView(),
 
-          // MaleRingNumber (foster only)
-          BirdUpsertMaleRingNumberView(),
+        // MaleRingNumber (foster only)
+        BirdUpsertMaleRingNumberView(),
 
-          // HenRingNumber (foster only)
-          BirdUpsertHenRingNumberView(),
+        // HenRingNumber (foster only)
+        BirdUpsertHenRingNumberView(),
 
-          // EggDates (foster only - read only)
-          const BirdUpsertEggDatesView(),
-        ],
-      ),
+        // EggDates (foster only - read only)
+        const BirdUpsertEggDatesView(),
+      ],
     );
   }
 }

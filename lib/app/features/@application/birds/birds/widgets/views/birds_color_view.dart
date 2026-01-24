@@ -10,8 +10,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../colors_sheet/widgets/choose_colors_widget.dart';
 
 class BirdsColorView extends HookConsumerWidget {
+  final bool showLabel;
+
   const BirdsColorView({
     super.key,
+    this.showLabel = true,
   });
 
   @override
@@ -40,36 +43,52 @@ class BirdsColorView extends HookConsumerWidget {
       selectedColor == null || state.colorId == null ? null : [selectedColor],
     );
 
+    useEffect(
+      () {
+        colorState.value = selectedColor == null || state.colorId == null ? null : [selectedColor];
+        return null;
+      },
+      [
+        state.colorId,
+      ],
+    );
+
+    final valueWidget = ChooseColorsWidget(
+      isEnabled: true,
+      colors: colorState.value,
+      title: context.localization.chooseAColor,
+      isSingleSelectionMode: true,
+      onChanged: (
+        colors,
+      ) {
+        colorState.value = colors;
+
+        final controller = ref.read(
+          birdsControllerProvider.notifier,
+        );
+
+        controller.updateFilter(
+          colorId: colors?.firstOrNull?.id,
+          onFailure: (
+            message,
+            dialogTypeEnum,
+          ) async {
+            await context.showAlertDialog(
+              message: message,
+              dialogTypeEnum: dialogTypeEnum,
+            );
+          },
+        );
+      },
+    );
+
+    if (!showLabel) {
+      return valueWidget;
+    }
+
     return AppLabelValueWidget(
       label: context.localization.color,
-      valueWidget: ChooseColorsWidget(
-        isEnabled: true,
-        colors: colorState.value,
-        title: context.localization.chooseAColor,
-        isSingleSelectionMode: true,
-        onChanged: (
-          colors,
-        ) {
-          colorState.value = colors;
-
-          final controller = ref.read(
-            birdsControllerProvider.notifier,
-          );
-
-          controller.updateFilter(
-            colorId: colors?.firstOrNull?.id,
-            onFailure: (
-              message,
-              dialogTypeEnum,
-            ) async {
-              await context.showAlertDialog(
-                message: message,
-                dialogTypeEnum: dialogTypeEnum,
-              );
-            },
-          );
-        },
-      ),
+      valueWidget: valueWidget,
     );
   }
 }

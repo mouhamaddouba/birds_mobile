@@ -42,7 +42,7 @@ class _PatternsSheetViewState extends ConsumerState<PatternsSheetView> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () async {
         final controller = ref.read(
           patternsSheetControllerProvider.notifier,

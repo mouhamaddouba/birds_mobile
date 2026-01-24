@@ -10,15 +10,4 @@ abstract class AppFunctionUtils {
       },
     );
   }
-
-  static Future<void> delay({
-    required void Function() callback,
-    Duration duration = const Duration(
-      seconds: 1,
-    ),
-  }) async =>
-      Future.delayed(
-        duration,
-        callback,
-      );
 }

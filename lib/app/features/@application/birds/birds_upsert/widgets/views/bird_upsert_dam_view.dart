@@ -43,11 +43,11 @@ class BirdUpsertDamView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     // Dam selection label and widget
     return AppLabelValueWidget(
@@ -65,7 +65,7 @@ class BirdUpsertDamView extends HookConsumerWidget {
         onChanged: (
           List<Bird>? values,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -76,7 +76,7 @@ class BirdUpsertDamView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               damId: values?.firstOrNull?.id,
               dam: values?.firstOrNull,
             ),

@@ -9,9 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-/// Improved toggle widget for switching between Bird Profiles and Foster Birds
-class BirdsToggleWidget extends ConsumerWidget {
-  const BirdsToggleWidget({
+class BirdsToggleView extends ConsumerWidget {
+  const BirdsToggleView({
     super.key,
   });
 
@@ -30,11 +29,12 @@ class BirdsToggleWidget extends ConsumerWidget {
       padding: EdgeInsets.all(
         AppDimensions.marginOrPadding04,
       ),
+      color: context.theme.scaffoldBackgroundColor,
       borderRadius: AppDimensions.radius12,
       shadowBottom: true,
       shadowEnd: true,
       shadowColor: context.theme.primaryColor.applyOpacity(
-        value: 0.15,
+        value: 0.05,
       ),
       shadowBlurRadius: 6,
       shadowSpreadRadius: 0,

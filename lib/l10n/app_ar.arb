@@ -163,5 +163,8 @@
   "frequencyBiMonthly": "كل شهرين",
   "frequencyHalfYear": "كل نصف سنة",
   "frequencyYearly": "سنوياً",
-  "selectFrequency": "اختر التكرار"
+  "selectFrequency": "اختر التكرار",
+  "noUpcomingVaccines": "لا توجد لقاحات قادمة",
+  "noUpcomingPreventions": "لا توجد وقايات قادمة",
+  "noActiveDiseases": "لا توجد أمراض أو علاجات نشطة"
 }

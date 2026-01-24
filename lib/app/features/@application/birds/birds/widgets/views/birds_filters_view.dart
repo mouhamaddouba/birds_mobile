@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
@@ -14,16 +15,16 @@ import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 /// Enhanced filter section with collapsible UI
-class BirdsFilterSectionWidget extends ConsumerStatefulWidget {
-  const BirdsFilterSectionWidget({
+class BirdsFiltersView extends ConsumerStatefulWidget {
+  const BirdsFiltersView({
     super.key,
   });
 
   @override
-  ConsumerState<BirdsFilterSectionWidget> createState() => _BirdsFilterSectionWidgetState();
+  ConsumerState<BirdsFiltersView> createState() => _BirdsFilterSectionWidgetState();
 }
 
-class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWidget> with SingleTickerProviderStateMixin {
+class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _expandAnimation;
   bool _isExpanded = false; // Initially collapsed (filters hidden)
@@ -72,6 +73,15 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWid
 
     return AppContainerWidget(
       padding: EdgeInsets.zero,
+      color: context.theme.scaffoldBackgroundColor,
+      borderRadius: AppDimensions.radius12,
+      shadowBottom: true,
+      shadowEnd: true,
+      shadowColor: context.theme.primaryColor.applyOpacity(
+        value: 0.05,
+      ),
+      shadowBlurRadius: 6,
+      shadowSpreadRadius: 0,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -170,28 +180,46 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWid
                     AppDimensions.marginOrPadding16,
                   ),
 
+                  // Hatch Year
                   AppLabelValueWidget(
                     label: context.localization.hatchYear,
-                    valueWidget: AppYearWidget(
-                      value: state.year,
-                      yearsCount: 10,
-                      onChanged: (int? year) {
-                        final controller = ref.read(
-                          birdsControllerProvider.notifier,
-                        );
-                        controller.updateFilter(
-                          year: year,
-                          onFailure: (
-                            message,
-                            dialogTypeEnum,
-                          ) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                            );
-                          },
-                        );
-                      },
+                    valueWidget: Row(
+                      children: [
+                        Expanded(
+                          child: AppYearWidget(
+                            value: state.year,
+                            yearsCount: 10,
+                            onChanged: (int? year) {
+                              final controller = ref.read(
+                                birdsControllerProvider.notifier,
+                              );
+                              controller.updateFilter(
+                                year: year,
+                                onFailure: (
+                                  message,
+                                  dialogTypeEnum,
+                                ) async {
+                                  await context.showAlertDialog(
+                                    message: message,
+                                    dialogTypeEnum: dialogTypeEnum,
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                        if (state.year != null)
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            icon: const Icon(
+                              Icons.clear,
+                              size: AppDimensions.iconSize20,
+                            ),
+                            onPressed: () {
+                              ref.read(birdsControllerProvider.notifier).clearYear();
+                            },
+                          ),
+                      ],
                     ),
                   ),
 
@@ -201,7 +229,29 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWid
                   ),
 
                   // Sex Filter
-                  const BirdsGenderView(),
+                  AppLabelValueWidget(
+                    label: context.localization.sex,
+                    valueWidget: Row(
+                      children: [
+                        const Expanded(
+                          child: BirdsGenderView(
+                            showLabel: false,
+                          ),
+                        ),
+                        if (state.sex.isNotEmpty)
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            icon: const Icon(
+                              Icons.clear,
+                              size: AppDimensions.iconSize20,
+                            ),
+                            onPressed: () {
+                              ref.read(birdsControllerProvider.notifier).clearSex();
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
 
                   // Space
                   const Gap(
@@ -209,11 +259,59 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWid
                   ),
 
                   // Color Filter
-                  const BirdsColorView(),
+                  AppLabelValueWidget(
+                    label: context.localization.color,
+                    valueWidget: Row(
+                      children: [
+                        const Expanded(
+                          child: BirdsColorView(
+                            showLabel: false,
+                          ),
+                        ),
+                        if (state.colorId != null)
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            icon: const Icon(
+                              Icons.clear,
+                              size: AppDimensions.iconSize20,
+                            ),
+                            onPressed: () {
+                              ref.read(birdsControllerProvider.notifier).clearColor();
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
 
                   // Space
                   const Gap(
                     AppDimensions.marginOrPadding20,
+                  ),
+
+                  // Apply Filters Button
+                  AppButtonWidget(
+                    text: context.localization.filter,
+                    onPressed: () {
+                      final controller = ref.read(
+                        birdsControllerProvider.notifier,
+                      );
+                      controller.getAllBirds(
+                        onFailure: (
+                          message,
+                          dialogTypeEnum,
+                        ) async {
+                          await context.showAlertDialog(
+                            message: message,
+                            dialogTypeEnum: dialogTypeEnum,
+                          );
+                        },
+                      );
+                    },
+                  ),
+
+                  // Space
+                  const Gap(
+                    AppDimensions.marginOrPadding12,
                   ),
 
                   // Clear Filters Button
@@ -223,16 +321,7 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFilterSectionWid
                       final controller = ref.read(
                         birdsControllerProvider.notifier,
                       );
-                      controller.updateState(
-                        newState: state.copyWith(
-                          search: '',
-                          sex: '',
-                          year: null,
-                          colorId: null,
-                          page: 1,
-                        ),
-                      );
-                      controller.getAllBirds(
+                      controller.clearFilters(
                         onFailure: (
                           message,
                           dialogTypeEnum,

@@ -1,6 +1,7 @@
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_button_view.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_form_view.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_images_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -26,7 +27,7 @@ class BirdUpsertContent extends ConsumerWidget {
 
     if (isLoading) {
       return const Center(
-        child: CircularProgressIndicator(),
+        child: AppProgressWidget(),
       );
     }
 

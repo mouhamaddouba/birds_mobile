@@ -45,7 +45,7 @@ class _ColorsSheetViewState extends ConsumerState<ColorsSheetView> {
   void initState() {
     super.initState();
 
-    AppFunctionUtils.delay(
+    AppFunctionUtils.afterViewReady(
       callback: () async {
         final controller = ref.read(
           colorsSheetControllerProvider.notifier,

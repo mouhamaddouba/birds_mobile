@@ -36,11 +36,11 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
       ),
     );
 
-    var bird = ref
-        .read(
-          birdUpsertControllerProvider,
-        )
-        .bird;
+    final bird = ref.read(
+      birdUpsertControllerProvider.select(
+        (value) => value.bird,
+      ),
+    );
 
     return AppLabelValueWidget(
       label: context.localization.theTrademark,
@@ -51,7 +51,7 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
         onChanged: (
           markings,
         ) {
-          bird = ref
+          final currentBird = ref
               .read(
                 birdUpsertControllerProvider,
               )
@@ -62,7 +62,7 @@ class BirdUpsertMarkingView extends HookConsumerWidget {
           );
 
           controller.updateBird(
-            value: bird.copyWith(
+            value: currentBird.copyWith(
               markings: markings,
             ),
           );

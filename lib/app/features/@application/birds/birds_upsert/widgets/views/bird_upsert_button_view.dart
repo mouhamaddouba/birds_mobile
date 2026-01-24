@@ -28,64 +28,56 @@ class BirdUpsertButtonView extends HookConsumerWidget {
       ),
     );
 
-    final bird = ref.watch(
-      birdUpsertControllerProvider.select(
-        (value) => value.bird,
-      ),
-    );
-
     if (!isEditingMode) {
       return SizedBox(
         height: AppDimensions.marginOrPadding20,
       );
     }
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding36,
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding36,
+        ),
 
-          // Submit
-          AppButtonWidget(
-            text: context.localization.save,
-            isGradient: false,
-            color: isEditingMode ? context.theme.colorScheme.primary : context.theme.disabledColor,
-            onPressed: () {
-              final controller = ref.read(
-                birdUpsertControllerProvider.notifier,
-              );
-              controller.upsert(
-                onSuccess: (
-                  String message,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: DialogTypeEnum.success,
-                  );
-                },
-                onFailure: (
-                  String message,
-                  DialogTypeEnum dialogTypeEnum,
-                ) async {
-                  await context.showAlertDialog(
-                    message: message,
-                    dialogTypeEnum: dialogTypeEnum,
-                  );
-                },
-              );
-            },
-          ),
+        // Submit
+        AppButtonWidget(
+          text: context.localization.save,
+          isGradient: false,
+          color: isEditingMode ? context.theme.colorScheme.primary : context.theme.disabledColor,
+          onPressed: () {
+            final controller = ref.read(
+              birdUpsertControllerProvider.notifier,
+            );
+            controller.upsert(
+              onSuccess: (
+                String message,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: DialogTypeEnum.success,
+                );
+              },
+              onFailure: (
+                String message,
+                DialogTypeEnum dialogTypeEnum,
+              ) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: dialogTypeEnum,
+                );
+              },
+            );
+          },
+        ),
 
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding32,
-          ),
-        ],
-      ),
+        // Space
+        Gap(
+          AppDimensions.marginOrPadding32,
+        ),
+      ],
     );
   }
 }
