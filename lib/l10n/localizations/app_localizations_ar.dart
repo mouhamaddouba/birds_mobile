@@ -183,6 +183,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get administeredAt => 'تاريخ الإعطاء';
 
   @override
+  String get startDate => 'تاريخ البدء';
+
+  @override
   String get nextDueDate => 'تاريخ الجرعة التالية';
 
   @override
@@ -508,4 +511,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noActiveDiseases => 'لا توجد أمراض أو علاجات نشطة';
+
+  @override
+  String get nextDosageDate => 'تاريخ الجرعة التالية';
 }

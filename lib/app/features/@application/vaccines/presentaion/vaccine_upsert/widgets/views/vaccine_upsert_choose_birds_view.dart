@@ -35,6 +35,7 @@ class VaccineUpsertChooseBirdsView extends ConsumerWidget {
 
     return AppLabelValueWidget(
       label: context.localization.theBirds,
+      isRequired: true,
       valueWidget: ChooseBirdsWidget(
         isSingleSelectionMode: false,
         birds: birds.isNotEmpty

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:birds_mobile/app/core/network_response/network_response.dart';
 import '../../../../birds/birds/models/bird.dart';
 import '../view_models/vaccine_view_model.dart';
+import '../../../data/models/remote/response/vaccine_grouped_response_dto.dart';
 
 class VaccinesUiState {
   final bool isLoading;
   final List<VaccineViewModel> viewModels;
+  final List<VaccineGroupedResponseDto> groupedData;
   final bool isPaging;
   final bool isSearching;
   final Paging paging;
@@ -13,10 +15,14 @@ class VaccinesUiState {
   final ScrollController scrollController;
   final int? birdIdFilter;
   final Bird? bird;
+  final Set<String> expandedTypeIds;
+  final Set<String> expandedAdminDates;
+  final Set<String> expandedNextDueDates;
 
   VaccinesUiState({
     required this.isLoading,
     required this.viewModels,
+    required this.groupedData,
     required this.isPaging,
     required this.isSearching,
     required this.paging,
@@ -24,12 +30,16 @@ class VaccinesUiState {
     required this.scrollController,
     required this.birdIdFilter,
     required this.bird,
+    required this.expandedTypeIds,
+    required this.expandedAdminDates,
+    required this.expandedNextDueDates,
   });
 
   VaccinesUiState.defaultObj()
       : this(
           isLoading: true,
           viewModels: [],
+          groupedData: [],
           isPaging: false,
           isSearching: false,
           paging: Paging.defaultObj().copyWith(
@@ -39,11 +49,15 @@ class VaccinesUiState {
           scrollController: ScrollController(),
           birdIdFilter: null,
           bird: null,
+          expandedTypeIds: {},
+          expandedAdminDates: {},
+          expandedNextDueDates: {},
         );
 
   VaccinesUiState copyWith({
     bool? isLoading,
     List<VaccineViewModel>? viewModels,
+    List<VaccineGroupedResponseDto>? groupedData,
     bool? isPaging,
     bool? isSearching,
     bool? showDelivery,
@@ -53,10 +67,14 @@ class VaccinesUiState {
     int? birdIdFilter,
     bool clearBirdIdFilter = false,
     Bird? bird,
+    Set<String>? expandedTypeIds,
+    Set<String>? expandedAdminDates,
+    Set<String>? expandedNextDueDates,
   }) =>
       VaccinesUiState(
         isLoading: isLoading ?? this.isLoading,
         viewModels: viewModels ?? this.viewModels,
+        groupedData: groupedData ?? this.groupedData,
         isPaging: isPaging ?? this.isPaging,
         isSearching: isSearching ?? this.isSearching,
         paging: paging ?? this.paging,
@@ -64,5 +82,8 @@ class VaccinesUiState {
         scrollController: scrollController ?? this.scrollController,
         birdIdFilter: clearBirdIdFilter ? null : birdIdFilter ?? this.birdIdFilter,
         bird: bird ?? this.bird,
+        expandedTypeIds: expandedTypeIds ?? this.expandedTypeIds,
+        expandedAdminDates: expandedAdminDates ?? this.expandedAdminDates,
+        expandedNextDueDates: expandedNextDueDates ?? this.expandedNextDueDates,
       );
 }

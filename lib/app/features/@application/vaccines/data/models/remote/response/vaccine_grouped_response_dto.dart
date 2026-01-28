@@ -41,8 +41,8 @@ class VaccineAdministeredGroupDto {
 }
 
 class VaccineNextDueGroupDto {
-  final String date;
-  final String datetime;
+  final String? date;
+  final String? datetime;
   final List<Vaccine> records;
   final int count;
 
@@ -55,8 +55,8 @@ class VaccineNextDueGroupDto {
 
   factory VaccineNextDueGroupDto.fromJson(Map<String, dynamic> json) {
     return VaccineNextDueGroupDto(
-      date: json['date'] ?? '',
-      datetime: json['datetime'] ?? '',
+      date: json['date'] as String?,
+      datetime: json['datetime'] as String?,
       records: (json['records'] as List? ?? []).map((e) => Vaccine.fromJson(e)).toList(),
       count: json['count'] ?? 0,
     );

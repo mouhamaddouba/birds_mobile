@@ -41,8 +41,8 @@ class PreventionAdministeredGroupDto {
 }
 
 class PreventionNextDueGroupDto {
-  final String date;
-  final String datetime;
+  final String? date;
+  final String? datetime;
   final List<Prevention> records;
   final int count;
 
@@ -55,8 +55,8 @@ class PreventionNextDueGroupDto {
 
   factory PreventionNextDueGroupDto.fromJson(Map<String, dynamic> json) {
     return PreventionNextDueGroupDto(
-      date: json['date'] ?? '',
-      datetime: json['datetime'] ?? '',
+      date: json['date'] as String?,
+      datetime: json['datetime'] as String?,
       records: (json['records'] as List? ?? []).map((e) => Prevention.fromJson(e)).toList(),
       count: json['count'] ?? 0,
     );

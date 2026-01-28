@@ -12,6 +12,9 @@ import '../../../../../../../global_widgets/app_progress_widget.dart';
 import '../../../../../../../global_widgets/app_refresh_indicator_widget.dart';
 import '../../providers/prevention_index_provider.dart';
 import '../../providers/preventions_controller_provider.dart';
+import '../prevention_group_header_widget.dart';
+import '../prevention_date_group_header_widget.dart';
+import '../prevention_next_due_group_header_widget.dart';
 import '../prevention_widget.dart';
 
 class PreventionsListView extends HookConsumerWidget {
@@ -30,9 +33,27 @@ class PreventionsListView extends HookConsumerWidget {
       ),
     );
 
-    final viewModels = ref.watch(
+    final groupedData = ref.watch(
       preventionsControllerProvider.select(
-        (value) => value.viewModels,
+        (value) => value.groupedData,
+      ),
+    );
+
+    final expandedTypeIds = ref.watch(
+      preventionsControllerProvider.select(
+        (value) => value.expandedTypeIds,
+      ),
+    );
+
+    final expandedAdminDates = ref.watch(
+      preventionsControllerProvider.select(
+        (value) => value.expandedAdminDates,
+      ),
+    );
+
+    final expandedNextDueDates = ref.watch(
+      preventionsControllerProvider.select(
+        (value) => value.expandedNextDueDates,
       ),
     );
 
@@ -54,7 +75,7 @@ class PreventionsListView extends HookConsumerWidget {
       );
     }
 
-    if (viewModels.isEmpty) {
+    if (groupedData.isEmpty) {
       return Center(
         child: AppNoDataFoundWidget(
           onRefresh: () {
@@ -109,13 +130,21 @@ class PreventionsListView extends HookConsumerWidget {
           start: AppDimensions.marginOrPadding16,
           end: AppDimensions.marginOrPadding16,
         ),
-        itemCount: viewModels.length + (isPaging || paging.nextPage == -1 ? 1 : 0),
+        itemCount: _calculateItemCount(
+          groupedData,
+          expandedTypeIds,
+          expandedAdminDates,
+          expandedNextDueDates,
+          isPaging,
+          paging,
+        ),
         physics: AlwaysScrollableScrollPhysics(),
         itemBuilder: (
           BuildContext context,
           int index,
         ) {
-          if (isPaging && index == viewModels.length) {
+          // Handle loading indicator at the end
+          if (isPaging && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return const Center(
               child: Padding(
                 padding: EdgeInsetsDirectional.only(
@@ -126,7 +155,7 @@ class PreventionsListView extends HookConsumerWidget {
             );
           }
 
-          if (paging.nextPage == -1 && index == viewModels.length) {
+          if (paging.nextPage == -1 && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return Center(
               child: AppTextWidget(
                 context.localization.noMoreData,
@@ -135,14 +164,85 @@ class PreventionsListView extends HookConsumerWidget {
             );
           }
 
-          return ProviderScope(
-            overrides: [
-              preventionIndexProvider.overrideWithValue(
-                index,
-              ),
-            ],
-            child: const PreventionWidget(),
-          );
+          // Build flat list with proper hierarchy
+          int currentIndex = 0;
+
+          for (var typeGroup in groupedData) {
+            final typeId = typeGroup.type.id.toString();
+            final isTypeExpanded = expandedTypeIds.contains(typeId);
+
+            // Level 1: Type Header
+            if (index == currentIndex) {
+              return PreventionGroupHeaderWidget(
+                type: typeGroup.type,
+                count: typeGroup.count,
+                isExpanded: isTypeExpanded,
+                onToggle: () {
+                  ref.read(preventionsControllerProvider.notifier).toggleTypeExpansion(typeId);
+                },
+              );
+            }
+            currentIndex++;
+
+            if (!isTypeExpanded) continue;
+
+            // Level 2: Administered date groups
+            for (var adminGroup in typeGroup.administeredGroups) {
+              final adminKey = '$typeId-${adminGroup.date}';
+              final isAdminExpanded = expandedAdminDates.contains(adminKey);
+
+              if (index == currentIndex) {
+                return PreventionDateGroupHeaderWidget(
+                  administeredDate: adminGroup.date,
+                  count: adminGroup.count,
+                  isExpanded: isAdminExpanded,
+                  onToggle: () {
+                    ref.read(preventionsControllerProvider.notifier).toggleAdminDateExpansion(adminKey);
+                  },
+                );
+              }
+              currentIndex++;
+
+              if (!isAdminExpanded) continue;
+
+              // Level 3: Next due date groups
+              for (var nextDueGroup in adminGroup.nextDueGroups) {
+                final nextDueKey = '$adminKey-${nextDueGroup.date ?? nextDueGroup.datetime ?? "none"}';
+                final isNextDueExpanded = expandedNextDueDates.contains(nextDueKey);
+
+                if (index == currentIndex) {
+                  return PreventionNextDueGroupHeaderWidget(
+                    nextDueDate: nextDueGroup.date,
+                    nextDueDateTime: nextDueGroup.datetime,
+                    count: nextDueGroup.count,
+                    isExpanded: isNextDueExpanded,
+                    onToggle: () {
+                      ref.read(preventionsControllerProvider.notifier).toggleNextDueDateExpansion(nextDueKey);
+                    },
+                  );
+                }
+                currentIndex++;
+
+                if (!isNextDueExpanded) continue;
+
+                // Level 4: Individual records
+                for (int i = 0; i < nextDueGroup.records.length; i++) {
+                  if (index == currentIndex) {
+                    final recordIndex = _findRecordIndex(groupedData, nextDueGroup.records[i]);
+                    return ProviderScope(
+                      overrides: [
+                        preventionIndexProvider.overrideWithValue(recordIndex),
+                      ],
+                      child: const PreventionWidget(),
+                    );
+                  }
+                  currentIndex++;
+                }
+              }
+            }
+          }
+
+          return SizedBox.shrink();
         },
         separatorBuilder: (
           BuildContext context,
@@ -154,5 +254,73 @@ class PreventionsListView extends HookConsumerWidget {
         },
       ),
     );
+  }
+
+  int _calculateMainItems(
+    List<dynamic> groupedData,
+    Set<String> expandedTypeIds,
+    Set<String> expandedAdminDates,
+    Set<String> expandedNextDueDates,
+  ) {
+    int count = 0;
+    for (var typeGroup in groupedData) {
+      final typeId = typeGroup.type.id.toString();
+      count++; // Type header
+
+      if (!expandedTypeIds.contains(typeId)) continue;
+
+      for (var adminGroup in typeGroup.administeredGroups) {
+        final adminKey = '$typeId-${adminGroup.date}';
+        count++; // Administered date header
+
+        if (!expandedAdminDates.contains(adminKey)) continue;
+
+        for (var nextDueGroup in adminGroup.nextDueGroups) {
+          final nextDueKey = '$adminKey-${nextDueGroup.date ?? nextDueGroup.datetime ?? "none"}';
+          count++; // Next due date header
+
+          if (!expandedNextDueDates.contains(nextDueKey)) continue;
+
+          count += nextDueGroup.records.length as int;
+        }
+      }
+    }
+    return count;
+  }
+
+  int _calculateItemCount(
+    List<dynamic> groupedData,
+    Set<String> expandedTypeIds,
+    Set<String> expandedAdminDates,
+    Set<String> expandedNextDueDates,
+    bool isPaging,
+    dynamic paging,
+  ) {
+    int baseCount = _calculateMainItems(
+      groupedData,
+      expandedTypeIds,
+      expandedAdminDates,
+      expandedNextDueDates,
+    );
+    if (isPaging) baseCount++;
+    if (paging.nextPage == -1) baseCount++;
+    return baseCount;
+  }
+
+  int _findRecordIndex(List<dynamic> groupedData, dynamic targetRecord) {
+    int flatIndex = 0;
+    for (var typeGroup in groupedData) {
+      for (var adminGroup in typeGroup.administeredGroups) {
+        for (var nextDueGroup in adminGroup.nextDueGroups) {
+          for (var record in nextDueGroup.records) {
+            if (record.id == targetRecord.id) {
+              return flatIndex;
+            }
+            flatIndex++;
+          }
+        }
+      }
+    }
+    return 0;
   }
 }

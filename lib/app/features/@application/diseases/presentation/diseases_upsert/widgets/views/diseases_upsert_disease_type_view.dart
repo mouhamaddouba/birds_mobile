@@ -4,10 +4,7 @@ import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../../../../../l10n/app_localization.dart';
 import '../../../../../../../../l10n/providers/app_localization_provider.dart';
-import '../../../../../../../core/storage/app_storage.dart';
-import '../../../../../../../core/storage/app_storage_provider.dart';
 import '../../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../../global_widgets/app_drop_down_widget.dart';
 import '../../../../../../../global_widgets/app_text_widget.dart';
@@ -58,6 +55,7 @@ class DiseaseUpsertDiseaseTypeView extends HookConsumerWidget {
 
     return AppLabelValueWidget(
       label: context.localization.diseaseType,
+      isRequired: true,
       valueWidget: AppDropDownWidget<DiseaseType>(
         isEnabled: isEditingMode,
         value: itemState.value,

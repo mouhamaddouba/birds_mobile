@@ -150,7 +150,7 @@ class UpcomingVaccine {
   final int id;
   final String birdId;
   final String vaccineTypeId;
-  final DateTime dateAdministered;
+  final DateTime administeredAt;
   final DateTime nextDueDate;
   final String? notes;
   final DateTime createdAt;
@@ -162,7 +162,7 @@ class UpcomingVaccine {
     required this.id,
     required this.birdId,
     required this.vaccineTypeId,
-    required this.dateAdministered,
+    required this.administeredAt,
     required this.nextDueDate,
     required this.notes,
     required this.createdAt,
@@ -176,7 +176,7 @@ class UpcomingVaccine {
       id: json['id'] ?? 0,
       birdId: json['bird_id'] as String,
       vaccineTypeId: json['vaccine_type_id'] as String,
-      dateAdministered: DateTime.parse(
+      administeredAt: DateTime.parse(
         json['date_administered'],
       ),
       nextDueDate: DateTime.parse(
@@ -203,7 +203,7 @@ class UpcomingVaccine {
       'id': id,
       'bird_id': birdId,
       'vaccine_type_id': vaccineTypeId,
-      'date_administered': dateAdministered.toIso8601String(),
+      'date_administered': administeredAt.toIso8601String(),
       'next_due_date': nextDueDate.toIso8601String(),
       'notes': notes,
       'created_at': createdAt.toIso8601String(),
@@ -218,7 +218,7 @@ class UpcomingVaccine {
     int? id,
     String? birdId,
     String? vaccineTypeId,
-    DateTime? dateAdministered,
+    DateTime? administeredAt,
     DateTime? nextDueDate,
     String? notes,
     DateTime? createdAt,
@@ -230,7 +230,7 @@ class UpcomingVaccine {
       id: id ?? this.id,
       birdId: birdId ?? this.birdId,
       vaccineTypeId: vaccineTypeId ?? this.vaccineTypeId,
-      dateAdministered: dateAdministered ?? this.dateAdministered,
+      administeredAt: administeredAt ?? this.administeredAt,
       nextDueDate: nextDueDate ?? this.nextDueDate,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
@@ -246,7 +246,7 @@ class UpcomingVaccine {
       id: 0,
       birdId: '',
       vaccineTypeId: '',
-      dateAdministered: DateTime.now().subtract(Duration(days: 30)),
+      administeredAt: DateTime.now().subtract(Duration(days: 30)),
       nextDueDate: DateTime.now().add(Duration(days: 150)),
       notes: 'Routine vaccination',
       createdAt: DateTime.now(),

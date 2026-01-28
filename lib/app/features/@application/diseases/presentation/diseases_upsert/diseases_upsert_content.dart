@@ -1,11 +1,10 @@
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/providers/diseases_upsert_controller_provider.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_diagnosed_at_view.dart';
-import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_next_checkup_at_view.dart';
+import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_dosage_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_notes_field_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_symptoms_field_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_treatment_field_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/diseases_upsert_disease_type_view.dart';
-import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_dosage_field_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_frequency_view.dart';
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases_upsert/widgets/views/disease_upsert_end_date_view.dart';
 import 'package:birds_mobile/app/global_widgets/app_progress_widget.dart';
@@ -80,7 +79,7 @@ class DiseaseUpsertContent extends ConsumerWidget {
                 ),
 
                 // Dosage field view
-                const DiseaseUpsertDosageFieldView(),
+                const DiseaseUpsertDosageView(),
 
                 const Gap(
                   AppDimensions.marginOrPadding10,
@@ -88,13 +87,6 @@ class DiseaseUpsertContent extends ConsumerWidget {
 
                 // Frequency selection view
                 const DiseaseUpsertFrequencyView(),
-
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Next checkup date view
-                const DiseasesUpsertNextCheckupAtView(),
 
                 const Gap(
                   AppDimensions.marginOrPadding10,

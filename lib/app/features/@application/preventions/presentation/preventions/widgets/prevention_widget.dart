@@ -56,8 +56,6 @@ class PreventionWidget extends ConsumerWidget {
 
     return AppRippleWidget(
       child: AppListTileWidget(
-        // title: name,
-        subtitle: preventionType,
         titleWidget: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -69,6 +67,7 @@ class PreventionWidget extends ConsumerWidget {
             ),
           ],
         ),
+        subtitle: preventionType,
       ),
       onLongPress: () {
         _deleteAndEdit(
@@ -113,7 +112,6 @@ class PreventionWidget extends ConsumerWidget {
     final result = await context.showAppModalBottomSheet(
       isScrollControlled: false,
       widget: GeneralOperationSheetView(
-        // withEdit: true,
         withDelete: true,
         onDelete: () async {
           context.pop();
@@ -146,28 +144,6 @@ class PreventionWidget extends ConsumerWidget {
             },
           );
         },
-        // onEdit: () async {
-        //   context.pop();
-        //
-        //   await context.preventionsToPreventionUpsert(
-        //     prevention: prevention,
-        //   );
-        //
-        //   final controller = ref.read(
-        //     preventionsControllerProvider.notifier,
-        //   );
-        //   controller.refresh(
-        //     onFailure: (
-        //       message,
-        //       dialogTypeEnum,
-        //     ) async {
-        //       await context.showAlertDialog(
-        //         message: message,
-        //         dialogTypeEnum: dialogTypeEnum,
-        //       );
-        //     },
-        //   );
-        // },
       ),
     );
   }

@@ -10,7 +10,6 @@ import 'package:birds_mobile/app/core/extensions/widget_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'providers/prevention_upsert_controller_provider.dart';
 import 'widgets/views/prevention_upsert_choose_birds_view.dart';
-import 'widgets/views/prevention_upsert_next_due_date_view.dart';
 import 'widgets/views/prevention_upsert_notes_field_view.dart';
 import 'widgets/views/prevention_upsert_prevention_type_view.dart';
 import 'widgets/views/prevention_upsert_submit_view.dart';
@@ -63,13 +62,6 @@ class PreventionUpsertContent extends ConsumerWidget {
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Frequency selection
-                const PreventionUpsertFrequencyView(),
-
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
                 // Administered date selection
                 const PreventionUpsertAdministeredAtView(),
 
@@ -77,8 +69,8 @@ class PreventionUpsertContent extends ConsumerWidget {
                   AppDimensions.marginOrPadding10,
                 ),
 
-                // Next due date selection
-                const PreventionUpsertNextDueDateView(),
+                // Frequency selection
+                const PreventionUpsertFrequencyView(),
 
                 const Gap(
                   AppDimensions.marginOrPadding10,

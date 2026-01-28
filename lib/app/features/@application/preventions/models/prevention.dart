@@ -35,19 +35,19 @@ class Prevention {
 
   factory Prevention.fromJson(Map<String, dynamic> json) {
     return Prevention(
-      id: json['id'],
-      birdId: int.tryParse(json['bird_id'] ?? '') ?? 0,
-      preventionTypeId: int.tryParse(json['prevention_type_id'] ?? '') ?? 0,
-      administeredAt: DateTime.parse(json['administered_at']),
-      nextDueDate: DateTime.parse(json['next_due_date']),
-      dosage: json['dosage'] ?? '',
+      id: json['id'] as int?,
+      birdId: int.tryParse('${json['bird_id']}') ?? 0,
+      preventionTypeId: int.tryParse('${json['prevention_type_id']}') ?? 0,
+      administeredAt: json['administered_at'] != null ? DateTime.tryParse(json['administered_at']) : null,
+      nextDueDate: json['next_due_date'] != null ? DateTime.tryParse(json['next_due_date']) : null,
+      dosage: json['dosage'] as String? ?? '',
       notes: json['notes'] as String?,
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
-      bird: Bird.fromJson(json['bird']),
-      preventionType: PreventionType.fromJson(json['prevention_type']),
+      createdAt: json['created_at'] != null ? DateTime.tryParse(json['created_at']) : null,
+      updatedAt: json['updated_at'] != null ? DateTime.tryParse(json['updated_at']) : null,
+      bird: json['bird'] != null ? Bird.fromJson(json['bird']) : null,
+      preventionType: json['prevention_type'] != null ? PreventionType.fromJson(json['prevention_type']) : null,
       frequency: json['frequency'] as String?,
-      endDate: json['end_date'] == null ? null : DateTime.parse(json['end_date']),
+      endDate: json['end_date'] != null ? DateTime.tryParse(json['end_date']) : null,
     );
   }
 

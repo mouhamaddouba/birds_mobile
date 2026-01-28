@@ -5,8 +5,8 @@ import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class DiseaseUpsertDosageFieldView extends ConsumerWidget {
-  const DiseaseUpsertDosageFieldView({
+class DiseaseUpsertDosageView extends ConsumerWidget {
+  const DiseaseUpsertDosageView({
     super.key,
   });
 

@@ -58,6 +58,7 @@
   "dueDate": "تاريخ الاستحقاق",
   "date": "تاريخ",
   "administeredAt": "تاريخ الإعطاء",
+  "startDate": "تاريخ البدء",
   "nextDueDate": "تاريخ الجرعة التالية",
   "edit": "تعديل",
   "typeOfVaccine": "نوع اللقاح",
@@ -166,5 +167,6 @@
   "selectFrequency": "اختر التكرار",
   "noUpcomingVaccines": "لا توجد لقاحات قادمة",
   "noUpcomingPreventions": "لا توجد وقايات قادمة",
-  "noActiveDiseases": "لا توجد أمراض أو علاجات نشطة"
+  "noActiveDiseases": "لا توجد أمراض أو علاجات نشطة",
+  "nextDosageDate": "تاريخ الجرعة التالية"
 }

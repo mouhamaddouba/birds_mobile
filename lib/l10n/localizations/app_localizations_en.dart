@@ -183,6 +183,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get administeredAt => 'Administered at';
 
   @override
+  String get startDate => 'Start Date';
+
+  @override
   String get nextDueDate => 'Next Due Date';
 
   @override
@@ -508,4 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noActiveDiseases => 'No active diseases or cures';
+
+  @override
+  String get nextDosageDate => 'Next Dosage Date';
 }

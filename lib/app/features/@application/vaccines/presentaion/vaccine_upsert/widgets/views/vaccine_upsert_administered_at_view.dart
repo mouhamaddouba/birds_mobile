@@ -27,10 +27,11 @@ class VaccineUpsertAdministeredAtView extends ConsumerWidget {
         .vaccine;
 
     return AppLabelValueWidget(
-      label: context.localization.administeredAt,
+      label: context.localization.startDate,
+      isRequired: true,
       valueWidget: AppDateTimePickWidget(
         isEnabled: isEditingMode,
-        dateTime: vaccine.dateAdministered,
+        dateTime: vaccine.administeredAt,
         withDate: true,
         withTime: false,
         onChange: (
@@ -47,8 +48,8 @@ class VaccineUpsertAdministeredAtView extends ConsumerWidget {
           );
           controller.updateVaccine(
             value: vaccine.copyWith(
-              dateAdministered: dateTime,
-              clearDateAdministered: dateTime == null,
+              administeredAt: dateTime,
+              clearadministeredAt: dateTime == null,
             ),
           );
         },

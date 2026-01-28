@@ -22,11 +22,10 @@ extension PreventionUpsertDataMapper on Prevention {
       id: id,
       birdIds: birdIds,
       preventionTypeId: preventionTypeId,
-      administeredAt: administeredAt?.toIso8601String() ?? '',
-      nextDueDate: nextDueDate?.toIso8601String(),
+      administeredAt: administeredAt?.toIso8601String().split('T').first ?? '', // Format as YYYY-MM-DD
       dosage: dosage,
       frequency: frequency,
-      endDate: endDate?.toIso8601String(),
+      endDate: endDate?.toIso8601String().split('T').first, // Format as YYYY-MM-DD
       notes: notes,
     );
   }

@@ -60,12 +60,16 @@ class VaccineUpsertController extends AutoDisposeNotifier<VaccineUpsertUiState> 
     required Vaccine? vaccine,
     required List<VaccineType>? vaccineTypes,
   }) {
+    // Initialize birds list if editing existing vaccine
+    final initialBirds = vaccine?.bird != null ? [vaccine!.bird!] : <Bird>[];
+    
     state = state.copyWith(
       isLoading: vaccine?.id == null && vaccine != null ? true : false,
       vaccine: vaccine,
       vaccineTypes: vaccineTypes,
       isEditingMode: vaccine == null,
       clearEditingMode: vaccine == null,
+      birds: initialBirds,
     );
   }
 

@@ -32,11 +32,21 @@ class DiseaseUpsertSubmitView extends HookConsumerWidget {
       ),
     );
 
-    final diseaseNameIsNull = disease.bird == null;
-    final nextDueDateIsNull = disease.nextCheckupAt == null;
-    final administeredAtIsNull = disease.diagnosedAt == null;
-    final notesIsNull = disease.notes == null || disease.notes?.isEmpty == true;
-    final buttonIsDisabled = diseaseNameIsNull || nextDueDateIsNull || administeredAtIsNull || notesIsNull;
+    final birdIds = ref.watch(
+      diseaseUpsertControllerProvider.select(
+        (value) => value.birdIds,
+      ),
+    );
+
+    // Validation based on API requirements
+    // Required: bird_ids, disease_type_id, diagnosed_at, symptoms, treatment
+    final birdsAreEmpty = birdIds.isEmpty;
+    final diseaseTypeIsNull = disease.diseaseTypeId == null;
+    final diagnosedAtIsNull = disease.diagnosedAt == null;
+    final symptomsIsEmpty = disease.symptoms == null || disease.symptoms!.isEmpty;
+    final treatmentIsEmpty = disease.treatment == null || disease.treatment!.isEmpty;
+
+    final buttonIsDisabled = birdsAreEmpty || diseaseTypeIsNull || diagnosedAtIsNull || symptomsIsEmpty || treatmentIsEmpty;
 
     return AppButtonWidget(
       text: context.localization.save,

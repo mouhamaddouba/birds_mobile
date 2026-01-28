@@ -7,7 +7,7 @@ class Vaccine {
   final int? id;
   final int? birdId;
   final int? vaccineTypeId;
-  final DateTime? dateAdministered;
+  final DateTime? administeredAt;
   final DateTime? nextDueDate;
   final String? notes;
   final DateTime? createdAt;
@@ -21,7 +21,7 @@ class Vaccine {
     required this.id,
     required this.birdId,
     required this.vaccineTypeId,
-    required this.dateAdministered,
+    required this.administeredAt,
     required this.nextDueDate,
     required this.notes,
     required this.createdAt,
@@ -37,7 +37,7 @@ class Vaccine {
       id: json['id'] as int?,
       birdId: int.tryParse(json['bird_id'] ?? ''),
       vaccineTypeId: int.tryParse(json['vaccine_type_id'] ?? ''),
-      dateAdministered: json['date_administered'] == null ? null : (json['date_administered'] as String).parseToDateTime,
+      administeredAt: json['date_administered'] == null ? null : (json['date_administered'] as String).parseToDateTime,
       nextDueDate: json['next_due_date'] == null ? null : (json['next_due_date'] as String).parseToDateTime,
       notes: json['notes'] as String?,
       createdAt: json['created_at'] == null ? null : (json['created_at'] as String).parseToDateTime,
@@ -54,7 +54,7 @@ class Vaccine {
       'id': id,
       'bird_id': birdId?.toString(),
       'vaccine_type_id': vaccineTypeId?.toString(),
-      'date_administered': dateAdministered?.toIso8601String(),
+      'date_administered': administeredAt?.toIso8601String(),
       'next_due_date': nextDueDate?.toIso8601String(),
       'notes': notes,
       'created_at': createdAt?.toIso8601String(),
@@ -71,8 +71,8 @@ class Vaccine {
     int? id,
     int? birdId,
     int? vaccineTypeId,
-    DateTime? dateAdministered,
-    bool clearDateAdministered = false,
+    DateTime? administeredAt,
+    bool clearadministeredAt = false,
     DateTime? nextDueDate,
     bool clearNextDueDate = false,
     String? notes,
@@ -89,7 +89,7 @@ class Vaccine {
       id: id ?? this.id,
       birdId: birdId ?? this.birdId,
       vaccineTypeId: vaccineTypeId ?? this.vaccineTypeId,
-      dateAdministered: clearDateAdministered ? null : dateAdministered ?? this.dateAdministered,
+      administeredAt: clearadministeredAt ? null : administeredAt ?? this.administeredAt,
       nextDueDate: clearNextDueDate ? null : nextDueDate ?? this.nextDueDate,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
@@ -107,7 +107,7 @@ class Vaccine {
       id: null,
       birdId: null,
       vaccineTypeId: null,
-      dateAdministered: null,
+      administeredAt: null,
       nextDueDate: null,
       notes: null,
       createdAt: null,

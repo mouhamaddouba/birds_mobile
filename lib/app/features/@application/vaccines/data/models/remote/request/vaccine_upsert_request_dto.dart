@@ -2,8 +2,7 @@ class VaccineUpsertRequestDto {
   final int? id;
   final List<int> birdIds;
   final int vaccineTypeId;
-  final String dateAdministered;
-  final String? nextDueDate;
+  final String administeredAt;
   final String? frequency;
   final String? endDate;
   final String? notes;
@@ -12,8 +11,7 @@ class VaccineUpsertRequestDto {
     this.id,
     required this.birdIds,
     required this.vaccineTypeId,
-    required this.dateAdministered,
-    this.nextDueDate,
+    required this.administeredAt,
     this.frequency,
     this.endDate,
     this.notes,
@@ -24,8 +22,7 @@ class VaccineUpsertRequestDto {
       'id': id,
       'bird_ids': birdIds,
       'vaccine_type_id': vaccineTypeId,
-      'date_administered': dateAdministered,
-      'next_due_date': nextDueDate,
+      'administered_at': administeredAt, // Fixed: API expects 'administered_at'
       'frequency': frequency,
       'end_date': endDate,
       'notes': notes,

@@ -58,6 +58,7 @@ class PreventionUpsertPreventionTypeView extends HookConsumerWidget {
 
     return AppLabelValueWidget(
       label: context.localization.preventionType,
+      isRequired: true,
       valueWidget: AppDropDownWidget<PreventionType>(
         isEnabled: isEditingMode,
         value: itemState.value,

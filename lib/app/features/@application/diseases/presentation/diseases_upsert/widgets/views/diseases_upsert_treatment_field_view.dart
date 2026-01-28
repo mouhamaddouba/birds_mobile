@@ -38,6 +38,7 @@ class DiseaseUpsertTreatmentFieldView extends HookConsumerWidget {
 
     return AppLabelValueWidget(
       label: context.localization.treatment,
+      isRequired: true,
       valueWidget: AppTextFieldWidget(
         isEnabled: isEditingMode,
         textAlign: TextAlign.start,

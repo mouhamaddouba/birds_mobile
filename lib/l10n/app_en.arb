@@ -58,6 +58,7 @@
   "dueDate": "Due Date",
   "date": "Date",
   "administeredAt": "Administered at",
+  "startDate": "Start Date",
   "nextDueDate": "Next Due Date",
   "edit": "Edit",
   "typeOfVaccine": "Type of vaccine",
@@ -166,5 +167,6 @@
   "selectFrequency": "Select Frequency",
   "noUpcomingVaccines": "No upcoming vaccines",
   "noUpcomingPreventions": "No upcoming preventions",
-  "noActiveDiseases": "No active diseases or cures"
+  "noActiveDiseases": "No active diseases or cures",
+  "nextDosageDate": "Next Dosage Date"
 }

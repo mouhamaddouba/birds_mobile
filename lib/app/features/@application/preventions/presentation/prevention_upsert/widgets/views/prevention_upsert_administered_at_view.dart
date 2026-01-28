@@ -27,7 +27,8 @@ class PreventionUpsertAdministeredAtView extends ConsumerWidget {
         .prevention;
 
     return AppLabelValueWidget(
-      label: context.localization.administeredAt,
+      label: context.localization.startDate,
+      isRequired: true,
       valueWidget: AppDateTimePickWidget(
         isEnabled: isEditingMode,
         dateTime: prevention.administeredAt,

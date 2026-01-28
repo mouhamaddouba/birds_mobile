@@ -6,8 +6,8 @@ extension DiseaseGroupedResponseListMapper on List<DiseaseGroupedResponseDto> {
   List<Disease> toDomain() {
     final List<Disease> flatList = [];
     for (var typeGroup in this) {
-      for (var adminGroup in typeGroup.administeredGroups) {
-        for (var nextDueGroup in adminGroup.nextDueGroups) {
+      for (var adminGroup in typeGroup.diagnosedGroups) {
+        for (var nextDueGroup in adminGroup.nextDosageGroups) {
           flatList.addAll(nextDueGroup.records);
         }
       }
@@ -22,13 +22,12 @@ extension DiseaseUpsertDataMapper on Disease {
       id: id,
       birdIds: birdIds,
       diseaseTypeId: diseaseTypeId ?? 0,
-      diagnosedAt: diagnosedAt?.toIso8601String() ?? '',
+      diagnosedAt: diagnosedAt?.toIso8601String().split('T').first ?? '', // Format as YYYY-MM-DD
       symptoms: symptoms ?? '',
       treatment: treatment ?? '',
       dosage: dosage,
       frequency: frequency,
-      nextCheckupAt: nextCheckupAt?.toIso8601String(),
-      endDate: endDate?.toIso8601String(),
+      endDate: endDate?.toIso8601String().split('T').first, // Format as YYYY-MM-DD
       notes: notes,
     );
   }

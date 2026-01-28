@@ -9,11 +9,12 @@ import 'package:birds_mobile/app/features/generic/general_operations_sheet/gener
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_list_tile_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+
 import '../../../../../../../l10n/app_localization.dart';
 import '../../../../../../../l10n/providers/app_localization_provider.dart';
 import '../../../../../../core/storage/app_storage.dart';
 import '../../../../../../core/storage/app_storage_provider.dart';
-import '../../../../../../global_widgets/app_text_widget.dart';
 import '../../../../health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
 import '../../../models/disease.dart';
 import '../providers/diseases_controller_provider.dart';
@@ -111,7 +112,6 @@ class DiseaseWidget extends ConsumerWidget {
     final result = await context.showAppModalBottomSheet(
       isScrollControlled: false,
       widget: GeneralOperationSheetView(
-        // withEdit: true,
         withDelete: true,
         onDelete: () async {
           context.pop();
@@ -144,28 +144,6 @@ class DiseaseWidget extends ConsumerWidget {
             },
           );
         },
-        // onEdit: () async {
-        //   context.pop();
-        //
-        //   await context.diseaseToDiseaseUpsert(
-        //     disease: disease,
-        //   );
-        //
-        //   final controller = ref.read(
-        //     diseasesControllerProvider.notifier,
-        //   );
-        //   controller.refresh(
-        //     onFailure: (
-        //       message,
-        //       dialogTypeEnum,
-        //     ) async {
-        //       await context.showAlertDialog(
-        //         message: message,
-        //         dialogTypeEnum: dialogTypeEnum,
-        //       );
-        //     },
-        //   );
-        // },
       ),
     );
   }

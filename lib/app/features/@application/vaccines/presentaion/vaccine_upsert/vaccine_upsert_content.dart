@@ -1,7 +1,6 @@
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/providers/vaccine_upsert_controller_provider.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_administered_at_view.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_choose_birds_view.dart';
-import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_next_due_date_view.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_notes_field_view.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_vaccine_type_view.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccine_upsert/widgets/views/vaccine_upsert_frequency_view.dart';
@@ -57,13 +56,6 @@ class VaccineUpsertContent extends ConsumerWidget {
 
                 // Administered date view
                 const VaccineUpsertAdministeredAtView(),
-
-                const Gap(
-                  AppDimensions.marginOrPadding10,
-                ),
-
-                // Next due date view
-                const VaccineUpsertNextDueDateView(),
 
                 const Gap(
                   AppDimensions.marginOrPadding10,

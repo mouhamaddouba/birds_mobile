@@ -1,7 +1,7 @@
 import 'package:birds_mobile/app/features/@application/diseases/presentation/diseases/widgets/views/diseases_filter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'widgets/views/diseases_list_view.dart';
+import 'widgets/views/diseases_grouped_list_view.dart';
 
 class DiseasesContent extends ConsumerWidget {
   const DiseasesContent({
@@ -18,7 +18,9 @@ class DiseasesContent extends ConsumerWidget {
         DiseasesFilterView(),
 
         //
-        const DiseasesListView(),
+        Expanded(
+          child: const DiseasesGroupedListView(),
+        ),
       ],
     );
   }

@@ -8,22 +8,13 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../../../../core/values/app_dimensions.dart';
 import '../../../../../../../global_widgets/app_drop_down_widget.dart';
 import '../../../../../../../global_widgets/app_text_widget.dart';
+import '../../../../../birds/core/enum/frequency_enum.dart';
+import '../../../../../birds/birds/providers/frequency_translation_provider.dart';
 
 class PreventionUpsertFrequencyView extends HookConsumerWidget {
   const PreventionUpsertFrequencyView({
     super.key,
   });
-
-  static const List<String> frequencyOptions = [
-    'daily',
-    'bidaily',
-    'weekly',
-    'biweekly',
-    'monthly',
-    'bimonthly',
-    'half_year',
-    'yearly',
-  ];
 
   @override
   Widget build(
@@ -42,41 +33,48 @@ class PreventionUpsertFrequencyView extends HookConsumerWidget {
       ),
     );
 
-    // If current frequency is not in list (e.g. empty or null), treat as null selection
-    final currentFrequency = prevention.frequency;
-    final selectedFrequency = frequencyOptions.contains(currentFrequency) ? currentFrequency : null;
+    final itemState = useState<FrequencyEnum?>(
+      FrequencyEnum.fromKey(
+        prevention.frequency ?? '',
+      ),
+    );
 
-    final itemState = useState<String?>(selectedFrequency);
-
-    // Sync state if external change happens
     useEffect(
       () {
-        if (frequencyOptions.contains(currentFrequency)) {
-          itemState.value = currentFrequency;
-        }
+        itemState.value = FrequencyEnum.fromKey(prevention.frequency ?? '');
         return null;
       },
-      [currentFrequency],
+      [
+        prevention.frequency,
+      ],
     );
 
     return AppLabelValueWidget(
       label: context.localization.frequency,
-      valueWidget: AppDropDownWidget<String>(
-        isEnabled: isEditingMode,
+      valueWidget: AppDropDownWidget<FrequencyEnum>(
         value: itemState.value,
-        items: frequencyOptions,
+        items: FrequencyEnum.types,
+        isEnabled: isEditingMode,
         builder: (
           BuildContext context,
           int index,
         ) {
           return AppTextWidget(
-            frequencyOptions[index],
+            ref.watch(
+              frequencyTranslationProvider(
+                FrequencyEnum.types[index].key,
+              ),
+            ),
             withBackground: true,
             backgroundVerticalPadding: AppDimensions.marginOrPadding10,
           );
         },
         selectedItem: AppTextWidget(
-          itemState.value ?? context.localization.select,
+          ref.watch(
+            frequencyTranslationProvider(
+              itemState.value?.key ?? '',
+            ),
+          ),
           textColor: isEditingMode ? context.theme.textTheme.bodyLarge!.color : context.disabledColor,
           withBackground: true,
           suffix: AppIconWidget(
@@ -85,14 +83,14 @@ class PreventionUpsertFrequencyView extends HookConsumerWidget {
           ),
         ),
         onChanged: (
-          String? value,
+          FrequencyEnum? value,
         ) {
           itemState.value = value;
           final controller = ref.read(
             preventionUpsertControllerProvider.notifier,
           );
           controller.updateFrequency(
-            value: value,
+            value: value?.key,
           );
         },
       ),

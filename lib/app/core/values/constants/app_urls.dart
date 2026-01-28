@@ -107,6 +107,7 @@ abstract class AppUrls {
   /// endregion Articles
 
   /// Get Health Dashboard
+  
   static String healthDashboardGetAll({
     int? birdId,
   }) =>

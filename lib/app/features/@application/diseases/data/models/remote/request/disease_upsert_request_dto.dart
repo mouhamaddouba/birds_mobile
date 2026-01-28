@@ -7,7 +7,6 @@ class DiseaseUpsertRequestDto {
   final String treatment;
   final String? dosage;
   final String? frequency;
-  final String? nextCheckupAt;
   final String? endDate;
   final String? notes;
 
@@ -20,7 +19,6 @@ class DiseaseUpsertRequestDto {
     required this.treatment,
     this.dosage,
     this.frequency,
-    this.nextCheckupAt,
     this.endDate,
     this.notes,
   });
@@ -35,7 +33,6 @@ class DiseaseUpsertRequestDto {
       'treatment': treatment,
       'dosage': dosage,
       'frequency': frequency,
-      'next_checkup_at': nextCheckupAt,
       'end_date': endDate,
       'notes': notes,
     };

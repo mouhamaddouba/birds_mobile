@@ -106,7 +106,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
         dynamic data,
       ) async {
         final networkResponse = NetworkResponse.fromJson<Bird>(
-          data['bird'],
+          data,
           Bird.fromJson,
         );
 

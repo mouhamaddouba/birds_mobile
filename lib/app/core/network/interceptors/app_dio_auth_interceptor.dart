@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:birds_mobile/app/features/@application/auth/application/auth_service.dart';
 import 'package:birds_mobile/app/features/@application/auth/providers/auth_service_provider.dart';
 import 'package:dio/dio.dart';
-import 'package:birds_mobile/app/core/error/exceptions.dart';
 import 'package:birds_mobile/app/core/extensions/object_extensions.dart';
 import 'package:birds_mobile/app/core/log/app_log_utils.dart';
 import 'package:birds_mobile/app/core/network/enums/app_status_code_enums.dart';

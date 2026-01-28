@@ -12,7 +12,7 @@ extension VaccineGroupedResponseListMapper on List<VaccineGroupedResponseDto> {
         }
       }
     }
-    // Sort by dateAdministered descending by default if needed, or keep API order?
+    // Sort by administeredAt descending by default if needed, or keep API order?
     // API order is likely grouped, so flattening might lose grouping benefit if not careful.
     // For now we just flatten as requested for UI compatibility.
     return flatList;
@@ -25,10 +25,9 @@ extension VaccineUpsertDataMapper on Vaccine {
       id: id,
       birdIds: birdIds,
       vaccineTypeId: vaccineTypeId ?? 0,
-      dateAdministered: dateAdministered?.toIso8601String() ?? '',
-      nextDueDate: nextDueDate?.toIso8601String(),
+      administeredAt: administeredAt?.toIso8601String().split('T').first ?? '', // Format as YYYY-MM-DD
       frequency: frequency,
-      endDate: endDate?.toIso8601String(),
+      endDate: endDate?.toIso8601String().split('T').first, // Format as YYYY-MM-DD
       notes: notes,
     );
   }

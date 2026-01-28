@@ -125,11 +125,13 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
           return;
         }
 
-        // Map grouped list to flat domain list
-        final flatList = networkResponse.dataList.toDomain();
+        // Store both grouped data and flat domain list
+        final groupedData = networkResponse.dataList;
+        final flatList = groupedData.toDomain();
 
         state = state.copyWith(
           isLoading: false,
+          groupedData: groupedData,
           viewModels: flatList
               .map(
                 (element) => PreventionViewModel(
@@ -254,6 +256,36 @@ class PreventionsController extends AutoDisposeNotifier<PreventionsUiState> {
     getAll(
       onFailure: onFailure,
     );
+  }
+
+  void toggleTypeExpansion(String typeId) {
+    final expanded = Set<String>.from(state.expandedTypeIds);
+    if (expanded.contains(typeId)) {
+      expanded.remove(typeId);
+    } else {
+      expanded.add(typeId);
+    }
+    state = state.copyWith(expandedTypeIds: expanded);
+  }
+
+  void toggleAdminDateExpansion(String key) {
+    final expanded = Set<String>.from(state.expandedAdminDates);
+    if (expanded.contains(key)) {
+      expanded.remove(key);
+    } else {
+      expanded.add(key);
+    }
+    state = state.copyWith(expandedAdminDates: expanded);
+  }
+
+  void toggleNextDueDateExpansion(String key) {
+    final expanded = Set<String>.from(state.expandedNextDueDates);
+    if (expanded.contains(key)) {
+      expanded.remove(key);
+    } else {
+      expanded.add(key);
+    }
+    state = state.copyWith(expandedNextDueDates: expanded);
   }
 
   ///endregion Events

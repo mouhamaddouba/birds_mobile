@@ -30,6 +30,7 @@ class DiseasesUpsertDiagnosedAtView extends ConsumerWidget {
 
     return AppLabelValueWidget(
       label: context.localization.diagnosedAt,
+      isRequired: true,
       valueWidget: AppDateTimePickWidget(
         isEnabled: isEditingMode,
         dateTime: disease.diagnosedAt,
