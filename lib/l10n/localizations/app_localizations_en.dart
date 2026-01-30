@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get color => 'Color';
 
   @override
+  String get colorModifier => 'Color Modifier';
+
+  @override
   String get status => 'Status';
 
   @override
@@ -414,9 +417,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eggDates => 'Egg Dates';
 
   @override
-  String get colorModifier => 'Color Modifier';
-
-  @override
   String get frequency => 'Frequency';
 
   @override
@@ -514,4 +514,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextDosageDate => 'Next Dosage Date';
+
+  @override
+  String get birdImagesUploadHelper => 'Upload 1 to 10 images, the first image will be the primary one.';
+
+  @override
+  String get setAsPrimary => 'Set as Primary';
 }

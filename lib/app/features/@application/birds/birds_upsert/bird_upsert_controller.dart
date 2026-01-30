@@ -187,6 +187,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
             (e) => e.id,
           )
           .toList(),
+      'deleted_images[]': state.deletedImagesIds,
       'images[]': state.imagesToUpload.map(
         (element) {
           return MultipartFile.fromFileSync(
@@ -283,26 +284,51 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
     required File value,
   }) {
     state = state.copyWith(
-        // imagesToUpload: [
-        //   ...state.imagesToUpload
-        //     ..add(
-        //       value,
-        //     ),
-        // ],
-        );
+      imagesToUpload: [
+        ...state.imagesToUpload
+          ..add(
+            value,
+          ),
+      ],
+    );
   }
 
-  void deleteImage({
+  void deleteNewImage({
     required int index,
   }) {
     state = state.copyWith(
-        // imagesToUpload: [
-        //   ...state.imagesToUpload
-        //     ..removeAt(
-        //       index,
-        //     ),
-        // ],
-        );
+      imagesToUpload: [
+        ...state.imagesToUpload
+          ..removeAt(
+            index,
+          ),
+      ],
+    );
+  }
+
+  void deleteExistingImage({
+    required int id,
+  }) {
+    state = state.copyWith(
+      deletedImagesIds: [
+        ...state.deletedImagesIds,
+        id,
+      ],
+      bird: state.bird.copyWith(
+        images: state.bird.images
+            .where(
+              (element) => element.id != id,
+            )
+            .toList(),
+      ),
+    );
+  }
+
+  // Deprecated: usage should be replaced by deleteNewImage
+  void deleteImage({
+    required int index,
+  }) {
+    deleteNewImage(index: index);
   }
 
   void updateBird({
@@ -310,6 +336,27 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
   }) {
     state = state.copyWith(
       bird: value,
+    );
+  }
+
+  void setPrimaryImage({
+    required Image image,
+  }) {
+    // 1. Update the primary image field
+    // 2. Update the images list to reflect the change in is_primary flag
+    final updatedImages = state.bird.images.map(
+      (element) {
+        return element.copyWith(
+          isPrimary: element.id == image.id,
+        );
+      },
+    ).toList();
+
+    state = state.copyWith(
+      bird: state.bird.copyWith(
+        primaryImage: image,
+        images: updatedImages,
+      ),
     );
   }
 

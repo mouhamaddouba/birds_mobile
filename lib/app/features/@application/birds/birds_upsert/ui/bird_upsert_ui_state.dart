@@ -10,6 +10,7 @@ class BirdUpsertUiState {
   final Marking? marking;
   final Bird bird;
   final List<File> imagesToUpload;
+  final List<int> deletedImagesIds;
   final bool isEditingMode;
   final bool isFoster;
 
@@ -20,6 +21,7 @@ class BirdUpsertUiState {
     required this.marking,
     required this.bird,
     required this.imagesToUpload,
+    required this.deletedImagesIds,
     required this.isEditingMode,
     required this.isFoster,
   });
@@ -32,6 +34,7 @@ class BirdUpsertUiState {
           marking: null,
           bird: Bird.defaultObj(),
           imagesToUpload: [],
+          deletedImagesIds: [],
           isEditingMode: false,
           isFoster: false,
         );
@@ -43,6 +46,7 @@ class BirdUpsertUiState {
     Marking? marking,
     Bird? bird,
     List<File>? imagesToUpload,
+    List<int>? deletedImagesIds,
     bool? isEditingMode,
     bool? isFoster,
   }) =>
@@ -53,6 +57,7 @@ class BirdUpsertUiState {
         marking: marking ?? this.marking,
         bird: bird ?? this.bird,
         imagesToUpload: imagesToUpload ?? this.imagesToUpload,
+        deletedImagesIds: deletedImagesIds ?? this.deletedImagesIds,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         isFoster: isFoster ?? this.isFoster,
       );

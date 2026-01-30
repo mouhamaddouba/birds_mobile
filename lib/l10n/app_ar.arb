@@ -4,6 +4,7 @@
   "ringNumber": "رقم الخاتم",
   "sex": "الجنس",
   "color": "اللون",
+  "colorModifier": "معرف اللون",
   "status": "الحالة",
   "sire": "الأب",
   "dam": "الأم",
@@ -135,7 +136,6 @@
   "patterns": "الأنماط",
   "choosePattern": "اختر النمط",
   "eggDates": "مواعيد البيض",
-  "colorModifier": "معدل اللون",
   "frequency": "التكرار",
   "endDate": "تاريخ الانتهاء",
   "select": "اختر",
@@ -168,5 +168,7 @@
   "noUpcomingVaccines": "لا توجد لقاحات قادمة",
   "noUpcomingPreventions": "لا توجد وقايات قادمة",
   "noActiveDiseases": "لا توجد أمراض أو علاجات نشطة",
-  "nextDosageDate": "تاريخ الجرعة التالية"
+  "nextDosageDate": "تاريخ الجرعة التالية",
+  "birdImagesUploadHelper": "قم برفع من 1 إلى 10 صور، والصورة الأولى ستكون الأساسية",
+  "setAsPrimary": "تعيين كصورة أساسية"
 }

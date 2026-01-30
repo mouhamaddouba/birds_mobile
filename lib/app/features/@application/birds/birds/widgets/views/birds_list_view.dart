@@ -48,6 +48,18 @@ class BirdsListView extends ConsumerWidget {
       );
     }
 
+    final isLoadingMore = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.isLoadingMore,
+      ),
+    );
+
+    final hasMore = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.hasMore,
+      ),
+    );
+
     // List birds using SliverList
     return SliverPadding(
       padding: const EdgeInsetsDirectional.only(
@@ -61,6 +73,39 @@ class BirdsListView extends ConsumerWidget {
             BuildContext context,
             int index,
           ) {
+            if (index == viewModels.length) {
+              if (isLoadingMore) {
+                return Padding(
+                  padding: const EdgeInsets.all(
+                    AppDimensions.marginOrPadding16,
+                  ),
+                  child: Center(
+                    child: AppProgressWidget(),
+                  ),
+                );
+              } else {
+                return SizedBox.shrink();
+              }
+            }
+
+            if (index >= viewModels.length - 1 && !isLoadingMore && hasMore && !isLoading) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) {
+                  final controller = ref.read(
+                    birdsControllerProvider.notifier,
+                  );
+                  controller.loadNextPage(
+                    onFailure: (
+                      message,
+                      dialogTypeEnum,
+                    ) async {
+                      // Fail silently or show toast/dialog if crucial
+                    },
+                  );
+                },
+              );
+            }
+
             return Padding(
               padding: EdgeInsets.only(
                 bottom: index < viewModels.length - 1 ? AppDimensions.marginOrPadding16 : 0,
@@ -70,7 +115,7 @@ class BirdsListView extends ConsumerWidget {
               ),
             );
           },
-          childCount: viewModels.length,
+          childCount: viewModels.length + (hasMore || isLoadingMore ? 1 : 0),
         ),
       ),
     );

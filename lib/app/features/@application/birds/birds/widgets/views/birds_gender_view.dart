@@ -30,6 +30,12 @@ class BirdsGenderView extends HookConsumerWidget {
       ),
     );
 
+    final isLoading = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+
     final genderState = useState<GenderEnum?>(
       sex.isEmpty ? null : GenderEnum.fromKey(sex),
     );
@@ -45,6 +51,7 @@ class BirdsGenderView extends HookConsumerWidget {
     );
 
     final valueWidget = AppDropDownWidget<GenderEnum>(
+      isEnabled: !isLoading,
       value: genderState.value,
       items: GenderEnum.types,
       builder: (

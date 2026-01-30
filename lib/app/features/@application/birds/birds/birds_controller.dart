@@ -82,10 +82,20 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
+    bool isLoadMore = false,
   }) async {
-    state = state.copyWith(
-      isLoading: true,
-    );
+    if (isLoadMore) {
+      if (state.isLoadingMore || !state.hasMore) {
+        return;
+      }
+      state = state.copyWith(
+        isLoadingMore: true,
+      );
+    } else {
+      state = state.copyWith(
+        isLoading: true,
+      );
+    }
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -120,6 +130,7 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
         if (!networkResponse.isSuccess) {
           state = state.copyWith(
             isLoading: false,
+            isLoadingMore: false,
           );
 
           onFailure(
@@ -130,15 +141,26 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
           return;
         }
 
+        final newViewModels = networkResponse.dataList
+            .map(
+              (element) => BirdViewModel(
+                bird: element,
+              ),
+            )
+            .toList();
+
+        final hasMore = (networkResponse.paging?.pageNumber ?? 0) < (networkResponse.paging?.totalPages ?? 0);
+
         state = state.copyWith(
           isLoading: false,
-          viewModels: networkResponse.dataList
-              .map(
-                (element) => BirdViewModel(
-                  bird: element,
-                ),
-              )
-              .toList(),
+          isLoadingMore: false,
+          viewModels: isLoadMore
+              ? [
+                  ...state.viewModels,
+                  ...newViewModels,
+                ]
+              : newViewModels,
+          hasMore: hasMore,
         );
 
         _updateBirdOfTheDay();
@@ -159,6 +181,22 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     );
   }
 
+  void loadNextPage({
+    required Future<void> Function(
+      String message,
+      DialogTypeEnum dialogTypeEnum,
+    ) onFailure,
+  }) {
+    state = state.copyWith(
+      page: state.page + 1,
+    );
+
+    getAllBirds(
+      onFailure: onFailure,
+      isLoadMore: true,
+    );
+  }
+
   void refresh({
     required Future<void> Function(
       String message,
@@ -168,9 +206,13 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
     state = state.copyWith(
       isLoading: true,
       viewModels: [],
+      page: 1,
+      hasMore: false,
     );
 
-    getAllBirds(onFailure: onFailure);
+    getAllBirds(
+      onFailure: onFailure,
+    );
   }
 
   Future<void> delete({

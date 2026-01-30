@@ -13,6 +13,8 @@ class BirdsUiState {
   final int? markingId;
   final List<BirdViewModel> viewModels;
   final BirdViewModel? birdOfTheDay;
+  final bool isLoadingMore;
+  final bool hasMore;
 
   BirdsUiState({
     required this.isLoading,
@@ -27,6 +29,8 @@ class BirdsUiState {
     required this.markingId,
     required this.viewModels,
     this.birdOfTheDay,
+    required this.isLoadingMore,
+    required this.hasMore,
   });
 
   BirdsUiState.defaultObj()
@@ -43,6 +47,8 @@ class BirdsUiState {
           markingId: null,
           viewModels: [],
           birdOfTheDay: null,
+          isLoadingMore: false,
+          hasMore: false,
         );
 
   BirdsUiState copyWith({
@@ -52,16 +58,18 @@ class BirdsUiState {
     String? sex,
     String? status,
     int? colorId,
+    bool clearColorId = false,
     int? year,
+    bool clearYear = false,
     bool? isFoster,
     bool? showBirds,
     int? markingId,
+    bool clearMarkingId = false,
     List<BirdViewModel>? viewModels,
     BirdViewModel? birdOfTheDay,
-    bool clearColorId = false,
-    bool clearYear = false,
-    bool clearMarkingId = false,
     bool clearBirdOfTheDay = false,
+    bool? isLoadingMore,
+    bool? hasMore,
   }) =>
       BirdsUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -76,5 +84,7 @@ class BirdsUiState {
         markingId: clearMarkingId ? null : (markingId ?? this.markingId),
         viewModels: viewModels ?? this.viewModels,
         birdOfTheDay: clearBirdOfTheDay ? null : (birdOfTheDay ?? this.birdOfTheDay),
+        isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+        hasMore: hasMore ?? this.hasMore,
       );
 }

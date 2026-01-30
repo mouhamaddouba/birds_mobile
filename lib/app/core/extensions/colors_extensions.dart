@@ -15,7 +15,7 @@ extension ColorsExtension on Color {
   Color applyOpacity({
     double value = AppConstants.opacity_02,
   }) =>
-      withOpacity(
-        value,
+      withValues(
+        alpha: value,
       );
 }

@@ -59,18 +59,6 @@ class BirdsContent extends ConsumerWidget {
               ),
             ),
 
-          // Stats Cards
-          SliverPadding(
-            padding: const EdgeInsetsDirectional.only(
-              top: AppDimensions.marginOrPadding10,
-              start: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: BirdsStatsCardsWidget(),
-            ),
-          ),
-
           // Toggle Widget
           SliverPadding(
             padding: const EdgeInsetsDirectional.only(
@@ -104,6 +92,18 @@ class BirdsContent extends ConsumerWidget {
           SliverToBoxAdapter(
             child: Gap(
               AppDimensions.marginOrPadding16,
+            ),
+          ),
+
+          // Stats Cards
+          SliverPadding(
+            padding: const EdgeInsetsDirectional.only(
+              top: AppDimensions.marginOrPadding10,
+              start: AppDimensions.marginOrPadding16,
+              end: AppDimensions.marginOrPadding16,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: BirdsStatsCardsWidget(),
             ),
           ),
 

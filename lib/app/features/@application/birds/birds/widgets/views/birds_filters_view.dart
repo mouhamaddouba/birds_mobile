@@ -71,6 +71,12 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
       birdsControllerProvider,
     );
 
+    final isLoading = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.isLoading,
+      ),
+    );
+
     return AppContainerWidget(
       padding: EdgeInsets.zero,
       color: context.theme.scaffoldBackgroundColor,
@@ -116,6 +122,7 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+
                   AnimatedRotation(
                     turns: _isExpanded ? 0.5 : 0,
                     duration: const Duration(
@@ -187,6 +194,7 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
                       children: [
                         Expanded(
                           child: AppYearWidget(
+                            isEnabled: !isLoading,
                             value: state.year,
                             yearsCount: 10,
                             onChanged: (int? year) {
@@ -215,9 +223,11 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
                               Icons.clear,
                               size: AppDimensions.iconSize20,
                             ),
-                            onPressed: () {
-                              ref.read(birdsControllerProvider.notifier).clearYear();
-                            },
+                            onPressed: isLoading
+                                ? null
+                                : () {
+                                    ref.read(birdsControllerProvider.notifier).clearYear();
+                                  },
                           ),
                       ],
                     ),
@@ -245,9 +255,11 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
                               Icons.clear,
                               size: AppDimensions.iconSize20,
                             ),
-                            onPressed: () {
-                              ref.read(birdsControllerProvider.notifier).clearSex();
-                            },
+                            onPressed: isLoading
+                                ? null
+                                : () {
+                                    ref.read(birdsControllerProvider.notifier).clearSex();
+                                  },
                           ),
                       ],
                     ),
@@ -268,17 +280,21 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
                             showLabel: false,
                           ),
                         ),
-                        if (state.colorId != null)
-                          IconButton(
-                            padding: EdgeInsets.zero,
-                            icon: const Icon(
-                              Icons.clear,
-                              size: AppDimensions.iconSize20,
-                            ),
-                            onPressed: () {
-                              ref.read(birdsControllerProvider.notifier).clearColor();
-                            },
-                          ),
+                        // if (state.colorId != null)
+                        //   IconButton(
+                        //     padding: EdgeInsets.zero,
+                        //     icon: const Icon(
+                        //       Icons.clear,
+                        //       size: AppDimensions.iconSize20,
+                        //     ),
+                        //     onPressed: () {
+                        //       ref
+                        //           .read(
+                        //             birdsControllerProvider.notifier,
+                        //           )
+                        //           .clearColor();
+                        //     },
+                        //   ),
                       ],
                     ),
                   ),
@@ -290,6 +306,7 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
 
                   // Apply Filters Button
                   AppButtonWidget(
+                    disabled: isLoading,
                     text: context.localization.filter,
                     onPressed: () {
                       final controller = ref.read(
@@ -316,7 +333,11 @@ class _BirdsFilterSectionWidgetState extends ConsumerState<BirdsFiltersView> wit
 
                   // Clear Filters Button
                   AppButtonWidget(
+                    disabled: isLoading,
                     text: context.localization.clearFilters,
+                    isBordered: true,
+                    textColor: context.theme.colorScheme.primary,
+                    borderColor: context.theme.colorScheme.primary,
                     onPressed: () {
                       final controller = ref.read(
                         birdsControllerProvider.notifier,

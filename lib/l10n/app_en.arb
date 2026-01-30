@@ -4,6 +4,7 @@
   "ringNumber": "Ring Number",
   "sex": "Sex",
   "color": "Color",
+  "colorModifier": "Color Modifier",
   "status": "Status",
   "sire": "Sire",
   "dam": "Dam",
@@ -135,7 +136,6 @@
   "patterns": "Patterns",
   "choosePattern": "Choose pattern",
   "eggDates": "Egg Dates",
-  "colorModifier": "Color Modifier",
   "frequency": "Frequency",
   "endDate": "End Date",
   "select": "Select",
@@ -168,5 +168,7 @@
   "noUpcomingVaccines": "No upcoming vaccines",
   "noUpcomingPreventions": "No upcoming preventions",
   "noActiveDiseases": "No active diseases or cures",
-  "nextDosageDate": "Next Dosage Date"
+  "nextDosageDate": "Next Dosage Date",
+  "birdImagesUploadHelper": "Upload 1 to 10 images, the first image will be the primary one.",
+  "setAsPrimary": "Set as Primary"
 }

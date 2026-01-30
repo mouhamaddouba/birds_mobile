@@ -21,6 +21,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get color => 'اللون';
 
   @override
+  String get colorModifier => 'معرف اللون';
+
+  @override
   String get status => 'الحالة';
 
   @override
@@ -414,9 +417,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eggDates => 'مواعيد البيض';
 
   @override
-  String get colorModifier => 'معدل اللون';
-
-  @override
   String get frequency => 'التكرار';
 
   @override
@@ -514,4 +514,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextDosageDate => 'تاريخ الجرعة التالية';
+
+  @override
+  String get birdImagesUploadHelper => 'قم برفع من 1 إلى 10 صور، والصورة الأولى ستكون الأساسية';
+
+  @override
+  String get setAsPrimary => 'تعيين كصورة أساسية';
 }

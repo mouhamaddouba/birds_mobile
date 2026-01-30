@@ -47,6 +47,8 @@ class BirdUpsertAppBarView extends ConsumerWidget {
             ],
           ),
         ),
+
+        // Edit
         AppIconWidget(
           iconData: isEditingMode ? Icons.edit_off_rounded : Icons.edit,
           color: context.theme.colorScheme.primary,

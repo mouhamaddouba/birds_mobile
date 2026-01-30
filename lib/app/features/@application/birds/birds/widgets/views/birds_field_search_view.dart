@@ -1,12 +1,8 @@
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
-import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
-import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/hooks/birds_search_hook.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
-import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
-import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -25,6 +21,12 @@ class BirdsFieldSearchView extends HookConsumerWidget {
     final searchText = ref.watch(
       birdsControllerProvider.select(
         (value) => value.search,
+      ),
+    );
+
+    final isLoading = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.isLoading,
       ),
     );
 
@@ -47,6 +49,7 @@ class BirdsFieldSearchView extends HookConsumerWidget {
     );
 
     return AppTextFieldWidget(
+      isEnabled: !isLoading,
       height: AppDimensions.height40,
       hintText: context.localization.search,
       textController: searchTextEditingController,
@@ -70,7 +73,7 @@ class BirdsFieldSearchView extends HookConsumerWidget {
         );
       },
       prefixIconData: Icons.search,
-      suffixIconData: searchText == null || searchText.isEmpty == true ? null : Icons.clear,
+      suffixIconData: searchText.isEmpty ? null : Icons.clear,
       onSuffixIconTap: () {
         ref
             .read(

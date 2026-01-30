@@ -70,8 +70,7 @@ class BirdWidget extends HookConsumerWidget {
         final controller = ref.read(
           birdsControllerProvider.notifier,
         );
-
-        controller.getAllBirds(
+        controller.refresh(
           onFailure: (
             message,
             dialogTypeEnum,

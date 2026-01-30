@@ -10,6 +10,7 @@ class AppYearWidget extends StatelessWidget {
   final ValueChanged<int?> onChanged;
   final int yearsCount;
   final String? label;
+  final bool isEnabled;
 
   const AppYearWidget({
     super.key,
@@ -17,6 +18,7 @@ class AppYearWidget extends StatelessWidget {
     this.value,
     this.yearsCount = 20,
     this.label,
+    this.isEnabled = true,
   });
 
   @override
@@ -24,6 +26,7 @@ class AppYearWidget extends StatelessWidget {
     final years = _getYears();
 
     return AppDropDownWidget<int>(
+      isEnabled: isEnabled,
       items: years,
       value: value,
       builder: (context, index) {

@@ -44,7 +44,7 @@ class BirdUpsertColorModifierView extends HookConsumerWidget {
 
     // Color modifier selection section
     return AppLabelValueWidget(
-      label: context.localization.color,
+      label: context.localization.colorModifier,
       isRequired: false,
       valueWidget: ChooseColorsWidget(
         isSingleSelectionMode: true,

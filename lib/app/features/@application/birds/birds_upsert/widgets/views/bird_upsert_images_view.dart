@@ -118,49 +118,64 @@ class BirdUpsertImagesView extends HookConsumerWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            itemCount: bird.images.length + imagesToUpload.length + 1,
+            itemCount: bird.images.length + imagesToUpload.length + (isEditingMode ? 1 : 0),
             itemBuilder: (
               BuildContext context,
               int index,
             ) {
-              if (index == 0) {
+              if (index == 0 && isEditingMode) {
                 return BirdImageWidget(
                   image: AppAssets.galleryAdd,
-                  onTap: () async {
-                    final picker = ImagePicker();
-                    final file = await picker.pickImage(
-                      source: ImageSource.gallery,
-                    );
+                  onTap: !isEditingMode
+                      ? null
+                      : () async {
+                          final picker = ImagePicker();
+                          final file = await picker.pickImage(
+                            source: ImageSource.gallery,
+                          );
 
-                    if (file != null) {
-                      final controller = ref.read(
-                        birdUpsertControllerProvider.notifier,
-                      );
-                      controller.updateImages(
-                        value: File(
-                          file.path,
-                        ),
-                      );
-                    }
-                  },
+                          if (file != null) {
+                            final controller = ref.read(
+                              birdUpsertControllerProvider.notifier,
+                            );
+                            controller.updateImages(
+                              value: File(
+                                file.path,
+                              ),
+                            );
+                          }
+                        },
                   backgroundColor: AppColors.white01,
                 );
               }
 
-              final isUrl = index <= bird.images.length;
-              final path = isUrl ? bird.images[index - 1].imagePath.toUrl : imagesToUpload[index - bird.images.length - 1].path;
+              final calculatedIndex = isEditingMode ? index - 1 : index;
+
+              final isUrl = calculatedIndex < bird.images.length;
+              final path = isUrl ? bird.images[calculatedIndex].imagePath.toUrl : imagesToUpload[calculatedIndex - bird.images.length].path;
 
               return BirdImageWidget(
                 image: path,
-                onClearTap: isUrl
+                onClearTap: !isEditingMode
                     ? null
                     : () {
                         final controller = ref.read(
                           birdUpsertControllerProvider.notifier,
                         );
-                        controller.deleteImage(
-                          index: index - 1,
-                        );
+
+                        if (isUrl) {
+                          final existingImage = bird.images[calculatedIndex];
+                          controller.deleteExistingImage(
+                            id: existingImage.id,
+                          );
+                        } else {
+                          final uploadIndex = calculatedIndex - bird.images.length;
+                          if (uploadIndex >= 0 && uploadIndex < imagesToUpload.length) {
+                            controller.deleteNewImage(
+                              index: uploadIndex,
+                            );
+                          }
+                        }
                       },
                 backgroundColor: AppColors.white01,
               );

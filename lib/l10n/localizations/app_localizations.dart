@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'Color'**
   String get color;
 
+  /// No description provided for @colorModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Modifier'**
+  String get colorModifier;
+
   /// No description provided for @status.
   ///
   /// In en, this message translates to:
@@ -902,12 +908,6 @@ abstract class AppLocalizations {
   /// **'Egg Dates'**
   String get eggDates;
 
-  /// No description provided for @colorModifier.
-  ///
-  /// In en, this message translates to:
-  /// **'Color Modifier'**
-  String get colorModifier;
-
   /// No description provided for @frequency.
   ///
   /// In en, this message translates to:
@@ -1105,6 +1105,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next Dosage Date'**
   String get nextDosageDate;
+
+  /// No description provided for @birdImagesUploadHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload 1 to 10 images, the first image will be the primary one.'**
+  String get birdImagesUploadHelper;
+
+  /// No description provided for @setAsPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as Primary'**
+  String get setAsPrimary;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
