@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/values/constants/app_constants.dart';
@@ -22,6 +24,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     List<Bird>? birds,
   )? onChanged;
   final bool isEnabled;
+  final bool? isFoster;
 
   const ChooseBirdsWidget({
     super.key,
@@ -32,6 +35,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
     this.isSingleSelectionMode = false,
     this.onChanged,
     required this.isEnabled,
+    this.isFoster,
   });
 
   @override
@@ -61,16 +65,21 @@ class ChooseBirdsWidget extends HookConsumerWidget {
       ],
     );
 
+    final currentBirds = birdsState.value;
+    final name = (currentBirds == null || currentBirds.isEmpty)
+        ? ''
+        : currentBirds.map(
+            (
+              element,
+            ) {
+              return element.ringNumber.isEmpty ? (element.color?.name[locale] ?? '') : element.ringNumber;
+            },
+          ).join(
+            ' - ',
+          );
+
     return AppTextWidget(
-      birdsState.value == null || birdsState.value?.isEmpty == true
-          ? ''
-          : birdsState.value
-                  ?.map(
-                    (e) => e.ringNumber.isEmpty ? e.color?.name[locale] ?? '' : e.ringNumber,
-                  )
-                  .toList()
-                  .join(' - ') ??
-              '',
+      name,
       textColor: isEnabled ? null : context.disabledColor,
       isAutoSized: true,
       withBackground: true,
@@ -108,6 +117,7 @@ class ChooseBirdsWidget extends HookConsumerWidget {
                           .toList() ??
                       [],
                   isSingleSelectionMode: isSingleSelectionMode,
+                  isFoster: isFoster,
                 ),
               );
 

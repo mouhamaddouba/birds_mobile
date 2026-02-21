@@ -1,0 +1,276 @@
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
+import 'package:birds_mobile/app/core/values/app_dimensions.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_sheet/widgets/choose_birds_widget.dart';
+import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_upsert/providers/breeding_upsert_controller_provider.dart';
+import 'package:birds_mobile/app/global_widgets/app_date_time_pick_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:collection/collection.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+class BreedingUpsertEggSectionView extends ConsumerWidget {
+  final bool isFirstEgg;
+
+  const BreedingUpsertEggSectionView({
+    super.key,
+    required this.isFirstEgg,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final localization = context.localization;
+    final controller = ref.read(
+      breedingUpsertControllerProvider.notifier,
+    );
+
+    final eggDate = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (value) => isFirstEgg ? value.breeding.firstEggDate : value.breeding.secondEggDate,
+      ),
+    );
+
+    final hatchDate = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (value) => isFirstEgg ? value.breeding.firstEggHatchDate : value.breeding.secondEggHatchDate,
+      ),
+    );
+
+    final fosterBird = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (state) {
+          final fosterId = isFirstEgg ? state.breeding.firstEggFosterId : state.breeding.secondEggFosterId;
+          if (fosterId == null) return null;
+
+          // Try finding in the available foster birds list first
+          final found = state.fosterBirds.firstWhereOrNull(
+            (e) => e.id == fosterId,
+          );
+          if (found != null) return found;
+
+          // Fallback: use the foster bird object from the breeding record itself
+          return isFirstEgg ? state.breeding.firstEggFoster : state.breeding.secondEggFoster;
+        },
+      ),
+    );
+
+    final fosterEggDates = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (state) => isFirstEgg ? state.firstEggFosterEggDates : state.secondEggFosterEggDates,
+      ),
+    );
+
+    final isLoadingFosterDates = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (state) => isFirstEgg ? state.isLoadingFirstEggFosterDates : state.isLoadingSecondEggFosterDates,
+      ),
+    );
+
+    final fosterId = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (state) => isFirstEgg ? state.breeding.firstEggFosterId : state.breeding.secondEggFosterId,
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppLabelWidget(
+          label: isFirstEgg ? localization.firstEgg : localization.secondEgg,
+          fontSize: AppDimensions.fontSize14,
+          fontWeight: FontWeight.w600,
+        ),
+        const Gap(AppDimensions.marginOrPadding08),
+        // Egg date - full width
+        AppLabelValueWidget(
+          label: localization.eggDate,
+          valueWidget: AppDateTimePickWidget(
+            dateTime: eggDate != null ? DateTime.tryParse(eggDate) : null,
+            withTime: false,
+            onChange: (date) {
+              final dateStr = date?.toString().split(' ')[0];
+              final current = ref.read(breedingUpsertControllerProvider).breeding;
+              controller.updateBreeding(
+                isFirstEgg
+                    ? current.copyWith(
+                        firstEggDate: dateStr,
+                        clearFirstEggDate: dateStr == null,
+                      )
+                    : current.copyWith(
+                        secondEggDate: dateStr,
+                        clearSecondEggDate: dateStr == null,
+                      ),
+              );
+            },
+          ),
+        ),
+        const Gap(AppDimensions.marginOrPadding12),
+        // Foster bird - full width
+        AppTextWidget(
+          '${localization.fosterBird} (${localization.availableOnly})',
+          fontSize: AppDimensions.fontSize12,
+        ),
+        const Gap(AppDimensions.marginOrPadding04),
+        ChooseBirdsWidget(
+          isEnabled: true,
+          isSingleSelectionMode: true,
+          title: localization.fosterBird,
+          isFoster: true,
+          birds: fosterBird != null
+              ? [
+                  fosterBird,
+                ]
+              : null,
+          onChanged: (birds) {
+            final current = ref
+                .read(
+                  breedingUpsertControllerProvider,
+                )
+                .breeding;
+            final newId = birds?.firstOrNull?.id;
+            controller.updateBreeding(
+              isFirstEgg
+                  ? current.copyWith(
+                      firstEggFosterId: newId,
+                      clearFirstEggFosterId: newId == null,
+                    )
+                  : current.copyWith(
+                      secondEggFosterId: newId,
+                      clearSecondEggFosterId: newId == null,
+                    ),
+            );
+            // Fetch or clear foster egg dates
+            if (newId != null) {
+              controller.fetchFosterEggDates(
+                isFirstEgg: isFirstEgg,
+                fosterBirdId: newId,
+              );
+            } else {
+              controller.clearFosterEggDates(isFirstEgg: isFirstEgg);
+            }
+          },
+        ),
+        // Foster egg dates section
+        if (fosterId != null) ...[
+          const Gap(AppDimensions.marginOrPadding08),
+          _FosterEggDatesSection(
+            isLoading: isLoadingFosterDates,
+            eggDates: fosterEggDates,
+            localization: localization,
+          ),
+        ],
+        const Gap(AppDimensions.marginOrPadding12),
+        // Hatch date - full width
+        AppLabelValueWidget(
+          label: localization.hatchDate,
+          valueWidget: AppDateTimePickWidget(
+            dateTime: hatchDate != null ? DateTime.tryParse(hatchDate) : null,
+            withTime: false,
+            onChange: (date) {
+              final dateStr = date?.toString().split(' ')[0];
+              final current = ref.read(breedingUpsertControllerProvider).breeding;
+              controller.updateBreeding(
+                isFirstEgg
+                    ? current.copyWith(
+                        firstEggHatchDate: dateStr,
+                        clearFirstEggHatchDate: dateStr == null,
+                      )
+                    : current.copyWith(
+                        secondEggHatchDate: dateStr,
+                        clearSecondEggHatchDate: dateStr == null,
+                      ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _FosterEggDatesSection extends StatelessWidget {
+  final bool isLoading;
+  final List<String> eggDates;
+  final dynamic localization;
+
+  const _FosterEggDatesSection({
+    required this.isLoading,
+    required this.eggDates,
+    required this.localization,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (isLoading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: AppDimensions.marginOrPadding04,
+        ),
+        child: SizedBox(
+          height: 20,
+          width: 20,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      );
+    }
+
+    if (eggDates.isEmpty) {
+      return AppTextWidget(
+        localization.noRegisteredEggDates,
+        fontSize: AppDimensions.fontSize12,
+        textColor: Colors.grey,
+      );
+    }
+
+    // Sort dates descending to find the latest
+    final sortedDates = List<String>.from(eggDates)..sort((a, b) => b.compareTo(a));
+    final lastEggDate = sortedDates.first;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppTextWidget(
+          localization.fosterOwnEggDates,
+          fontSize: AppDimensions.fontSize12,
+          fontWeight: FontWeight.w600,
+        ),
+        const Gap(AppDimensions.marginOrPadding04),
+        Wrap(
+          spacing: AppDimensions.marginOrPadding04,
+          runSpacing: AppDimensions.marginOrPadding04,
+          children: eggDates
+              .map(
+                (date) => Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.marginOrPadding08,
+                    vertical: AppDimensions.marginOrPadding04,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF4FC3F7),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radius04,
+                    ),
+                  ),
+                  child: AppTextWidget(
+                    date,
+                    fontSize: AppDimensions.fontSize12,
+                    textColor: Colors.white,
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+        const Gap(AppDimensions.marginOrPadding04),
+        AppTextWidget(
+          '${localization.lastEggLaid} $lastEggDate',
+          fontSize: AppDimensions.fontSize12,
+        ),
+      ],
+    );
+  }
+}

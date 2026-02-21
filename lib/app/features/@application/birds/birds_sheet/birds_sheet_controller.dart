@@ -63,6 +63,7 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
     ) onFailure,
     required List<int> selectedIds,
     required bool isSingleSelectionMode,
+    bool? isFoster,
   }) {
     state = state.copyWith(
       paging: state.paging.copyWith(
@@ -75,6 +76,7 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
       isSingleSelectionMode: isSingleSelectionMode,
       isLoading: true,
       viewModels: [],
+      isFoster: isFoster == true ? 1 : null,
     );
 
     getAllBirds(
@@ -204,7 +206,7 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
         null,
         null,
         null,
-        null,
+        state.isFoster,
       ),
       token: await ref
           .read(

@@ -2,7 +2,9 @@ import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/routing/app_router_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class BirdsAppBarView extends ConsumerWidget {
@@ -42,11 +44,33 @@ class BirdsAppBarView extends ConsumerWidget {
               textColor: context.theme.colorScheme.primary,
               fontSize: AppDimensions.fontSize18,
               fontWeight: FontWeight.w700,
-              onTap: () {},
             ),
 
             // Actions
-            // if (showBirds) const BirdsActionView(),
+            if (showBirds)
+              AppTextWidget(
+                context.localization.pedigreeTree,
+                textColor: context.theme.colorScheme.primary,
+                fontSize: AppDimensions.fontSize14,
+                fontWeight: FontWeight.w600,
+                onWidgetTap: () {
+                  context.pushNamed(
+                    AppRouterEnum.pedigree.name,
+                  );
+                },
+                withBackground: true,
+                backgroundColor: context.theme.colorScheme.primary.withValues(alpha: 0.1),
+                backgroundRadius: AppDimensions.radius08,
+                backgroundHorizontalPadding: AppDimensions.marginOrPadding12,
+                backgroundVerticalPadding: AppDimensions.marginOrPadding04,
+                prefix: Icon(
+                  Icons.account_tree,
+                  color: context.theme.colorScheme.primary,
+                  size: AppDimensions.iconSize16,
+                ),
+                prefixSpace: AppDimensions.marginOrPadding08,
+                isExpanded: false,
+              ),
           ],
         ),
       ],

@@ -5,7 +5,6 @@ import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:birds_mobile/app/routing/app_router_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../l10n/providers/app_localization_provider.dart';

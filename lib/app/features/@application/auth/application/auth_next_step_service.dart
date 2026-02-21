@@ -1,5 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/ref_extensions.dart';
+import 'package:birds_mobile/app/core/extensions/object_extensions.dart';
 import 'package:birds_mobile/app/routing/app_router_routes.dart';
 
 import '../../../../core/error/failures.dart';
@@ -35,13 +36,16 @@ class AuthNextStepService {
 
     ///region Settings
 
-    final settingsService = ref.read(
-      settingsServiceProvider,
-    );
-    await settingsService.prepareGeneral(
-      onFailure: (Failure failure) async {},
-      onSuccess: () async {},
-    );
+    // final settingsService = ref.read(
+    //   settingsServiceProvider,
+    // );
+    // await settingsService.prepareGeneral(
+    //   onFailure: (Failure failure) async {
+    //     // Log failure but don't block navigation
+    //     failure.message.log();
+    //   },
+    //   onSuccess: () async {},
+    // );
 
     ///endregion Settings
 

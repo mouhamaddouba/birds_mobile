@@ -1117,6 +1117,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set as Primary'**
   String get setAsPrimary;
+
+  /// No description provided for @breeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeding'**
+  String get breeding;
+
+  /// No description provided for @pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get pair;
+
+  /// No description provided for @boxNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Box Number'**
+  String get boxNumber;
+
+  /// No description provided for @season.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get season;
+
+  /// No description provided for @cockBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Cock Bird'**
+  String get cockBird;
+
+  /// No description provided for @henBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Hen Bird'**
+  String get henBird;
+
+  /// No description provided for @matingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mating Date'**
+  String get matingDate;
+
+  /// No description provided for @firstEggDate.
+  ///
+  /// In en, this message translates to:
+  /// **'First Egg Date'**
+  String get firstEggDate;
+
+  /// No description provided for @secondEggDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Egg Date'**
+  String get secondEggDate;
+
+  /// No description provided for @firstEggHatchDate.
+  ///
+  /// In en, this message translates to:
+  /// **'First Egg Hatch Date'**
+  String get firstEggHatchDate;
+
+  /// No description provided for @secondEggHatchDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Egg Hatch Date'**
+  String get secondEggHatchDate;
+
+  /// No description provided for @breedingSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeding Season'**
+  String get breedingSeason;
+
+  /// No description provided for @noBreedingRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No breeding records found'**
+  String get noBreedingRecords;
+
+  /// No description provided for @pairId.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair ID'**
+  String get pairId;
+
+  /// No description provided for @pairStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair Status'**
+  String get pairStatus;
+
+  /// No description provided for @addBreeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Breeding'**
+  String get addBreeding;
+
+  /// No description provided for @editBreeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Breeding'**
+  String get editBreeding;
+
+  /// No description provided for @youngsters.
+  ///
+  /// In en, this message translates to:
+  /// **'Youngsters'**
+  String get youngsters;
+
+  /// No description provided for @avgYoungstersPerPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg/Pair'**
+  String get avgYoungstersPerPair;
+
+  /// No description provided for @totalPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Pairs'**
+  String get totalPairs;
+
+  /// No description provided for @totalYoungsters.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Youngsters'**
+  String get totalYoungsters;
+
+  /// No description provided for @avgYoungstersPerPairLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Youngsters per Pair'**
+  String get avgYoungstersPerPairLong;
+
+  /// No description provided for @setBoxLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Box Limit'**
+  String get setBoxLimit;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @addBreedingRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Breeding Record'**
+  String get addBreedingRecord;
+
+  /// No description provided for @firstEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'First Egg'**
+  String get firstEgg;
+
+  /// No description provided for @secondEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Egg'**
+  String get secondEgg;
+
+  /// No description provided for @eggDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg Date'**
+  String get eggDate;
+
+  /// No description provided for @fosterBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Foster Bird'**
+  String get fosterBird;
+
+  /// No description provided for @availableOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Only'**
+  String get availableOnly;
+
+  /// No description provided for @hatchDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hatch Date'**
+  String get hatchDate;
+
+  /// No description provided for @healthObservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Observations'**
+  String get healthObservations;
+
+  /// No description provided for @behaviorNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Behavior Notes'**
+  String get behaviorNotes;
+
+  /// No description provided for @compatibilityNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility Notes'**
+  String get compatibilityNotes;
+
+  /// No description provided for @pairDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair Date'**
+  String get pairDate;
+
+  /// No description provided for @createBreedingRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Breeding Record'**
+  String get createBreedingRecord;
+
+  /// No description provided for @breedingRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeding Records'**
+  String get breedingRecords;
+
+  /// No description provided for @breedingRecordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your breeding season and track pair performance'**
+  String get breedingRecordsDescription;
+
+  /// No description provided for @bestPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Pairs'**
+  String get bestPairs;
+
+  /// No description provided for @bredTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Bred {count} times'**
+  String bredTimes(Object count);
+
+  /// No description provided for @allSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'All Seasons'**
+  String get allSeasons;
+
+  /// No description provided for @deleteBreedingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this breeding record?'**
+  String get deleteBreedingConfirmation;
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @setBoxLimitForSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Box Limit for Season {season}'**
+  String setBoxLimitForSeason(Object season);
+
+  /// No description provided for @boxLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Box Limit'**
+  String get boxLimit;
+
+  /// No description provided for @fosterOwnEggDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Its own egg dates:'**
+  String get fosterOwnEggDates;
+
+  /// No description provided for @lastEggLaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Last egg laid:'**
+  String get lastEggLaid;
+
+  /// No description provided for @noRegisteredEggDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No registered egg dates'**
+  String get noRegisteredEggDates;
+
+  /// No description provided for @fosterBirdsEggSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Foster birds egg schedule'**
+  String get fosterBirdsEggSchedule;
+
+  /// No description provided for @manageEggDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage egg dates'**
+  String get manageEggDates;
+
+  /// No description provided for @addOwnEggDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add own egg date'**
+  String get addOwnEggDate;
+
+  /// No description provided for @addEggDateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track when this foster bird laid its own eggs'**
+  String get addEggDateSubtitle;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get daysAgo;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get noData;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @tooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Too old'**
+  String get tooOld;
+
+  /// No description provided for @availableStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availableStatus;
+
+  /// No description provided for @noEggDataStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'No egg data'**
+  String get noEggDataStatus;
+
+  /// No description provided for @releaseEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'Release Egg'**
+  String get releaseEgg;
+
+  /// No description provided for @allStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All Statuses'**
+  String get allStatuses;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get statusOverdue;
+
+  /// No description provided for @statusSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get statusSkipped;
+
+  /// No description provided for @dosageTasksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track and manage scheduled treatments for your birds'**
+  String get dosageTasksDescription;
+
+  /// No description provided for @filterByStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by Status'**
+  String get filterByStatus;
+
+  /// No description provided for @dateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From Date'**
+  String get dateFrom;
+
+  /// No description provided for @dateTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To Date'**
+  String get dateTo;
+
+  /// No description provided for @markCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Completed'**
+  String get markCompleted;
+
+  /// No description provided for @markSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Skipped'**
+  String get markSkipped;
+
+  /// No description provided for @markPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Pending'**
+  String get markPending;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @taskDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Details'**
+  String get taskDetails;
+
+  /// No description provided for @birdsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Birds'**
+  String get birdsCount;
+
+  /// No description provided for @noDosageTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No dosage tasks found'**
+  String get noDosageTasks;
+
+  /// No description provided for @totalTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalTasks;
+
+  /// No description provided for @notCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get notCompleted;
+
+  /// No description provided for @completionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion Date'**
+  String get completionDate;
+
+  /// No description provided for @changeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Status'**
+  String get changeStatus;
+
+  /// No description provided for @diseaseRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease Record'**
+  String get diseaseRecord;
+
+  /// No description provided for @vaccinationRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination Record'**
+  String get vaccinationRecord;
+
+  /// No description provided for @preventionRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevention Record'**
+  String get preventionRecord;
+
+  /// No description provided for @noRecordAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No record available'**
+  String get noRecordAvailable;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @pedigree.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedigree'**
+  String get pedigree;
+
+  /// No description provided for @pedigreeTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedigree Tree'**
+  String get pedigreeTree;
+
+  /// No description provided for @lineageTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineage Tree'**
+  String get lineageTree;
+
+  /// No description provided for @viewPedigreeTree.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pedigree Tree'**
+  String get viewPedigreeTree;
+
+  /// No description provided for @trackLineage.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Lineage'**
+  String get trackLineage;
+
+  /// No description provided for @cage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cage'**
+  String get cage;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

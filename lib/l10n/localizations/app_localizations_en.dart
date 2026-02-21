@@ -520,4 +520,284 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setAsPrimary => 'Set as Primary';
+
+  @override
+  String get breeding => 'Breeding';
+
+  @override
+  String get pair => 'Pair';
+
+  @override
+  String get boxNumber => 'Box Number';
+
+  @override
+  String get season => 'Season';
+
+  @override
+  String get cockBird => 'Cock Bird';
+
+  @override
+  String get henBird => 'Hen Bird';
+
+  @override
+  String get matingDate => 'Mating Date';
+
+  @override
+  String get firstEggDate => 'First Egg Date';
+
+  @override
+  String get secondEggDate => 'Second Egg Date';
+
+  @override
+  String get firstEggHatchDate => 'First Egg Hatch Date';
+
+  @override
+  String get secondEggHatchDate => 'Second Egg Hatch Date';
+
+  @override
+  String get breedingSeason => 'Breeding Season';
+
+  @override
+  String get noBreedingRecords => 'No breeding records found';
+
+  @override
+  String get pairId => 'Pair ID';
+
+  @override
+  String get pairStatus => 'Pair Status';
+
+  @override
+  String get addBreeding => 'Add Breeding';
+
+  @override
+  String get editBreeding => 'Edit Breeding';
+
+  @override
+  String get youngsters => 'Youngsters';
+
+  @override
+  String get avgYoungstersPerPair => 'Avg/Pair';
+
+  @override
+  String get totalPairs => 'Total Pairs';
+
+  @override
+  String get totalYoungsters => 'Total Youngsters';
+
+  @override
+  String get avgYoungstersPerPairLong => 'Average Youngsters per Pair';
+
+  @override
+  String get setBoxLimit => 'Set Box Limit';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get addBreedingRecord => 'Add Breeding Record';
+
+  @override
+  String get firstEgg => 'First Egg';
+
+  @override
+  String get secondEgg => 'Second Egg';
+
+  @override
+  String get eggDate => 'Egg Date';
+
+  @override
+  String get fosterBird => 'Foster Bird';
+
+  @override
+  String get availableOnly => 'Available Only';
+
+  @override
+  String get hatchDate => 'Hatch Date';
+
+  @override
+  String get healthObservations => 'Health Observations';
+
+  @override
+  String get behaviorNotes => 'Behavior Notes';
+
+  @override
+  String get compatibilityNotes => 'Compatibility Notes';
+
+  @override
+  String get pairDate => 'Pair Date';
+
+  @override
+  String get createBreedingRecord => 'Create Breeding Record';
+
+  @override
+  String get breedingRecords => 'Breeding Records';
+
+  @override
+  String get breedingRecordsDescription => 'Manage your breeding season and track pair performance';
+
+  @override
+  String get bestPairs => 'Best Pairs';
+
+  @override
+  String bredTimes(Object count) {
+    return 'Bred $count times';
+  }
+
+  @override
+  String get allSeasons => 'All Seasons';
+
+  @override
+  String get deleteBreedingConfirmation => 'Are you sure you want to delete this breeding record?';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get view => 'View';
+
+  @override
+  String setBoxLimitForSeason(Object season) {
+    return 'Set Box Limit for Season $season';
+  }
+
+  @override
+  String get boxLimit => 'Box Limit';
+
+  @override
+  String get fosterOwnEggDates => 'Its own egg dates:';
+
+  @override
+  String get lastEggLaid => 'Last egg laid:';
+
+  @override
+  String get noRegisteredEggDates => 'No registered egg dates';
+
+  @override
+  String get fosterBirdsEggSchedule => 'Foster birds egg schedule';
+
+  @override
+  String get manageEggDates => 'Manage egg dates';
+
+  @override
+  String get addOwnEggDate => 'Add own egg date';
+
+  @override
+  String get addEggDateSubtitle => 'Track when this foster bird laid its own eggs';
+
+  @override
+  String get daysAgo => 'days ago';
+
+  @override
+  String get noData => 'No data';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get tooOld => 'Too old';
+
+  @override
+  String get availableStatus => 'Available';
+
+  @override
+  String get noEggDataStatus => 'No egg data';
+
+  @override
+  String get releaseEgg => 'Release Egg';
+
+  @override
+  String get allStatuses => 'All Statuses';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusOverdue => 'Overdue';
+
+  @override
+  String get statusSkipped => 'Skipped';
+
+  @override
+  String get dosageTasksDescription => 'Track and manage scheduled treatments for your birds';
+
+  @override
+  String get filterByStatus => 'Filter by Status';
+
+  @override
+  String get dateFrom => 'From Date';
+
+  @override
+  String get dateTo => 'To Date';
+
+  @override
+  String get markCompleted => 'Mark as Completed';
+
+  @override
+  String get markSkipped => 'Mark as Skipped';
+
+  @override
+  String get markPending => 'Mark as Pending';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get taskDetails => 'Task Details';
+
+  @override
+  String get birdsCount => 'Birds';
+
+  @override
+  String get noDosageTasks => 'No dosage tasks found';
+
+  @override
+  String get totalTasks => 'Total';
+
+  @override
+  String get notCompleted => 'Not completed';
+
+  @override
+  String get completionDate => 'Completion Date';
+
+  @override
+  String get changeStatus => 'Change Status';
+
+  @override
+  String get diseaseRecord => 'Disease Record';
+
+  @override
+  String get vaccinationRecord => 'Vaccination Record';
+
+  @override
+  String get preventionRecord => 'Prevention Record';
+
+  @override
+  String get noRecordAvailable => 'No record available';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get pedigree => 'Pedigree';
+
+  @override
+  String get pedigreeTree => 'Pedigree Tree';
+
+  @override
+  String get lineageTree => 'Lineage Tree';
+
+  @override
+  String get viewPedigreeTree => 'View Pedigree Tree';
+
+  @override
+  String get trackLineage => 'Track Lineage';
+
+  @override
+  String get cage => 'Cage';
 }

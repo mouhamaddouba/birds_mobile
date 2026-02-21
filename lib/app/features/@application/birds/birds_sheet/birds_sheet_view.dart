@@ -15,6 +15,7 @@ class BirdsSheetView extends ConsumerStatefulWidget {
   final bool? isTester;
   final List<int> selectedIds;
   final bool isSingleSelectionMode;
+  final bool? isFoster;
 
   const BirdsSheetView({
     super.key,
@@ -23,6 +24,7 @@ class BirdsSheetView extends ConsumerStatefulWidget {
     this.isTester,
     required this.selectedIds,
     this.isSingleSelectionMode = false,
+    this.isFoster,
   });
 
   @override
@@ -44,6 +46,7 @@ class _BirdsSheetViewState extends ConsumerState<BirdsSheetView> {
           isTester: widget.isTester,
           selectedIds: widget.selectedIds,
           isSingleSelectionMode: widget.isSingleSelectionMode,
+          isFoster: widget.isFoster,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

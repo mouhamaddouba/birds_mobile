@@ -109,8 +109,45 @@ class AppDioErrorInterceptor extends Interceptor {
       message: '================================================',
     );
 
-    var errorMessage = networkResponse?.message ?? (data is Map<String, dynamic> ? data['exception'] : null);
-    errorMessage ??= 'An unexpected error occurred';
+    var errorMessage = '';
+
+    // First, try to aggressively extract from Laravel's 'errors' map if it's there
+    if (data is Map<String, dynamic>) {
+      Map<String, dynamic>? errorsMap;
+
+      if (data.containsKey('errors') && data['errors'] is Map<String, dynamic>) {
+        errorsMap = data['errors'];
+      } else if (data.containsKey('data') && data['data'] is Map<String, dynamic>) {
+        final nestedData = data['data'] as Map<String, dynamic>;
+        if (nestedData.containsKey('errors') && nestedData['errors'] is Map<String, dynamic>) {
+          errorsMap = nestedData['errors'];
+        }
+      }
+
+      if (errorsMap != null && errorsMap.isNotEmpty) {
+        final firstError = errorsMap.values.first;
+        if (firstError is List && firstError.isNotEmpty) {
+          errorMessage = firstError.first.toString();
+        } else if (firstError is String) {
+          errorMessage = firstError;
+        }
+      }
+    }
+
+    // Fallbacks if we couldn't find a specific validation field error
+    if (errorMessage.isEmpty) {
+      errorMessage = networkResponse?.message ?? '';
+    }
+    if (errorMessage.isEmpty && data is Map<String, dynamic>) {
+      errorMessage = (data['message'] as String?) ?? '';
+      if (errorMessage.isEmpty) {
+        errorMessage = (data['exception'] as String?) ?? '';
+      }
+    }
+
+    if (errorMessage.isEmpty) {
+      errorMessage = 'An unexpected error occurred';
+    }
 
     final error = err.copyWith(
       message: errorMessage,

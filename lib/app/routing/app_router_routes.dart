@@ -9,10 +9,18 @@ import 'package:birds_mobile/app/features/@application/auth/presentation/login/l
 import 'package:birds_mobile/app/features/@application/auth/presentation/register/register_page.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
+import 'package:birds_mobile/app/features/@application/dosage_tasks/presentation/dosage_tasks/dosage_tasks_page.dart';
+import 'package:birds_mobile/app/features/@application/dosage_tasks/presentation/dosage_task_details/dosage_task_details_page.dart';
+
+import 'package:birds_mobile/app/features/@application/pedigree/presentation/pedigree_details/pedigree_details_page.dart';
+import 'package:birds_mobile/app/features/@application/pedigree/presentation/pedigree_list/pedigree_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/@application/birds/birds/models/bird.dart';
+import '../features/@application/breeding/presentation/breeding_list/breeding_list_page.dart';
+import '../features/@application/breeding/presentation/breeding_upsert/breeding_upsert_page.dart';
+import '../features/@application/birds/foster_schedule/presentation/foster_schedule_page.dart';
 import '../features/@application/dashboard/presentation/dashboard/dashboard_page.dart';
 import '../features/@application/diseases/models/disease.dart';
 import '../features/@application/diseases/presentation/diseases/diseases_page.dart';
@@ -359,6 +367,123 @@ abstract class AppRouterRoutes {
         GoRouterState state,
       ) {
         return AppContactPage();
+      },
+    ),
+
+    /// Breeding
+    GoRoute(
+      path: AppRouterEnum.breeding.path,
+      name: AppRouterEnum.breeding.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const BreedingListPage();
+      },
+    ),
+
+    /// Breeding Upsert
+    GoRoute(
+      path: AppRouterEnum.upsertBreeding.path,
+      name: AppRouterEnum.upsertBreeding.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final id = extra[AppRouterKeys.id] as int?;
+
+          return BreedingUpsertPage(
+            id: id,
+          );
+        }
+
+        return const BreedingUpsertPage(
+          id: null,
+        );
+      },
+    ),
+
+    /// Foster Schedule
+    GoRoute(
+      path: AppRouterEnum.fosterSchedule.path,
+      name: AppRouterEnum.fosterSchedule.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const FosterSchedulePage();
+      },
+    ),
+
+    /// Dosage Tasks
+    GoRoute(
+      path: AppRouterEnum.dosageTasks.path,
+      name: AppRouterEnum.dosageTasks.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const DosageTasksPage();
+      },
+    ),
+
+    /// Dosage Task Details
+    GoRoute(
+      path: AppRouterEnum.dosageTaskDetails.path,
+      name: AppRouterEnum.dosageTaskDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+          final id = extra[AppRouterKeys.id] as int;
+          return DosageTaskDetailsPage(
+            taskId: id,
+          );
+        }
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
+      },
+    ),
+
+    /// Pedigree
+    GoRoute(
+      path: AppRouterEnum.pedigree.path,
+      name: AppRouterEnum.pedigree.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        return const PedigreeListPage();
+      },
+    ),
+
+    /// Pedigree Details
+    GoRoute(
+      path: AppRouterEnum.pedigreeDetails.path,
+      name: AppRouterEnum.pedigreeDetails.name,
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+      ) {
+        if (state.extra != null && state.extra is Map<String, dynamic>) {
+          final extra = state.extra as Map<String, dynamic>;
+
+          final id = extra[AppRouterKeys.id] as int;
+
+          return PedigreeDetailsPage(
+            birdId: id,
+          );
+        }
+
+        return const AppErrorWidget(
+          message: 'Extra error',
+        );
       },
     ),
   ];

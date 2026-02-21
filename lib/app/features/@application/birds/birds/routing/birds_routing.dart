@@ -51,4 +51,10 @@ extension BirdsRouting on BuildContext {
       },
     );
   }
+
+  Future<dynamic> birdsToFosterSchedule() async {
+    return pushNamed(
+      AppRouterEnum.fosterSchedule.name,
+    );
+  }
 }

@@ -1,5 +1,4 @@
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
-import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/string_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/values/constants/enums/date_time_type_enum.dart';
@@ -8,7 +7,6 @@ import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../core/values/constants/enums/date_time_type_enum.dart';
 import '../features/generic/date_time_picker_sheet/core/enum/date_time_enum.dart';
 import '../features/generic/date_time_picker_sheet/date_time_picker_sheet_view.dart';
 import '../routing/app_router_keys.dart';
@@ -24,6 +22,12 @@ class AppDateTimePickWidget extends HookWidget {
   final bool withTime;
   final bool isEnabled;
   final bool canClear;
+  final Color? backgroundColor;
+  final bool withBorder;
+  final Color? borderColor;
+  final double? height;
+  final double? backgroundHorizontalPadding;
+  final double? backgroundVerticalPadding;
 
   const AppDateTimePickWidget({
     super.key,
@@ -35,6 +39,12 @@ class AppDateTimePickWidget extends HookWidget {
     this.withTime = true,
     this.isEnabled = true,
     this.canClear = true,
+    this.backgroundColor,
+    this.withBorder = false,
+    this.borderColor,
+    this.height,
+    this.backgroundHorizontalPadding,
+    this.backgroundVerticalPadding,
   }) : assert(
           withDate || withTime,
         );
@@ -59,6 +69,12 @@ class AppDateTimePickWidget extends HookWidget {
       textAlign: TextAlign.start,
       isAutoSized: true,
       withBackground: true,
+      backgroundColor: backgroundColor,
+      withBorder: withBorder,
+      borderColor: borderColor,
+      height: height,
+      backgroundHorizontalPadding: backgroundHorizontalPadding,
+      backgroundVerticalPadding: backgroundVerticalPadding,
       suffix: dateTimeState.value == null || !canClear
           ? SizedBox.shrink()
           : AppIconWidget(

@@ -11,6 +11,7 @@ import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 
 import '../bird_image_widget.dart';
@@ -32,7 +33,7 @@ class BirdUpsertImagesView extends HookConsumerWidget {
     );
 
     if (isFoster) {
-      return SizedBox.shrink();
+      return const SizedBox.shrink();
     }
 
     final isLoading = ref.watch(
@@ -84,9 +85,9 @@ class BirdUpsertImagesView extends HookConsumerWidget {
             fontWeight: FontWeight.w800,
           ),
 
-        //
+        // Space
         if (isEditingMode)
-          Gap(
+          const Gap(
             AppDimensions.marginOrPadding10,
           ),
 
@@ -108,13 +109,14 @@ class BirdUpsertImagesView extends HookConsumerWidget {
           ),
 
         // Space
-        Gap(
+        const Gap(
           AppDimensions.marginOrPadding08,
         ),
 
         // Images
-        SizedBox(
+        AppContainerWidget(
           height: AppDimensions.width80,
+          padding: EdgeInsets.zero,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
@@ -138,6 +140,7 @@ class BirdUpsertImagesView extends HookConsumerWidget {
                             final controller = ref.read(
                               birdUpsertControllerProvider.notifier,
                             );
+
                             controller.updateImages(
                               value: File(
                                 file.path,
@@ -165,11 +168,13 @@ class BirdUpsertImagesView extends HookConsumerWidget {
 
                         if (isUrl) {
                           final existingImage = bird.images[calculatedIndex];
+
                           controller.deleteExistingImage(
                             id: existingImage.id,
                           );
                         } else {
                           final uploadIndex = calculatedIndex - bird.images.length;
+
                           if (uploadIndex >= 0 && uploadIndex < imagesToUpload.length) {
                             controller.deleteNewImage(
                               index: uploadIndex,
@@ -184,7 +189,8 @@ class BirdUpsertImagesView extends HookConsumerWidget {
               BuildContext context,
               int index,
             ) {
-              return Gap(
+              // Space
+              return const Gap(
                 AppDimensions.marginOrPadding10,
               );
             },

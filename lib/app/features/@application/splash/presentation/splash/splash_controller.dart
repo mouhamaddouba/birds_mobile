@@ -67,13 +67,13 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
 
     ///region Settings
 
-    final settingsService = ref.read(
-      settingsServiceProvider,
-    );
-    await settingsService.prepareGeneral(
-      onFailure: (Failure failure) async {},
-      onSuccess: () async {},
-    );
+    // final settingsService = ref.read(
+    //   settingsServiceProvider,
+    // );
+    // await settingsService.prepareGeneral(
+    //   onFailure: (Failure failure) async {},
+    //   onSuccess: () async {},
+    // );
 
     ///endregion Settings
 

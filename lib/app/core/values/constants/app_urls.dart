@@ -1,5 +1,3 @@
-import 'package:birds_mobile/app/core/env/env_configs.dart';
-
 abstract class AppUrls {
   // static var serverUrl = EnvConfigs.serverUrl;
   static var serverUrl = 'https://fanciershub.com/public';
@@ -68,6 +66,47 @@ abstract class AppUrls {
     return 'birds/getAll${queryString.isNotEmpty ? '?$queryString' : ''}';
   }
 
+  static String pedigreeGetAll(
+    int? page,
+    String? search,
+    String? sex,
+    String? status,
+    int? colorId,
+    int? year,
+    int? perPage,
+  ) {
+    final queryParams = <String, dynamic>{
+      'ring_number': search ?? '',
+      'year': year ?? '',
+      'sex': sex ?? '',
+      'color_id': colorId ?? '',
+      'per_page': perPage ?? 12,
+    };
+
+    if (status != null && status.isNotEmpty) {
+      queryParams['status'] = status;
+    }
+    if (page != null) {
+      queryParams['page'] = page;
+    }
+
+    final queryString = queryParams.entries
+        .map(
+          (e) => '${e.key}=${Uri.encodeComponent(
+            e.value.toString(),
+          )}',
+        )
+        .join('&');
+
+    return 'pedigree/getAll${queryString.isNotEmpty ? '?$queryString' : ''}';
+  }
+
+  static String pedigreeGetTree(
+    int? id,
+    int generations,
+  ) =>
+      'pedigree/$id/data?generations=$generations';
+
   static String get postBird => 'birds/upsert';
 
   static String editBird(
@@ -83,6 +122,98 @@ abstract class AppUrls {
       '${id != null ? 'id=$id' : ''}';
 
   ///region Birds
+
+  ///region Foster Schedule
+  static String fosterScheduleGetAll(
+    int? year,
+  ) =>
+      'foster-schedule/getAll${year != null ? '?year=$year' : ''}';
+
+  static String fosterScheduleAvailableBirds(
+    int? year,
+  ) =>
+      'foster-schedule/availableBirds${year != null ? '?year=$year' : ''}';
+
+  static String fosterScheduleReleaseEgg(
+    int? id,
+  ) =>
+      'foster-schedule/$id/releaseEgg';
+
+  /// region Breeding
+  static String breedingCreate(
+    int? breedingSeason,
+  ) =>
+      'breeding/create${breedingSeason != null ? '?breeding_season=$breedingSeason' : ''}';
+
+  static String get breedingSetBoxLimit => 'breeding/setBoxLimit';
+
+  static String breedingGetAll(
+    String? season,
+  ) =>
+      'breeding/getAll${season != null ? '?season=$season' : ''}';
+
+  static String breedingGet(
+    int? id,
+  ) =>
+      'breeding/$id';
+
+  static String get breedingUpsert => 'breeding/upsert';
+
+  static String breedingDelete(
+    int? id,
+  ) =>
+      'breeding/delete${id != null ? '?id=$id' : ''}';
+
+  static String breedingByBird(
+    int? birdId,
+    String? season,
+  ) =>
+      'breeding/byBird/$birdId${season != null ? '?season=$season' : ''}';
+
+  /// region Foster Birds
+  static String fosterBirdEggDates(int fosterBirdId) => 'foster-birds/$fosterBirdId/eggDates';
+  static String fosterBirdAddEggDate(int fosterBirdId) => 'foster-birds/$fosterBirdId/addEggDate';
+  static String fosterBirdRemoveEggDate(int fosterBirdId) => 'foster-birds/$fosterBirdId/removeEggDate';
+
+  /// endregion Foster Birds
+
+  ///region Dosage Tasks
+  static String dosageTasksGetAll({
+    String? status,
+    String? dateFrom,
+    String? dateTo,
+    int? page,
+  }) {
+    final queryParams = <String, dynamic>{};
+    if (status != null && status.isNotEmpty) queryParams['status'] = status;
+    if (dateFrom != null && dateFrom.isNotEmpty) {
+      queryParams['date_from'] = dateFrom;
+    }
+    if (dateTo != null && dateTo.isNotEmpty) {
+      queryParams['date_to'] = dateTo;
+    }
+    if (page != null) queryParams['page'] = page;
+    final queryString = queryParams.entries
+        .map(
+          (e) => '${e.key}=${Uri.encodeComponent(
+            e.value.toString(),
+          )}',
+        )
+        .join('&');
+    return 'dosage-tasks/getAll${queryString.isNotEmpty ? '?$queryString' : ''}';
+  }
+
+  static String dosageTaskGet(int id) => 'dosage-tasks/$id';
+
+  static String dosageTaskMarkCompleted(int id) => 'dosage-tasks/$id/markCompleted';
+
+  static String dosageTaskMarkPending(int id) => 'dosage-tasks/$id/markPending';
+
+  static String dosageTaskMarkSkipped(int id) => 'dosage-tasks/$id/markSkipped';
+
+  ///endregion Dosage Tasks
+
+  /// endregion Breeding
 
   /// region Categories
   static String categoriesGetAll() => 'info/categories/getAll';
@@ -107,7 +238,7 @@ abstract class AppUrls {
   /// endregion Articles
 
   /// Get Health Dashboard
-  
+
   static String healthDashboardGetAll({
     int? birdId,
   }) =>

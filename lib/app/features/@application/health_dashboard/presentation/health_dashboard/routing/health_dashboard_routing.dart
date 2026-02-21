@@ -73,4 +73,10 @@ extension HealthDashboardRouting on BuildContext {
       },
     );
   }
+
+  Future<dynamic> healthDashboardToDosageTasks() async {
+    return pushNamed(
+      AppRouterEnum.dosageTasks.name,
+    );
+  }
 }

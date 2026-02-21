@@ -42,7 +42,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get birdImages => 'صور الطائر';
 
   @override
-  String get typeHere => 'أكتب هنا';
+  String get typeHere => 'اكتب هنا';
 
   @override
   String get notes => 'الملاحظات';
@@ -282,7 +282,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appPolicy => 'سياسة التطبيق';
 
   @override
-  String get aboutApp => 'عن التطبيق';
+  String get aboutApp => 'حول التطبيق';
 
   @override
   String get contactUs => 'تواصل معنا';
@@ -520,4 +520,284 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setAsPrimary => 'تعيين كصورة أساسية';
+
+  @override
+  String get breeding => 'التزاوج';
+
+  @override
+  String get pair => 'الزوج';
+
+  @override
+  String get boxNumber => 'رقم الصندوق';
+
+  @override
+  String get season => 'الموسم';
+
+  @override
+  String get cockBird => 'الذكر';
+
+  @override
+  String get henBird => 'الأنثى';
+
+  @override
+  String get matingDate => 'تاريخ التزاوج';
+
+  @override
+  String get firstEggDate => 'تاريخ البيضة الأولى';
+
+  @override
+  String get secondEggDate => 'تاريخ البيضة الثانية';
+
+  @override
+  String get firstEggHatchDate => 'تاريخ فقس البيضة الأولى';
+
+  @override
+  String get secondEggHatchDate => 'تاريخ فقس البيضة الثانية';
+
+  @override
+  String get breedingSeason => 'موسم التزاوج';
+
+  @override
+  String get noBreedingRecords => 'لا توجد سجلات تزاوج';
+
+  @override
+  String get pairId => 'رقم الزوج';
+
+  @override
+  String get pairStatus => 'حالة الزوج';
+
+  @override
+  String get addBreeding => 'إضافة زوج';
+
+  @override
+  String get editBreeding => 'تعديل زوج';
+
+  @override
+  String get youngsters => 'الفراخ';
+
+  @override
+  String get avgYoungstersPerPair => 'متوسط الفراخ/زوج';
+
+  @override
+  String get totalPairs => 'إجمالي الأزواج';
+
+  @override
+  String get totalYoungsters => 'إجمالي الفراخ';
+
+  @override
+  String get avgYoungstersPerPairLong => 'متوسط عدد الفراخ لكل زوج';
+
+  @override
+  String get setBoxLimit => 'تعيين حد الصندوق';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get addBreedingRecord => 'إضافة سجل تزاوج';
+
+  @override
+  String get firstEgg => 'البيضة الأولى';
+
+  @override
+  String get secondEgg => 'البيضة الثانية';
+
+  @override
+  String get eggDate => 'تاريخ البيضة';
+
+  @override
+  String get fosterBird => 'الطائر الحاضن';
+
+  @override
+  String get availableOnly => 'المتاح فقط';
+
+  @override
+  String get hatchDate => 'تاريخ الفقس';
+
+  @override
+  String get healthObservations => 'الملاحظات الصحية';
+
+  @override
+  String get behaviorNotes => 'ملاحظات السلوك';
+
+  @override
+  String get compatibilityNotes => 'ملاحظات التوافق';
+
+  @override
+  String get pairDate => 'تاريخ التزاوج';
+
+  @override
+  String get createBreedingRecord => 'إنشاء سجل تزاوج';
+
+  @override
+  String get breedingRecords => 'سجلات التزاوج';
+
+  @override
+  String get breedingRecordsDescription => 'أدر موسم التزاوج وتتبع أداء الأزواج';
+
+  @override
+  String get bestPairs => 'أفضل الأزواج';
+
+  @override
+  String bredTimes(Object count) {
+    return 'تزاوج $count مرات';
+  }
+
+  @override
+  String get allSeasons => 'جميع المواسم';
+
+  @override
+  String get deleteBreedingConfirmation => 'هل أنت متأكد من حذف سجل التزاوج؟';
+
+  @override
+  String get actions => 'الإجراءات';
+
+  @override
+  String get view => 'عرض';
+
+  @override
+  String setBoxLimitForSeason(Object season) {
+    return 'تعيين حد الصندوق للموسم $season';
+  }
+
+  @override
+  String get boxLimit => 'حد الصندوق';
+
+  @override
+  String get fosterOwnEggDates => 'تواريخ بيضها الخاص:';
+
+  @override
+  String get lastEggLaid => 'آخر بيضة وضعت:';
+
+  @override
+  String get noRegisteredEggDates => 'لا توجد تواريخ بيض خاصة مسجلة';
+
+  @override
+  String get fosterBirdsEggSchedule => 'جدول بيض الطيور الحاضنة';
+
+  @override
+  String get manageEggDates => 'إدارة تواريخ البيض';
+
+  @override
+  String get addOwnEggDate => 'إضافة تاريخ بيضة خاصة';
+
+  @override
+  String get addEggDateSubtitle => 'تتبع متى وضع هذا الطائر الحاضن بيضه الخاص';
+
+  @override
+  String get daysAgo => 'أيام';
+
+  @override
+  String get noData => 'لا توجد بيانات';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get tooOld => 'قديم جداً';
+
+  @override
+  String get availableStatus => 'متاح';
+
+  @override
+  String get noEggDataStatus => 'لا توجد بيانات بيض';
+
+  @override
+  String get releaseEgg => 'تفريغ الطائر';
+
+  @override
+  String get allStatuses => 'جميع الحالات';
+
+  @override
+  String get statusPending => 'قيد الانتظار';
+
+  @override
+  String get statusCompleted => 'مكتملة';
+
+  @override
+  String get statusOverdue => 'متأخرة';
+
+  @override
+  String get statusSkipped => 'تم تخطيها';
+
+  @override
+  String get dosageTasksDescription => 'تتبع وإدارة العلاجات المجدولة لطيورك';
+
+  @override
+  String get filterByStatus => 'تصفية حسب الحالة';
+
+  @override
+  String get dateFrom => 'من تاريخ';
+
+  @override
+  String get dateTo => 'إلى تاريخ';
+
+  @override
+  String get markCompleted => 'تحديد كمكتملة';
+
+  @override
+  String get markSkipped => 'تحديد كمتخطاة';
+
+  @override
+  String get markPending => 'تحديد كقيد الانتظار';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get taskDetails => 'تفاصيل المهمة';
+
+  @override
+  String get birdsCount => 'الطيور';
+
+  @override
+  String get noDosageTasks => 'لا توجد مهام جرعة';
+
+  @override
+  String get totalTasks => 'الكل';
+
+  @override
+  String get notCompleted => 'لم تكتمل';
+
+  @override
+  String get completionDate => 'تاريخ الاكتمال';
+
+  @override
+  String get changeStatus => 'تغيير الحالة';
+
+  @override
+  String get diseaseRecord => 'سجل مرض';
+
+  @override
+  String get vaccinationRecord => 'سجل تطعيم';
+
+  @override
+  String get preventionRecord => 'سجل وقاية';
+
+  @override
+  String get noRecordAvailable => 'لا يوجد سجل';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get pedigree => 'النسب';
+
+  @override
+  String get pedigreeTree => 'شجرة النسب';
+
+  @override
+  String get lineageTree => 'شجرة النسب';
+
+  @override
+  String get viewPedigreeTree => 'عرض شجرة النسب';
+
+  @override
+  String get trackLineage => 'تتبع النسب';
+
+  @override
+  String get cage => 'القفص';
 }

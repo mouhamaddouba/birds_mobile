@@ -139,7 +139,7 @@ class HealthDashboardQuickActionsView extends ConsumerWidget {
             textColor: Colors.green,
             radius: AppDimensions.radius12,
             onPressed: () {
-              // TODO: Navigate to dosage tasks
+              context.healthDashboardToDosageTasks();
             },
           ),
         ],

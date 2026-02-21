@@ -5,9 +5,11 @@ import 'package:birds_mobile/app/features/@application/birds/birds/providers/bir
 import 'package:birds_mobile/app/features/@application/birds/birds/routing/birds_routing.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/widgets/bird/bird_of_the_day_card_widget.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/widgets/bird/birds_stats_cards_widget.dart';
-import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_filters_view.dart';
+
 import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_list_view.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_toggle_view.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/widgets/views/birds_filters_view.dart';
+import 'package:birds_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_refresh_indicator_widget.dart';
@@ -29,6 +31,12 @@ class BirdsContent extends ConsumerWidget {
     final birdOfTheDay = ref.watch(
       birdsControllerProvider.select(
         (value) => value.birdOfTheDay,
+      ),
+    );
+
+    final isFoster = ref.watch(
+      birdsControllerProvider.select(
+        (value) => value.isFoster,
       ),
     );
 
@@ -70,23 +78,30 @@ class BirdsContent extends ConsumerWidget {
             ),
           ),
 
-          // Spacing
-          SliverToBoxAdapter(
-            child: Gap(
-              AppDimensions.marginOrPadding10,
+          // Foster Schedule Button
+          if (isFoster)
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.only(
+                start: AppDimensions.marginOrPadding16,
+                end: AppDimensions.marginOrPadding16,
+                top: AppDimensions.marginOrPadding10,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: AppButtonWidget(
+                  text: context.localization.fosterBirdsEggSchedule,
+                  color: Colors.amber,
+                  textColor: AppColors.black00,
+                  fontWeight: FontWeight.w700,
+                  icon: AppIconWidget(
+                    iconData: Icons.calendar_month,
+                    color: AppColors.black00,
+                  ),
+                  onPressed: () {
+                    context.birdsToFosterSchedule();
+                  },
+                ),
+              ),
             ),
-          ),
-
-          // Filter Section
-          SliverPadding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppDimensions.marginOrPadding16,
-              end: AppDimensions.marginOrPadding16,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: BirdsFiltersView(),
-            ),
-          ),
 
           // Spacing
           SliverToBoxAdapter(
@@ -104,6 +119,31 @@ class BirdsContent extends ConsumerWidget {
             ),
             sliver: SliverToBoxAdapter(
               child: BirdsStatsCardsWidget(),
+            ),
+          ),
+
+          // Space
+          SliverToBoxAdapter(
+            child: Gap(
+              AppDimensions.marginOrPadding16,
+            ),
+          ),
+
+          // Filters
+          SliverPadding(
+            padding: const EdgeInsetsDirectional.only(
+              start: AppDimensions.marginOrPadding16,
+              end: AppDimensions.marginOrPadding16,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: BirdsFiltersView(),
+            ),
+          ),
+
+          // Space
+          SliverToBoxAdapter(
+            child: Gap(
+              AppDimensions.marginOrPadding16,
             ),
           ),
 

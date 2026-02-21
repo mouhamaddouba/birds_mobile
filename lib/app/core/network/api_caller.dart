@@ -151,6 +151,41 @@ class ApiCaller {
         onError: onError,
       );
 
+  Future<void> putFormData({
+    required String url,
+    required String token,
+    required FormData data,
+    Map<String, dynamic> queryParameters = const {},
+    CancelToken? cancelToken,
+    required Function(dynamic data) onSuccess,
+    required Function(
+      String? key,
+      String errorMessage,
+    ) onError,
+    Function(int sent, int total)? onSendProgress,
+    Function(int sent, int total)? onReceiveProgress,
+  }) async =>
+      await _call(
+        actionCallback: () async {
+          final requestOptions = await _getRequestOptions(
+            token: token,
+            responseType: ResponseType.json,
+          );
+
+          return _dio.put(
+            url,
+            data: data,
+            queryParameters: queryParameters,
+            options: requestOptions,
+            cancelToken: cancelToken,
+            onSendProgress: onSendProgress,
+            onReceiveProgress: onReceiveProgress,
+          );
+        },
+        onSuccess: onSuccess,
+        onError: onError,
+      );
+
   Future<void> delete({
     required String token,
     required String url,
@@ -546,6 +581,7 @@ class ApiCaller {
     requestOptions.headers = requestOptions.headers ?? {};
     // requestOptions.headers!['culture'] = 'ar-SA';
     requestOptions.headers!['Accept-Language'] = 'ar-SA';
+    requestOptions.headers!['Accept'] = 'application/json';
     requestOptions.headers!.addAll(
       authorizationHeaders,
     );

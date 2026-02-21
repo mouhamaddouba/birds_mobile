@@ -114,6 +114,48 @@ enum AppRouterEnum {
     path: '/appContact',
     name: 'appContact',
   ),
+
+  // Breeding
+  breeding(
+    path: '/breeding',
+    name: 'breeding',
+  ),
+
+  // Breeding Upsert
+  upsertBreeding(
+    path: '/upsertBreeding',
+    name: 'upsertBreeding',
+  ),
+
+  // Foster Schedule
+  fosterSchedule(
+    path: '/fosterSchedule',
+    name: 'fosterSchedule',
+  ),
+
+  // Dosage Tasks
+  dosageTasks(
+    path: '/dosageTasks',
+    name: 'dosageTasks',
+  ),
+
+  // Dosage Task Details
+  dosageTaskDetails(
+    path: '/dosageTaskDetails',
+    name: 'dosageTaskDetails',
+  ),
+
+  // Pedigree
+  pedigree(
+    path: '/pedigree',
+    name: 'pedigree',
+  ),
+
+  // Pedigree Details
+  pedigreeDetails(
+    path: '/pedigreeDetails',
+    name: 'pedigreeDetails',
+  ),
   ;
 
   final String path;

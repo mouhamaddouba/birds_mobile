@@ -1,4 +1,5 @@
 import 'package:birds_mobile/app/features/@application/birds/birds/birds_page.dart';
+import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_list/breeding_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/values/app_colors.dart';
@@ -18,6 +19,10 @@ class DashboardContent extends ConsumerWidget {
       iconPath: AppAssets.bird,
     ),
     AppTabBarItem(
+      key: DashboardPageEnum.breeding.key,
+      iconData: Icons.list_alt_rounded,
+    ),
+    AppTabBarItem(
       key: DashboardPageEnum.health.key,
       iconData: Icons.health_and_safety_outlined,
     ),
@@ -33,6 +38,7 @@ class DashboardContent extends ConsumerWidget {
 
   final pages = {
     DashboardPageEnum.birds.key: BirdsPage(),
+    DashboardPageEnum.breeding.key: BreedingListPage(),
     DashboardPageEnum.health.key: HealthDashboardPage(),
     DashboardPageEnum.article.key: ArticlesPage(),
     DashboardPageEnum.account.key: AccountPage(),
@@ -59,22 +65,24 @@ class DashboardContent extends ConsumerWidget {
 
     return AppBasePage(
       content: pages[currentPageKey]!,
-      bottomNavigationBar: AppTabBarWidget(
-        backgroundColor: AppColors.black00,
-        items: items,
-        selectedIndex: selectedIndex,
-        selectedKey: currentPageKey,
-        onTap: (
-          String key,
-          int index,
-        ) {
-          final controller = ref.read(
-            dashboardControllerProvider.notifier,
-          );
-          controller.updateCurrentPageKey(
-            value: key,
-          );
-        },
+      bottomNavigationBar: SafeArea(
+        child: AppTabBarWidget(
+          backgroundColor: AppColors.black00,
+          items: items,
+          selectedIndex: selectedIndex,
+          selectedKey: currentPageKey,
+          onTap: (
+            String key,
+            int index,
+          ) {
+            final controller = ref.read(
+              dashboardControllerProvider.notifier,
+            );
+            controller.updateCurrentPageKey(
+              value: key,
+            );
+          },
+        ),
       ),
       withHorizontalPadding: false,
       overlapSystemBars: false,

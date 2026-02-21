@@ -33,11 +33,16 @@ class ColorModel {
     Map<String, dynamic> json,
   ) {
     return ColorModel(
-      id: json['id'] as int,
-      name: Map<String, String>.from(
-        json['name'] as Map,
-      ),
-      isActive: json['is_active'] as bool,
+      id: json['id'] is int ? json['id'] as int : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      name: json['name'] is Map
+          ? Map<String, String>.from(
+              (json['name'] as Map).map(
+                (key, value) => MapEntry(key.toString(), value.toString()),
+              ),
+            )
+          : {},
+      isActive:
+          json['is_active'] is bool ? json['is_active'] as bool : (json['is_active'] == 1 || json['is_active']?.toString().toLowerCase() == 'true'),
     );
   }
 

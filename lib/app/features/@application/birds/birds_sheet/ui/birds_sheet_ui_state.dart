@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:birds_mobile/app/core/network_response/network_response.dart';
 
 import '../view_models/bird_view_model.dart';
@@ -17,6 +16,7 @@ class BirdsSheetUiState {
   final bool isSelectionModeEnabled;
   final bool isSingleSelectionMode;
   final List<int> selectedIds;
+  final int? isFoster;
 
   const BirdsSheetUiState({
     required this.isLoading,
@@ -30,6 +30,7 @@ class BirdsSheetUiState {
     required this.isSelectionModeEnabled,
     required this.isSingleSelectionMode,
     required this.selectedIds,
+    this.isFoster,
   });
 
   static BirdsSheetUiState defaultObj() => BirdsSheetUiState(
@@ -46,6 +47,7 @@ class BirdsSheetUiState {
         isSelectionModeEnabled: false,
         isSingleSelectionMode: false,
         selectedIds: [],
+        isFoster: null,
       );
 
   BirdsSheetUiState copyWith({
@@ -60,6 +62,7 @@ class BirdsSheetUiState {
     bool? isSelectionModeEnabled,
     bool? isSingleSelectionMode,
     List<int>? selectedIds,
+    int? isFoster,
   }) =>
       BirdsSheetUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -73,5 +76,6 @@ class BirdsSheetUiState {
         isSelectionModeEnabled: isSelectionModeEnabled ?? this.isSelectionModeEnabled,
         isSingleSelectionMode: isSingleSelectionMode ?? this.isSingleSelectionMode,
         selectedIds: selectedIds ?? this.selectedIds,
+        isFoster: isFoster ?? this.isFoster,
       );
 }

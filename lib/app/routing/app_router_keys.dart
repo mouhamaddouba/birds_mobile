@@ -88,4 +88,5 @@ abstract class AppRouterKeys {
   static const colors = 'colors';
   static const markings = 'markings';
   static const patterns = 'patterns';
+  static const pedigreeId = 'pedigreeId';
 }
