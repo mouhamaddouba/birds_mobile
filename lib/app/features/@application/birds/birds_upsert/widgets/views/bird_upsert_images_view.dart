@@ -142,9 +142,7 @@ class BirdUpsertImagesView extends HookConsumerWidget {
                             );
 
                             controller.updateImages(
-                              value: File(
-                                file.path,
-                              ),
+                              value: File(file.path),
                             );
                           }
                         },

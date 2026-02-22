@@ -7,9 +7,13 @@ import 'package:birds_mobile/app/global_widgets/app_label_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:collection/collection.dart';
+import 'package:birds_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../../breeding_list/routing/breeding_routing.dart';
 
 class BreedingUpsertEggSectionView extends ConsumerWidget {
   final bool isFirstEgg;
@@ -41,23 +45,22 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
       ),
     );
 
-    final fosterBird = ref.watch(
+    final fosterBirds = ref.watch(
       breedingUpsertControllerProvider.select(
-        (state) {
-          final fosterId = isFirstEgg ? state.breeding.firstEggFosterId : state.breeding.secondEggFosterId;
-          if (fosterId == null) return null;
-
-          // Try finding in the available foster birds list first
-          final found = state.fosterBirds.firstWhereOrNull(
-            (e) => e.id == fosterId,
-          );
-          if (found != null) return found;
-
-          // Fallback: use the foster bird object from the breeding record itself
-          return isFirstEgg ? state.breeding.firstEggFoster : state.breeding.secondEggFoster;
-        },
+        (value) => value.fosterBirds,
       ),
     );
+    final breeding = ref.watch(
+      breedingUpsertControllerProvider.select(
+        (value) => value.breeding,
+      ),
+    );
+
+    final fosterId = isFirstEgg ? breeding.firstEggFosterId : breeding.secondEggFosterId;
+    final fosterBird = fosterBirds.firstWhereOrNull(
+          (e) => e.id == fosterId,
+        ) ??
+        (isFirstEgg ? breeding.firstEggFoster : breeding.secondEggFoster);
 
     final fosterEggDates = ref.watch(
       breedingUpsertControllerProvider.select(
@@ -71,9 +74,11 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
       ),
     );
 
-    final fosterId = ref.watch(
+    // fosterId is already defined above from breeding object
+
+    final fosterBreedingId = ref.watch(
       breedingUpsertControllerProvider.select(
-        (state) => isFirstEgg ? state.breeding.firstEggFosterId : state.breeding.secondEggFosterId,
+        (state) => isFirstEgg ? state.firstEggFosterBreedingId : state.secondEggFosterBreedingId,
       ),
     );
 
@@ -125,30 +130,19 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
               ? [
                   fosterBird,
                 ]
-              : null,
+              : [],
           onChanged: (birds) {
-            final current = ref
-                .read(
-                  breedingUpsertControllerProvider,
-                )
-                .breeding;
-            final newId = birds?.firstOrNull?.id;
-            controller.updateBreeding(
-              isFirstEgg
-                  ? current.copyWith(
-                      firstEggFosterId: newId,
-                      clearFirstEggFosterId: newId == null,
-                    )
-                  : current.copyWith(
-                      secondEggFosterId: newId,
-                      clearSecondEggFosterId: newId == null,
-                    ),
+            final bird = birds?.firstOrNull;
+            controller.updateFosterBird(
+              bird: bird,
+              isFirstEgg: isFirstEgg,
             );
+
             // Fetch or clear foster egg dates
-            if (newId != null) {
+            if (bird?.id != null) {
               controller.fetchFosterEggDates(
                 isFirstEgg: isFirstEgg,
-                fosterBirdId: newId,
+                fosterBirdId: bird!.id,
               );
             } else {
               controller.clearFosterEggDates(isFirstEgg: isFirstEgg);
@@ -156,13 +150,30 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
           },
         ),
         // Foster egg dates section
-        if (fosterId != null) ...[
+        if (fosterId != null && fosterId != 0) ...[
           const Gap(AppDimensions.marginOrPadding08),
           _FosterEggDatesSection(
             isLoading: isLoadingFosterDates,
             eggDates: fosterEggDates,
             localization: localization,
           ),
+          if (fosterBreedingId != null && fosterBreedingId != 0) ...[
+            const Gap(AppDimensions.marginOrPadding12),
+            SizedBox(
+              width: double.infinity,
+              child: AppButtonWidget(
+                text: localization.update,
+                onPressed: () {
+                  context.pop();
+                  context.breedingToUpsertBreeding(id: fosterBreedingId);
+                },
+                isBordered: true,
+                height: 44.0,
+                textColor: context.theme.colorScheme.primary,
+                borderColor: context.theme.colorScheme.primary.withValues(alpha: 0.3),
+              ),
+            ),
+          ],
         ],
         const Gap(AppDimensions.marginOrPadding12),
         // Hatch date - full width

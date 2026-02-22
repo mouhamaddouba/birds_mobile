@@ -144,11 +144,24 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
           updatedFosterBirds.add(breeding.secondEggFoster!);
         }
 
+        // Merge cock and hen birds from the breeding response into their respective lists
+        final updatedCockBirds = [...state.cockBirds];
+        if (breeding.cockBird != null && !updatedCockBirds.any((b) => b.id == breeding.cockBird!.id)) {
+          updatedCockBirds.add(breeding.cockBird!);
+        }
+
+        final updatedHenBirds = [...state.henBirds];
+        if (breeding.henBird != null && !updatedHenBirds.any((b) => b.id == breeding.henBird!.id)) {
+          updatedHenBirds.add(breeding.henBird!);
+        }
+
         state = state.copyWith(
           isLoading: false,
           breeding: breeding,
           isEditingMode: true,
           fosterBirds: updatedFosterBirds,
+          cockBirds: updatedCockBirds,
+          henBirds: updatedHenBirds,
         );
 
         // Fetch foster egg dates for existing foster birds
@@ -211,6 +224,46 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
     );
   }
 
+  void updateCockBird({
+    Bird? bird,
+  }) {
+    final current = state.breeding;
+    final updatedBreeding = current.copyWith(
+      cockBirdId: bird?.id ?? 0,
+      cockBird: bird,
+    );
+
+    var updatedCockBirds = [...state.cockBirds];
+    if (bird != null && !updatedCockBirds.any((b) => b.id == bird.id)) {
+      updatedCockBirds.add(bird);
+    }
+
+    state = state.copyWith(
+      breeding: updatedBreeding,
+      cockBirds: updatedCockBirds,
+    );
+  }
+
+  void updateHenBird({
+    Bird? bird,
+  }) {
+    final current = state.breeding;
+    final updatedBreeding = current.copyWith(
+      henBirdId: bird?.id ?? 0,
+      henBird: bird,
+    );
+
+    var updatedHenBirds = [...state.henBirds];
+    if (bird != null && !updatedHenBirds.any((b) => b.id == bird.id)) {
+      updatedHenBirds.add(bird);
+    }
+
+    state = state.copyWith(
+      breeding: updatedBreeding,
+      henBirds: updatedHenBirds,
+    );
+  }
+
   void updateFosterBird({
     Bird? bird,
     required bool isFirstEgg,
@@ -219,11 +272,15 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
     final updatedBreeding = isFirstEgg
         ? current.copyWith(
             firstEggFosterId: bird?.id,
+            firstEggFoster: bird,
             clearFirstEggFosterId: bird == null,
+            clearFirstEggFoster: bird == null,
           )
         : current.copyWith(
             secondEggFosterId: bird?.id,
+            secondEggFoster: bird,
             clearSecondEggFosterId: bird == null,
+            clearSecondEggFoster: bird == null,
           );
 
     var updatedFosterBirds = [...state.fosterBirds];
@@ -255,12 +312,15 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
       onSuccess: (dynamic data) {
         final responseData = data['data'];
         final eggDates = (responseData['egg_dates'] as List?)?.map((e) => e.toString()).toList() ?? [];
+        final breedingId = int.tryParse(responseData['breeding_id']?.toString() ?? '');
 
         state = state.copyWith(
           firstEggFosterEggDates: isFirstEgg ? eggDates : null,
           secondEggFosterEggDates: isFirstEgg ? null : eggDates,
           isLoadingFirstEggFosterDates: isFirstEgg ? false : null,
           isLoadingSecondEggFosterDates: isFirstEgg ? null : false,
+          firstEggFosterBreedingId: isFirstEgg ? breedingId : null,
+          secondEggFosterBreedingId: isFirstEgg ? null : breedingId,
         );
       },
       onError: (key, errorMessage) {
@@ -276,6 +336,8 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
     state = state.copyWith(
       firstEggFosterEggDates: isFirstEgg ? [] : null,
       secondEggFosterEggDates: isFirstEgg ? null : [],
+      firstEggFosterBreedingId: isFirstEgg ? 0 : null,
+      secondEggFosterBreedingId: isFirstEgg ? null : 0,
     );
   }
 

@@ -19,6 +19,8 @@ class BreedingUpsertUiState {
   final List<String> secondEggFosterEggDates;
   final bool isLoadingFirstEggFosterDates;
   final bool isLoadingSecondEggFosterDates;
+  final int? firstEggFosterBreedingId;
+  final int? secondEggFosterBreedingId;
 
   BreedingUpsertUiState({
     required this.isLoading,
@@ -34,6 +36,8 @@ class BreedingUpsertUiState {
     this.secondEggFosterEggDates = const [],
     this.isLoadingFirstEggFosterDates = false,
     this.isLoadingSecondEggFosterDates = false,
+    this.firstEggFosterBreedingId,
+    this.secondEggFosterBreedingId,
   });
 
   factory BreedingUpsertUiState.defaultObj() => BreedingUpsertUiState(
@@ -61,6 +65,8 @@ class BreedingUpsertUiState {
     List<String>? secondEggFosterEggDates,
     bool? isLoadingFirstEggFosterDates,
     bool? isLoadingSecondEggFosterDates,
+    int? firstEggFosterBreedingId,
+    int? secondEggFosterBreedingId,
   }) {
     return BreedingUpsertUiState(
       isLoading: isLoading ?? this.isLoading,
@@ -76,6 +82,8 @@ class BreedingUpsertUiState {
       secondEggFosterEggDates: secondEggFosterEggDates ?? this.secondEggFosterEggDates,
       isLoadingFirstEggFosterDates: isLoadingFirstEggFosterDates ?? this.isLoadingFirstEggFosterDates,
       isLoadingSecondEggFosterDates: isLoadingSecondEggFosterDates ?? this.isLoadingSecondEggFosterDates,
+      firstEggFosterBreedingId: firstEggFosterBreedingId ?? this.firstEggFosterBreedingId,
+      secondEggFosterBreedingId: secondEggFosterBreedingId ?? this.secondEggFosterBreedingId,
     );
   }
 }

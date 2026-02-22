@@ -31,6 +31,8 @@ class Bird {
 
   final Bird? sire;
   final Bird? dam;
+  final List<FosterHistory>? fosterHistory;
+  final List<FosterYoungster>? fosterYoungsters;
 
   Bird({
     required this.id,
@@ -61,6 +63,8 @@ class Bird {
     required this.images,
     required this.sire,
     required this.dam,
+    required this.fosterHistory,
+    required this.fosterYoungsters,
   });
 
   factory Bird.fromJson(
@@ -137,6 +141,8 @@ class Bird {
               json['dam'],
             )
           : null,
+      fosterHistory: (json['foster_history'] as List?)?.map((e) => FosterHistory.fromJson(e)).toList(),
+      fosterYoungsters: (json['foster_youngsters'] as List?)?.map((e) => FosterYoungster.fromJson(e)).toList(),
     );
   }
 
@@ -170,6 +176,8 @@ class Bird {
       'images': images.map((e) => e.toJson()).toList(),
       'sire': sire?.toJson(),
       'dam': dam?.toJson(),
+      'foster_history': fosterHistory?.map((e) => e.toJson()).toList(),
+      'foster_youngsters': fosterYoungsters?.map((e) => e.toJson()).toList(),
     };
   }
 
@@ -203,6 +211,8 @@ class Bird {
     List<Image>? images,
     Bird? sire,
     Bird? dam,
+    List<FosterHistory>? fosterHistory,
+    List<FosterYoungster>? fosterYoungsters,
   }) {
     return Bird(
       id: id ?? this.id,
@@ -233,6 +243,8 @@ class Bird {
       images: images ?? this.images,
       sire: sire ?? this.sire,
       dam: dam ?? this.dam,
+      fosterHistory: fosterHistory ?? this.fosterHistory,
+      fosterYoungsters: fosterYoungsters ?? this.fosterYoungsters,
     );
   }
 
@@ -265,6 +277,8 @@ class Bird {
         images: [],
         damId: null,
         sireId: null,
+        fosterHistory: null,
+        fosterYoungsters: null,
       );
 }
 
@@ -541,3 +555,144 @@ class Image {
 //         updatedAt: DateTime.now().toIso8601String(),
 //       );
 // }
+
+class BirdParentInfo {
+  final int id;
+  final String? ringNumber;
+
+  BirdParentInfo({required this.id, required this.ringNumber});
+
+  factory BirdParentInfo.fromJson(Map<String, dynamic> json) {
+    return BirdParentInfo(
+      id: json['id'],
+      ringNumber: json['ring_number']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'ring_number': ringNumber,
+    };
+  }
+}
+
+class FosterHistory {
+  final int id;
+  final int breedingSeason;
+  final BirdParentInfo? cockBird;
+  final BirdParentInfo? henBird;
+  final String? eggType;
+  final String? eggDate;
+  final String? hatchDate;
+  final String? pairStatus;
+
+  FosterHistory({
+    required this.id,
+    required this.breedingSeason,
+    required this.cockBird,
+    required this.henBird,
+    required this.eggType,
+    required this.eggDate,
+    required this.hatchDate,
+    required this.pairStatus,
+  });
+
+  factory FosterHistory.fromJson(Map<String, dynamic> json) {
+    return FosterHistory(
+      id: json['id'],
+      breedingSeason: json['breeding_season'],
+      cockBird: json['cock_bird'] != null ? BirdParentInfo.fromJson(json['cock_bird']) : null,
+      henBird: json['hen_bird'] != null ? BirdParentInfo.fromJson(json['hen_bird']) : null,
+      eggType: json['egg_type'],
+      eggDate: json['egg_date'],
+      hatchDate: json['hatch_date'],
+      pairStatus: json['pair_status'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'breeding_season': breedingSeason,
+      'cock_bird': cockBird?.toJson(),
+      'hen_bird': henBird?.toJson(),
+      'egg_type': eggType,
+      'egg_date': eggDate,
+      'hatch_date': hatchDate,
+      'pair_status': pairStatus,
+    };
+  }
+}
+
+class FosterYoungster {
+  final String? chick;
+  final Bird? youngster;
+  final BreedingRecordInfo? breedingRecord;
+  final String? eggType;
+  final String? hatchDate;
+  final String? eggDate;
+
+  FosterYoungster({
+    required this.chick,
+    required this.youngster,
+    required this.breedingRecord,
+    required this.eggType,
+    required this.hatchDate,
+    required this.eggDate,
+  });
+
+  factory FosterYoungster.fromJson(Map<String, dynamic> json) {
+    return FosterYoungster(
+      chick: json['chick'],
+      youngster: json['youngster'] != null ? Bird.fromJson(json['youngster']) : null,
+      breedingRecord: json['breeding_record'] != null ? BreedingRecordInfo.fromJson(json['breeding_record']) : null,
+      eggType: json['egg_type'],
+      hatchDate: json['hatch_date'],
+      eggDate: json['egg_date'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'chick': chick,
+      'youngster': youngster?.toJson(),
+      'breeding_record': breedingRecord?.toJson(),
+      'egg_type': eggType,
+      'hatch_date': hatchDate,
+      'egg_date': eggDate,
+    };
+  }
+}
+
+class BreedingRecordInfo {
+  final int id;
+  final int breedingSeason;
+  final BirdParentInfo? cockBird;
+  final BirdParentInfo? henBird;
+
+  BreedingRecordInfo({
+    required this.id,
+    required this.breedingSeason,
+    required this.cockBird,
+    required this.henBird,
+  });
+
+  factory BreedingRecordInfo.fromJson(Map<String, dynamic> json) {
+    return BreedingRecordInfo(
+      id: json['id'],
+      breedingSeason: json['breeding_season'],
+      cockBird: json['cock_bird'] != null ? BirdParentInfo.fromJson(json['cock_bird']) : null,
+      henBird: json['hen_bird'] != null ? BirdParentInfo.fromJson(json['hen_bird']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'breeding_season': breedingSeason,
+      'cock_bird': cockBird?.toJson(),
+      'hen_bird': henBird?.toJson(),
+    };
+  }
+}

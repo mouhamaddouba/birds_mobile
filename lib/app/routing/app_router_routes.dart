@@ -7,7 +7,11 @@ import 'package:birds_mobile/app/features/@application/articles/presentation/art
 import 'package:birds_mobile/app/features/@application/auth/presentation/forget_password/forget_password_page.dart';
 import 'package:birds_mobile/app/features/@application/auth/presentation/login/login_page.dart';
 import 'package:birds_mobile/app/features/@application/auth/presentation/register/register_page.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/bird_upsert_controller.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/bird_upsert_page.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
+import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_upsert/breeding_upsert_controller.dart';
+import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_upsert/providers/breeding_upsert_controller_provider.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccines/vaccines_page.dart';
 import 'package:birds_mobile/app/features/@application/dosage_tasks/presentation/dosage_tasks/dosage_tasks_page.dart';
 import 'package:birds_mobile/app/features/@application/dosage_tasks/presentation/dosage_task_details/dosage_task_details_page.dart';
@@ -16,6 +20,7 @@ import 'package:birds_mobile/app/features/@application/pedigree/presentation/ped
 import 'package:birds_mobile/app/features/@application/pedigree/presentation/pedigree_list/pedigree_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../features/@application/birds/birds/models/bird.dart';
 import '../features/@application/breeding/presentation/breeding_list/breeding_list_page.dart';
@@ -124,9 +129,16 @@ abstract class AppRouterRoutes {
           final id = extra[AppRouterKeys.id] as int?;
           final isFoster = extra[AppRouterKeys.isFoster] as bool;
 
-          return BirdUpsertPage(
-            id: id,
-            isFoster: isFoster,
+          return ProviderScope(
+            overrides: [
+              birdUpsertControllerProvider.overrideWith(
+                () => BirdUpsertController(),
+              ),
+            ],
+            child: BirdUpsertPage(
+              id: id,
+              isFoster: isFoster,
+            ),
           );
         }
 
@@ -390,18 +402,23 @@ abstract class AppRouterRoutes {
         BuildContext context,
         GoRouterState state,
       ) {
+        int? id;
+
         if (state.extra != null && state.extra is Map<String, dynamic>) {
           final extra = state.extra as Map<String, dynamic>;
 
-          final id = extra[AppRouterKeys.id] as int?;
-
-          return BreedingUpsertPage(
-            id: id,
-          );
+          id = extra[AppRouterKeys.id] as int?;
         }
 
-        return const BreedingUpsertPage(
-          id: null,
+        return ProviderScope(
+          overrides: [
+            breedingUpsertControllerProvider.overrideWith(
+              () => BreedingUpsertController(),
+            ),
+          ],
+          child: BreedingUpsertPage(
+            id: id,
+          ),
         );
       },
     ),

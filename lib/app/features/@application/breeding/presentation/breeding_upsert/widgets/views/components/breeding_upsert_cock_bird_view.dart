@@ -47,14 +47,9 @@ class BreedingUpsertCockBirdView extends ConsumerWidget {
               ]
             : [],
         onChanged: (birds) {
-          if (birds != null && birds.isNotEmpty) {
-            final current = ref.read(breedingUpsertControllerProvider).breeding;
-            controller.updateBreeding(
-              current.copyWith(
-                cockBirdId: birds.first.id,
-              ),
-            );
-          }
+          controller.updateCockBird(
+            bird: birds?.firstOrNull,
+          );
         },
       ),
     );

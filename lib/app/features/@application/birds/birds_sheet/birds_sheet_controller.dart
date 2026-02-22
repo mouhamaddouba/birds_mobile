@@ -267,6 +267,8 @@ class BirdsSheetController extends AutoDisposeNotifier<BirdsSheetUiState> {
                   images: element.images,
                   sire: element.sire,
                   dam: element.dam,
+                  fosterHistory: element.fosterHistory,
+                  fosterYoungsters: element.fosterYoungsters,
                 ),
                 isSelected: state.selectedIds.contains(
                   element.id,

@@ -6,6 +6,7 @@ import '../core/values/app_dimensions.dart';
 
 class AppBottomSheetTemplateWidget extends StatelessWidget {
   final Widget? header;
+  final Widget? action;
   final Widget content;
   final double? maxHeight;
   final double heightHeaderOffset;
@@ -15,6 +16,7 @@ class AppBottomSheetTemplateWidget extends StatelessWidget {
   const AppBottomSheetTemplateWidget({
     super.key,
     this.header,
+    this.action,
     required this.content,
     this.maxHeight,
     this.heightHeaderOffset = AppDimensions.zero,
@@ -74,9 +76,20 @@ class AppBottomSheetTemplateWidget extends StatelessWidget {
                 // ),
 
                 // Header
-                if (header != null)
-                  header!.addMargin(
-                    bottom: AppDimensions.marginOrPadding10,
+                if (header != null || action != null)
+                  Row(
+                    children: [
+                      if (header != null)
+                        Expanded(
+                          child: header!.addMargin(
+                            bottom: AppDimensions.marginOrPadding10,
+                          ),
+                        ),
+                      if (action != null)
+                        action!.addMargin(
+                          bottom: AppDimensions.marginOrPadding10,
+                        ),
+                    ],
                   ),
 
                 // Content

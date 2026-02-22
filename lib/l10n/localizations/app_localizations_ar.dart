@@ -800,4 +800,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cage => 'القفص';
+
+  @override
+  String get fosterHistory => 'تاريخ التبني';
+
+  @override
+  String get fosteredYoungsters => 'الفراخ المتبناة';
+
+  @override
+  String get eggType => 'نوع البيضة';
+
+  @override
+  String get biologicalParents => 'الوالدان البيولوجيان';
+
+  @override
+  String get youngster => 'فرخ';
+
+  @override
+  String get birdNumber => 'رقم الطائر';
+
+  @override
+  String get eggs => 'البيض';
+
+  @override
+  String get egg => 'بيضة';
+
+  @override
+  String get fosterCage => 'قفص الحاضن';
+
+  @override
+  String get editEggInfo => 'تعديل معلومات البيضة';
+
+  @override
+  String get addYoungsterData => 'إضافة بيانات الفرخ';
+
+  @override
+  String get birdRole => 'دور الطائر';
+
+  @override
+  String get hatchDates => 'تواريخ الفقس';
+
+  @override
+  String get firstHatch => 'الفقس الأول:';
+
+  @override
+  String get secondHatch => 'الفقس الثاني:';
+
+  @override
+  String get firstEggColon => 'البيضة الأولى:';
+
+  @override
+  String get secondEggColon => 'البيضة الثانية:';
+
+  @override
+  String get breedingPair => 'زوج التزاوج';
+
+  @override
+  String get hatchingSeason => 'موسم التفريخ';
+
+  @override
+  String get update => 'تحديث';
 }

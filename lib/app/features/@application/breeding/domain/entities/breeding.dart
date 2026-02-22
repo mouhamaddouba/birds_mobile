@@ -24,6 +24,8 @@ class Breeding {
   final Bird? henBird;
   final Bird? firstEggFoster;
   final Bird? secondEggFoster;
+  final Bird? youngster1;
+  final Bird? youngster2;
 
   Breeding({
     required this.id,
@@ -48,6 +50,8 @@ class Breeding {
     this.henBird,
     this.firstEggFoster,
     this.secondEggFoster,
+    this.youngster1,
+    this.youngster2,
   });
 
   factory Breeding.defaultObj() => Breeding(
@@ -92,7 +96,11 @@ class Breeding {
     Bird? cockBird,
     Bird? henBird,
     Bird? firstEggFoster,
+    bool clearFirstEggFoster = false,
     Bird? secondEggFoster,
+    bool clearSecondEggFoster = false,
+    Bird? youngster1,
+    Bird? youngster2,
   }) {
     return Breeding(
       id: id ?? this.id,
@@ -115,8 +123,10 @@ class Breeding {
       youngstersCount: youngstersCount ?? this.youngstersCount,
       cockBird: cockBird ?? this.cockBird,
       henBird: henBird ?? this.henBird,
-      firstEggFoster: firstEggFoster ?? this.firstEggFoster,
-      secondEggFoster: secondEggFoster ?? this.secondEggFoster,
+      firstEggFoster: clearFirstEggFoster ? null : (firstEggFoster ?? this.firstEggFoster),
+      secondEggFoster: clearSecondEggFoster ? null : (secondEggFoster ?? this.secondEggFoster),
+      youngster1: youngster1 ?? this.youngster1,
+      youngster2: youngster2 ?? this.youngster2,
     );
   }
 
@@ -146,6 +156,8 @@ class Breeding {
       henBird: json['hen_bird'] != null ? Bird.fromJson(json['hen_bird']) : null,
       firstEggFoster: json['first_egg_foster'] != null ? Bird.fromJson(json['first_egg_foster']) : null,
       secondEggFoster: json['second_egg_foster'] != null ? Bird.fromJson(json['second_egg_foster']) : null,
+      youngster1: json['youngster1'] != null ? Bird.fromJson(json['youngster1']) : null,
+      youngster2: json['youngster2'] != null ? Bird.fromJson(json['youngster2']) : null,
     );
   }
 }

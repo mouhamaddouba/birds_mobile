@@ -1669,6 +1669,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cage'**
   String get cage;
+
+  /// No description provided for @fosterHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Foster History'**
+  String get fosterHistory;
+
+  /// No description provided for @fosteredYoungsters.
+  ///
+  /// In en, this message translates to:
+  /// **'Fostered Youngsters'**
+  String get fosteredYoungsters;
+
+  /// No description provided for @eggType.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg Type'**
+  String get eggType;
+
+  /// No description provided for @biologicalParents.
+  ///
+  /// In en, this message translates to:
+  /// **'Biological Parents'**
+  String get biologicalParents;
+
+  /// No description provided for @youngster.
+  ///
+  /// In en, this message translates to:
+  /// **'Youngster'**
+  String get youngster;
+
+  /// No description provided for @birdNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird Number'**
+  String get birdNumber;
+
+  /// No description provided for @eggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get eggs;
+
+  /// No description provided for @egg.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg'**
+  String get egg;
+
+  /// No description provided for @fosterCage.
+  ///
+  /// In en, this message translates to:
+  /// **'Foster Cage'**
+  String get fosterCage;
+
+  /// No description provided for @editEggInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Egg Info'**
+  String get editEggInfo;
+
+  /// No description provided for @addYoungsterData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Youngster Data'**
+  String get addYoungsterData;
+
+  /// No description provided for @birdRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird Role'**
+  String get birdRole;
+
+  /// No description provided for @hatchDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Hatch Dates'**
+  String get hatchDates;
+
+  /// No description provided for @firstHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'First Hatch:'**
+  String get firstHatch;
+
+  /// No description provided for @secondHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Hatch:'**
+  String get secondHatch;
+
+  /// No description provided for @firstEggColon.
+  ///
+  /// In en, this message translates to:
+  /// **'First Egg:'**
+  String get firstEggColon;
+
+  /// No description provided for @secondEggColon.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Egg:'**
+  String get secondEggColon;
+
+  /// No description provided for @breedingPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Breeding Pair'**
+  String get breedingPair;
+
+  /// No description provided for @hatchingSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Hatching Season'**
+  String get hatchingSeason;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

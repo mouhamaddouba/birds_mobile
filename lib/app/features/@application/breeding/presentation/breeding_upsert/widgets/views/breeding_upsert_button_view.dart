@@ -38,7 +38,9 @@ class BreedingUpsertButtonView extends ConsumerWidget {
                     );
                     controller.upsert(
                       onSuccess: () async {
-                        // Success handled in controller usually via pop
+                        if (context.mounted) {
+                          Navigator.of(context).pop();
+                        }
                       },
                       onFailure: (
                         message,

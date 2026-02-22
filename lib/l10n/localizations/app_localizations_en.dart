@@ -800,4 +800,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cage => 'Cage';
+
+  @override
+  String get fosterHistory => 'Foster History';
+
+  @override
+  String get fosteredYoungsters => 'Fostered Youngsters';
+
+  @override
+  String get eggType => 'Egg Type';
+
+  @override
+  String get biologicalParents => 'Biological Parents';
+
+  @override
+  String get youngster => 'Youngster';
+
+  @override
+  String get birdNumber => 'Bird Number';
+
+  @override
+  String get eggs => 'Eggs';
+
+  @override
+  String get egg => 'Egg';
+
+  @override
+  String get fosterCage => 'Foster Cage';
+
+  @override
+  String get editEggInfo => 'Edit Egg Info';
+
+  @override
+  String get addYoungsterData => 'Add Youngster Data';
+
+  @override
+  String get birdRole => 'Bird Role';
+
+  @override
+  String get hatchDates => 'Hatch Dates';
+
+  @override
+  String get firstHatch => 'First Hatch:';
+
+  @override
+  String get secondHatch => 'Second Hatch:';
+
+  @override
+  String get firstEggColon => 'First Egg:';
+
+  @override
+  String get secondEggColon => 'Second Egg:';
+
+  @override
+  String get breedingPair => 'Breeding Pair';
+
+  @override
+  String get hatchingSeason => 'Hatching Season';
+
+  @override
+  String get update => 'Update';
 }

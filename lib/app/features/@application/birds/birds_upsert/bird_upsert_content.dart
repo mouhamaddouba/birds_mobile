@@ -3,11 +3,13 @@ import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widget
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/widgets/views/bird_upsert_images_view.dart';
 import 'package:birds_mobile/app/global_widgets/app_progress_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'providers/bird_upsert_controller_provider.dart';
-import 'widgets/views/bird_list_upsert_images_view.dart';
+import 'widgets/views/bird_upsert_foster_history_view.dart';
+import 'widgets/views/bird_upsert_foster_youngsters_view.dart';
 
 class BirdUpsertContent extends ConsumerWidget {
   const BirdUpsertContent({
@@ -41,8 +43,19 @@ class BirdUpsertContent extends ConsumerWidget {
           // Form
           BirdUpsertFormView(),
 
+          // Foster History
+          BirdUpsertFosterHistoryView(),
+
+          // Fostered Youngsters
+          BirdUpsertFosterYoungstersView(),
+
+          // Space before button
+          const Gap(20),
+
           // Button
           BirdUpsertButtonView(),
+
+          const Gap(20),
         ],
       ),
     );

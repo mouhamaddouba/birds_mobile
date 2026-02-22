@@ -8,12 +8,15 @@ import 'components/breeding_upsert_box_view.dart';
 import 'components/breeding_upsert_cock_bird_view.dart';
 import 'components/breeding_upsert_compatibility_notes_view.dart';
 import 'components/breeding_upsert_egg_section_view.dart';
+import 'components/breeding_upsert_eggs_table_view.dart';
 import 'components/breeding_upsert_general_notes_view.dart';
 import 'components/breeding_upsert_health_observations_view.dart';
 import 'components/breeding_upsert_hen_bird_view.dart';
 import 'components/breeding_upsert_pair_date_view.dart';
 import 'components/breeding_upsert_pair_status_view.dart';
 import 'components/breeding_upsert_season_view.dart';
+import 'components/breeding_upsert_youngsters_table_view.dart';
+import '../../providers/breeding_upsert_controller_provider.dart';
 
 class BreedingUpsertFormView extends ConsumerWidget {
   const BreedingUpsertFormView({super.key});
@@ -23,6 +26,8 @@ class BreedingUpsertFormView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
+    final id = ref.watch(breedingUpsertControllerProvider.select((value) => value.id));
+
     return Padding(
       padding: const EdgeInsets.all(
         AppDimensions.marginOrPadding16,
@@ -61,6 +66,7 @@ class BreedingUpsertFormView extends ConsumerWidget {
             AppDimensions.marginOrPadding16,
           ),
 
+          // if (id == null) ...[
           // First Egg
           const BreedingUpsertEggSectionView(
             isFirstEgg: true,
@@ -78,6 +84,7 @@ class BreedingUpsertFormView extends ConsumerWidget {
           const Gap(
             AppDimensions.marginOrPadding16,
           ),
+          // ],
 
           const BreedingUpsertHealthObservationsView(),
           // Space
@@ -99,6 +106,10 @@ class BreedingUpsertFormView extends ConsumerWidget {
           const Gap(
             AppDimensions.marginOrPadding16,
           ),
+          if (id != null) ...[
+            const BreedingUpsertEggsTableView(),
+            const BreedingUpsertYoungstersTableView(),
+          ],
         ],
       ),
     );
