@@ -42,8 +42,8 @@ class AppDefaultDialogWidget extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) {
-    final textCancelTemp = textCancel ?? 'إلغاء';
-    final textConfirmTemp = textOk ?? 'موافق';
+    final textCancelTemp = textCancel ?? context.localization.cancel;
+    final textConfirmTemp = textOk ?? context.localization.ok;
 
     final paddingCancelFactor = textCancelTemp.length < 5 ? 2 : 1;
     final paddingConfirmFactor = textConfirmTemp.length < 5 ? 2 : 1;

@@ -7,6 +7,8 @@ import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
 import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/values/constants/app_urls.dart';
+import 'package:birds_mobile/app/routing/app_router_utils.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'ui/app_contact_ui_state.dart';
 
 class AppContactController extends AutoDisposeNotifier<AppContactUiState> {
@@ -68,10 +70,11 @@ class AppContactController extends AutoDisposeNotifier<AppContactUiState> {
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final context = AppRouterUtils.router.routerDelegate.navigatorKey.currentContext!;
     var validationMessage = '';
 
     if (state.message.isEmpty) {
-      validationMessage += '- الرسالة مطلوبة.';
+      validationMessage += '- ${context.localization.messageRequired}';
       validationMessage += '\n';
     }
 

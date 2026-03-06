@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 
 import 'bird_upsert_content.dart';
 import 'providers/bird_upsert_controller_provider.dart';
@@ -13,11 +14,17 @@ import 'widgets/views/bird_upsert_app_bar_view.dart';
 class BirdUpsertPage extends ConsumerStatefulWidget {
   final int? id;
   final bool isFoster;
+  final int? year;
+  final Bird? sire;
+  final Bird? dam;
 
   const BirdUpsertPage({
     super.key,
     required this.id,
     required this.isFoster,
+    this.year,
+    this.sire,
+    this.dam,
   });
 
   @override
@@ -37,6 +44,9 @@ class _BirdUpsertPageState extends ConsumerState<BirdUpsertPage> {
         controller.afterViewReady(
           id: widget.id,
           isFoster: widget.isFoster,
+          year: widget.year,
+          sire: widget.sire,
+          dam: widget.dam,
           onFailure: (
             String message,
             DialogTypeEnum dialogTypeEnum,

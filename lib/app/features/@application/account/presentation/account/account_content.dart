@@ -117,16 +117,16 @@ class AccountContent extends ConsumerWidget {
                   AppDividerWidget(),
 
                   // Contact
-                  _getAccountItemWidget(
-                    iconPath: AppAssets.call,
-                    title: context.localization.contactUs,
-                    onTap: () {
-                      context.accountToAppContact();
-                    },
-                  ),
+                  // _getAccountItemWidget(
+                  //   iconPath: AppAssets.call,
+                  //   title: context.localization.contactUs,
+                  //   onTap: () {
+                  //     context.accountToAppContact();
+                  //   },
+                  // ),
 
                   // Divider
-                  AppDividerWidget(),
+                  // AppDividerWidget(),
 
                   AppSettingsLanguagesView(),
 

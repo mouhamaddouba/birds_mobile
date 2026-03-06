@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
@@ -103,6 +104,7 @@ class BreedingListFilterView extends ConsumerWidget {
               context: context,
               ref: ref,
               season: state.selectedSeason ?? DateTime.now().year,
+              boxLimit: state.boxLimit,
             );
           },
         ),
@@ -114,16 +116,23 @@ class BreedingListFilterView extends ConsumerWidget {
     required BuildContext context,
     required WidgetRef ref,
     required int season,
+    int? boxLimit,
   }) {
-    final textController = TextEditingController();
+    final textController = TextEditingController(
+      text: boxLimit?.toString() ?? '',
+    );
 
     showDialog(
       context: context,
-      builder: (dialogContext) {
+      builder: (
+        dialogContext,
+      ) {
         return AppDefaultDialogWidget(
-          title: context.localization.setBoxLimitForSeason(season.toString()),
+          title: context.localization.setBoxLimitForSeason(
+            season.toString(),
+          ),
           onClose: () {
-            Navigator.of(dialogContext).pop();
+            context.pop();
           },
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -134,9 +143,12 @@ class BreedingListFilterView extends ConsumerWidget {
                 fontSize: AppDimensions.fontSize14,
                 fontWeight: FontWeight.w500,
               ),
-              const Gap(AppDimensions.marginOrPadding08),
+              const Gap(
+                AppDimensions.marginOrPadding08,
+              ),
               AppTextFieldWidget(
                 textController: textController,
+                text: boxLimit?.toString() ?? '',
                 keyboardType: TextInputType.number,
                 hintText: context.localization.typeHere,
                 backgroundColor: context.theme.scaffoldBackgroundColor,
@@ -146,18 +158,23 @@ class BreedingListFilterView extends ConsumerWidget {
           textCancel: context.localization.cancel,
           textOk: context.localization.save,
           onCancel: () {
-            Navigator.of(dialogContext).pop();
+            context.pop();
           },
           onOk: () {
-            final limit = int.tryParse(textController.text);
+            final limit = int.tryParse(
+              textController.text,
+            );
             if (limit != null) {
-              Navigator.of(dialogContext).pop();
+              context.pop();
               final controller = ref.read(
                 breedingListControllerProvider.notifier,
               );
               controller.setBoxLimit(
                 limit,
-                onFailure: (message, dialogTypeEnum) async {
+                onFailure: (
+                  message,
+                  dialogTypeEnum,
+                ) async {
                   await context.showAlertDialog(
                     message: message,
                     dialogTypeEnum: dialogTypeEnum,

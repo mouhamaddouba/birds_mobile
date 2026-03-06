@@ -341,7 +341,7 @@ abstract class AppUrls {
 
   ///endregion Auth
 
-  static String get accountUpdate => 'account/update';
+  static String get accountUpdate => 'user/profile';
 
   static String get sendMessage => 'sendMessage';
 

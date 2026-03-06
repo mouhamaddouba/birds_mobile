@@ -1,3 +1,5 @@
+// ignore_for_file: unused_import
+
 import 'dart:io';
 
 import 'package:birds_mobile/app/features/@application/birds/birds_upsert/providers/bird_upsert_controller_provider.dart';
@@ -64,6 +66,12 @@ class BirdUpsertImagesView extends HookConsumerWidget {
       ),
     );
 
+    final primaryImageIndex = ref.watch(
+      birdUpsertControllerProvider.select(
+        (value) => value.primaryImageIndex,
+      ),
+    );
+
     // final images = [
     //   ...bird.images.map(
     //     (element) => element.imagePath,
@@ -115,8 +123,9 @@ class BirdUpsertImagesView extends HookConsumerWidget {
 
         // Images
         AppContainerWidget(
-          height: AppDimensions.width80,
+          height: AppDimensions.height100,
           padding: EdgeInsets.zero,
+          color: Colors.transparent,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
@@ -154,9 +163,23 @@ class BirdUpsertImagesView extends HookConsumerWidget {
 
               final isUrl = calculatedIndex < bird.images.length;
               final path = isUrl ? bird.images[calculatedIndex].imagePath.toUrl : imagesToUpload[calculatedIndex - bird.images.length].path;
+              final isPrimary = (primaryImageIndex ?? 0) == calculatedIndex;
 
               return BirdImageWidget(
                 image: path,
+                isPrimary: isPrimary,
+                isSelected: isPrimary,
+                onTap: !isEditingMode
+                    ? null
+                    : () {
+                        ref
+                            .read(
+                              birdUpsertControllerProvider.notifier,
+                            )
+                            .updatePrimaryImage(
+                              index: calculatedIndex,
+                            );
+                      },
                 onClearTap: !isEditingMode
                     ? null
                     : () {

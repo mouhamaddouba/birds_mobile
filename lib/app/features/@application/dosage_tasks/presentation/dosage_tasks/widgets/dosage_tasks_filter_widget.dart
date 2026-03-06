@@ -38,28 +38,28 @@ class DosageTasksFilterWidget extends ConsumerWidget {
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String?>(
                   value: statusFilter,
-                  hint: const Text('All Statuses'),
+                  hint: Text(context.localization.allStatuses),
                   isExpanded: true,
-                  items: const [
+                  items: [
                     DropdownMenuItem<String?>(
                       value: null,
-                      child: Text('All Statuses'),
+                      child: Text(context.localization.allStatuses),
                     ),
                     DropdownMenuItem<String?>(
                       value: 'pending',
-                      child: Text('Pending'),
+                      child: Text(context.localization.statusPending),
                     ),
                     DropdownMenuItem<String?>(
                       value: 'completed',
-                      child: Text('Completed'),
+                      child: Text(context.localization.statusCompleted),
                     ),
                     DropdownMenuItem<String?>(
                       value: 'overdue',
-                      child: Text('Overdue'),
+                      child: Text(context.localization.statusOverdue),
                     ),
                     DropdownMenuItem<String?>(
                       value: 'skipped',
-                      child: Text('Skipped'),
+                      child: Text(context.localization.statusSkipped),
                     ),
                   ],
                   onChanged: (value) {

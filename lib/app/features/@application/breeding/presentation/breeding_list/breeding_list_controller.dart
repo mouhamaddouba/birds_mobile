@@ -50,7 +50,11 @@ class BreedingListController extends AutoDisposeNotifier<BreedingListUiState> {
     );
 
     // Simulate API call
-    await Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(
+      const Duration(
+        seconds: 1,
+      ),
+    );
 
     final apiCaller = ref.read(
       apiCallerProvider,
@@ -60,14 +64,23 @@ class BreedingListController extends AutoDisposeNotifier<BreedingListUiState> {
     String url;
 
     if (state.selectedBird != null) {
-      url = AppUrls.breedingByBird(state.selectedBird!.id, season);
+      url = AppUrls.breedingByBird(
+        state.selectedBird!.id,
+        season,
+      );
     } else {
-      url = AppUrls.breedingGetAll(season);
+      url = AppUrls.breedingGetAll(
+        season,
+      );
     }
 
     await apiCaller.get(
       url: url,
-      token: await ref.read(authServiceProvider).token,
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
       onSuccess: (
         dynamic data,
       ) async {
@@ -97,19 +110,22 @@ class BreedingListController extends AutoDisposeNotifier<BreedingListUiState> {
             int.tryParse(stats?['total_youngsters']?.toString() ?? '') ?? breedingRecords.fold<int>(0, (sum, item) => sum + (item.youngstersCount));
         final avgYoungstersPerPair =
             double.tryParse(stats?['avg_youngsters_per_pair']?.toString() ?? '') ?? (totalPairs > 0 ? totalYoungsters / totalPairs : 0.0);
+        final boxLimit = int.tryParse(data['data']?['box_limit']?.toString() ?? '');
 
         final List<dynamic> bestPairsRaw = data['data']?['best_pairs'] ?? [];
-        final bestPairs = bestPairsRaw.map((e) => BestPair.fromJson(e)).toList();
+        final bestPairs = bestPairsRaw
+            .map(
+              (e) => BestPair.fromJson(
+                e,
+              ),
+            )
+            .toList();
 
-        // Extract available seasons from data if possible
-        final List<int> derivedSeasons = breedingRecords.map((e) => e.breedingSeason).toSet().toList()..sort((a, b) => b.compareTo(a));
-        if (derivedSeasons.isEmpty) {
-          derivedSeasons.addAll([
-            2024,
-            2025,
-            2026,
-          ]);
-        }
+        final int currentYearRaw = int.tryParse(data['data']?['current_year']?.toString() ?? '') ?? DateTime.now().year;
+
+        final List<int> derivedSeasons = [
+          for (int i = currentYearRaw; i >= 2016; i--) i,
+        ];
 
         state = state.copyWith(
           isLoading: false,
@@ -119,7 +135,8 @@ class BreedingListController extends AutoDisposeNotifier<BreedingListUiState> {
           avgYoungstersPerPair: avgYoungstersPerPair,
           bestPairs: bestPairs,
           seasons: derivedSeasons,
-          selectedSeason: state.selectedSeason ?? (derivedSeasons.isNotEmpty ? derivedSeasons.first : null),
+          selectedSeason: state.selectedSeason ?? currentYearRaw,
+          boxLimit: boxLimit,
         );
       },
       onError: (

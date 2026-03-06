@@ -27,6 +27,7 @@ class AppButtonWidget extends StatelessWidget {
   final EdgeInsetsDirectional? padding;
   final Gradient? gradient;
   final bool isGradient;
+  final bool isLoading;
 
   const AppButtonWidget({
     super.key,
@@ -48,6 +49,7 @@ class AppButtonWidget extends StatelessWidget {
     this.padding = EdgeInsetsDirectional.zero,
     this.gradient,
     this.isGradient = false,
+    this.isLoading = false,
   });
 
   @override
@@ -56,7 +58,7 @@ class AppButtonWidget extends StatelessWidget {
   ) {
     return AppRippleWidget(
       radius: radius ?? AppDimensions.radius50,
-      onTap: disabled ? null : onPressed,
+      onTap: (disabled || isLoading) ? null : onPressed,
       onPressedColor: AppColors.gray01.withOpacity(
         AppConstants.opacity_02,
       ),
@@ -90,52 +92,63 @@ class AppButtonWidget extends StatelessWidget {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Space
-            if (icon == null && isaAfterTextIconExpanded)
-              Gap(
-                AppDimensions.marginOrPadding40,
-              ),
+          children: isLoading
+              ? [
+                  const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                ]
+              : [
+                  // Space
+                  if (icon == null && isaAfterTextIconExpanded)
+                    Gap(
+                      AppDimensions.marginOrPadding40,
+                    ),
 
-            // Icon
-            if (icon != null) icon!,
+                  // Icon
+                  if (icon != null) icon!,
 
-            // Space
-            SizedBox(
-              width: icon != null ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
-            ),
+                  // Space
+                  SizedBox(
+                    width: icon != null ? AppDimensions.marginOrPadding08 : AppDimensions.zero,
+                  ),
 
-            // Spacer
-            if (isaAfterTextIconExpanded) Spacer(),
+                  // Spacer
+                  if (isaAfterTextIconExpanded) Spacer(),
 
-            // Text
-            AppTextWidget(
-              text,
-              textColor: _getTextColor(
-                context: context,
-              ),
-              fontSize: fontSize,
-              fontWeight: fontWeight,
-            ),
+                  // Text
+                  AppTextWidget(
+                    text,
+                    textColor: _getTextColor(
+                      context: context,
+                    ),
+                    fontSize: fontSize,
+                    fontWeight: fontWeight,
+                  ),
 
-            // Space
-            if (afterTextIcon != null && !isaAfterTextIconExpanded)
-              SizedBox(
-                width: AppDimensions.marginOrPadding08,
-              ),
+                  // Space
+                  if (afterTextIcon != null && !isaAfterTextIconExpanded)
+                    SizedBox(
+                      width: AppDimensions.marginOrPadding08,
+                    ),
 
-            // Spacer
-            if (isaAfterTextIconExpanded) Spacer(),
+                  // Spacer
+                  if (isaAfterTextIconExpanded) Spacer(),
 
-            // Icon
-            if (afterTextIcon != null) afterTextIcon!,
+                  // Icon
+                  if (afterTextIcon != null) afterTextIcon!,
 
-            // Space
-            if (isaAfterTextIconExpanded)
-              Gap(
-                AppDimensions.marginOrPadding16,
-              ),
-          ],
+                  // Space
+                  if (isaAfterTextIconExpanded)
+                    Gap(
+                      AppDimensions.marginOrPadding16,
+                    ),
+                ],
         ),
       ),
     );

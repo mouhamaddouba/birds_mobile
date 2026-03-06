@@ -13,6 +13,8 @@ class BirdUpsertUiState {
   final List<int> deletedImagesIds;
   final bool isEditingMode;
   final bool isFoster;
+  final bool isSaving;
+  final int? primaryImageIndex;
 
   BirdUpsertUiState({
     required this.isLoading,
@@ -24,6 +26,8 @@ class BirdUpsertUiState {
     required this.deletedImagesIds,
     required this.isEditingMode,
     required this.isFoster,
+    required this.isSaving,
+    required this.primaryImageIndex,
   });
 
   BirdUpsertUiState.defaultObj()
@@ -37,6 +41,8 @@ class BirdUpsertUiState {
           deletedImagesIds: [],
           isEditingMode: false,
           isFoster: false,
+          isSaving: false,
+          primaryImageIndex: null,
         );
 
   BirdUpsertUiState copyWith({
@@ -49,6 +55,8 @@ class BirdUpsertUiState {
     List<int>? deletedImagesIds,
     bool? isEditingMode,
     bool? isFoster,
+    bool? isSaving,
+    int? primaryImageIndex,
   }) =>
       BirdUpsertUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -60,5 +68,7 @@ class BirdUpsertUiState {
         deletedImagesIds: deletedImagesIds ?? this.deletedImagesIds,
         isEditingMode: isEditingMode ?? this.isEditingMode,
         isFoster: isFoster ?? this.isFoster,
+        isSaving: isSaving ?? this.isSaving,
+        primaryImageIndex: primaryImageIndex ?? this.primaryImageIndex,
       );
 }

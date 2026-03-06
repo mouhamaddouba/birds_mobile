@@ -10,6 +10,8 @@ import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../auth/providers/auth_next_step_service_provider.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import 'package:birds_mobile/app/routing/app_router_utils.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'ui/login_ui_state.dart';
 
 class LoginController extends AutoDisposeNotifier<LoginUiState> {
@@ -109,15 +111,16 @@ class LoginController extends AutoDisposeNotifier<LoginUiState> {
       '@',
     );
 
+    final context = AppRouterUtils.router.routerDelegate.navigatorKey.currentContext!;
     var validationMessage = '';
 
     if (state.phoneNumberOrEmail.isEmpty) {
-      validationMessage += '- الإيميل مطلوب.';
+      validationMessage += '- ${context.localization.emailRequired}';
       validationMessage += '\n';
     }
 
     if (state.password.isEmpty) {
-      validationMessage += '- كلمة المرور مطلوبة.';
+      validationMessage += '- ${context.localization.passwordRequired}';
       validationMessage += '\n';
     }
 

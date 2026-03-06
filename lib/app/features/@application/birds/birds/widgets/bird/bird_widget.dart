@@ -128,195 +128,199 @@ class BirdWidget extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // List content row
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Bird Image
-                ClipRRect(
-                  borderRadius: const BorderRadiusDirectional.only(
-                    topStart: Radius.circular(
-                      AppDimensions.radius12,
-                    ),
-                    bottomStart: Radius.circular(
-                      AppDimensions.radius12,
-                    ),
-                  ),
-                  child: AppImageWidget(
-                    path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
-                    height: AppDimensions.height100,
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
                     width: AppDimensions.width100,
-                    fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
-                  ),
-                ),
-
-                // Bird Details
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(
-                      AppDimensions.marginOrPadding12,
+                    child: ClipRRect(
+                      borderRadius: const BorderRadiusDirectional.only(
+                        topStart: Radius.circular(
+                          AppDimensions.radius12,
+                        ),
+                        bottomStart: Radius.circular(
+                          AppDimensions.radius12,
+                        ),
+                      ),
+                      child: AppImageWidget(
+                        path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
+                        height: double.infinity,
+                        width: AppDimensions.width100,
+                        fit: imageIsNull ? BoxFit.contain : BoxFit.cover,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Header info (Ring/Cage Number and Menu)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Ring Number for normal birds, Cage Number for foster birds
-                            AppTextWidget(
-                              bird.isFoster
-                                  ? '${context.localization.cageNumber}: ${bird.cageNumber ?? AppConstants.dashToken}'
-                                  : (bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken),
-                              textColor: AppColors.black07,
-                              fontSize: AppDimensions.fontSize18,
-                              fontWeight: FontWeight.w700,
-                              maxLines: 1,
+                  ),
+
+                  // Bird Details
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(
+                        AppDimensions.marginOrPadding12,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Header info (Ring/Cage Number and Menu)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Ring Number for normal birds, Cage Number for foster birds
+                              AppTextWidget(
+                                bird.isFoster
+                                    ? '${context.localization.cageNumber}: ${bird.cageNumber ?? AppConstants.dashToken}'
+                                    : (bird.ringNumber.isNotEmpty ? bird.ringNumber.toString() : AppConstants.dashToken),
+                                textColor: AppColors.black07,
+                                fontSize: AppDimensions.fontSize18,
+                                fontWeight: FontWeight.w700,
+                                maxLines: 1,
+                              ).addMargin(
+                                bottom: AppDimensions.marginOrPadding04,
+                              ),
+
+                              // Menu
+                              BirdMenuWidget(
+                                index: index,
+                              ),
+                            ],
+                          ),
+
+                          // Color view
+                          AppLabelValueWidget(
+                            label: '${context.localization.color}: ',
+                            labelTextColor: AppColors.black03,
+                            labelFontSize: AppDimensions.fontSize14,
+                            labelFontWeight: FontWeight.w400,
+                            isVertical: false,
+                            isSpaceBetween: false,
+                            valueWidget: Expanded(
+                              child: AppTextWidget(
+                                bird.color?.name[locale]?.toString() ?? bird.color?.name.values.firstOrNull?.toString() ?? '',
+                                textColor: AppColors.black03,
+                                fontSize: AppDimensions.fontSize14,
+                                fontWeight: FontWeight.w700,
+                                maxLines: AppConstants.maxLines1,
+                              ),
+                            ),
+                          ).addMargin(
+                            bottom: AppDimensions.marginOrPadding04,
+                          ),
+
+                          // Markings (normal birds only)
+                          if (!bird.isFoster)
+                            AppLabelValueWidget(
+                              label: '${context.localization.markings}: ',
+                              labelTextColor: AppColors.black03,
+                              labelFontSize: AppDimensions.fontSize14,
+                              labelFontWeight: FontWeight.w400,
+                              isVertical: false,
+                              isSpaceBetween: false,
+                              valueWidget: Expanded(
+                                child: AppTextWidget(
+                                  bird.markings.isEmpty
+                                      ? context.localization.noFound
+                                      : bird.markings
+                                          .map(
+                                            (e) => e.name[locale],
+                                          )
+                                          .toList()
+                                          .join('_'),
+                                  textColor: AppColors.black03,
+                                  fontSize: AppDimensions.fontSize14,
+                                  fontWeight: FontWeight.w700,
+                                  maxLines: AppConstants.maxLines1,
+                                ),
+                              ),
                             ).addMargin(
                               bottom: AppDimensions.marginOrPadding04,
                             ),
 
-                            // Menu
-                            BirdMenuWidget(
-                              index: index,
-                            ),
-                          ],
-                        ),
-
-                        // Color view
-                        AppLabelValueWidget(
-                          label: '${context.localization.color}: ',
-                          labelTextColor: AppColors.black03,
-                          labelFontSize: AppDimensions.fontSize14,
-                          labelFontWeight: FontWeight.w400,
-                          isVertical: false,
-                          isSpaceBetween: false,
-                          valueWidget: Expanded(
-                            child: AppTextWidget(
-                              bird.color?.name[locale]?.toString() ?? bird.color?.name.values.firstOrNull?.toString() ?? '',
-                              textColor: AppColors.black03,
-                              fontSize: AppDimensions.fontSize14,
-                              fontWeight: FontWeight.w700,
-                              maxLines: AppConstants.maxLines1,
-                            ),
-                          ),
-                        ).addMargin(
-                          bottom: AppDimensions.marginOrPadding04,
-                        ),
-
-                        // Markings (normal birds only)
-                        if (!bird.isFoster)
-                          AppLabelValueWidget(
-                            label: '${context.localization.markings}: ',
-                            labelTextColor: AppColors.black03,
-                            labelFontSize: AppDimensions.fontSize14,
-                            labelFontWeight: FontWeight.w400,
-                            isVertical: false,
-                            isSpaceBetween: false,
-                            valueWidget: Expanded(
-                              child: AppTextWidget(
-                                bird.markings.isEmpty
-                                    ? context.localization.noFound
-                                    : bird.markings
-                                        .map(
-                                          (e) => e.name[locale],
-                                        )
-                                        .toList()
-                                        .join('_'),
-                                textColor: AppColors.black03,
-                                fontSize: AppDimensions.fontSize14,
-                                fontWeight: FontWeight.w700,
-                                maxLines: AppConstants.maxLines1,
-                              ),
-                            ),
-                          ).addMargin(
-                            bottom: AppDimensions.marginOrPadding04,
-                          ),
-
-                        // Patterns (normal birds only)
-                        if (!bird.isFoster)
-                          AppLabelValueWidget(
-                            label: '${context.localization.patterns}: ',
-                            labelTextColor: AppColors.black03,
-                            labelFontSize: AppDimensions.fontSize14,
-                            labelFontWeight: FontWeight.w400,
-                            isVertical: false,
-                            isSpaceBetween: false,
-                            valueWidget: Expanded(
-                              child: AppTextWidget(
-                                bird.patterns.isEmpty
-                                    ? context.localization.noFound
-                                    : bird.patterns
-                                        .map(
-                                          (e) => e.name[locale],
-                                        )
-                                        .toList()
-                                        .join('_'),
-                                textColor: AppColors.black03,
-                                fontSize: AppDimensions.fontSize14,
-                                fontWeight: FontWeight.w700,
-                                maxLines: AppConstants.maxLines1,
-                              ),
-                            ),
-                          ).addMargin(
-                            bottom: AppDimensions.marginOrPadding04,
-                          ),
-
-                        // Bottom row (Hatch Year/Foster badge and Status)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            // HatchYear for normal birds, Foster badge for foster birds
-                            if (bird.isFoster)
-                              AppTextWidget(
-                                context.localization.foster,
-                                textColor: Colors.white,
-                                fontSize: AppDimensions.fontSize12,
-                                fontWeight: FontWeight.w600,
-                                backgroundColor: AppColors.blue,
-                                isChip: true,
-                              )
-                            else
-                              AppTextWidget(
-                                bird.hatchYear.toString(),
-                                textColor: AppColors.black07,
-                                fontSize: AppDimensions.fontSize16,
-                                fontWeight: FontWeight.w500,
-                                maxLines: AppConstants.maxLines1,
-                                isFlexible: true,
-                              ),
-
-                            // Health Status
-                            AppTextWidget(
-                              ref.watch(
-                                birdUpsertHealthStatusTranslationProvider(
-                                  bird.status,
+                          // Patterns (normal birds only)
+                          if (!bird.isFoster)
+                            AppLabelValueWidget(
+                              label: '${context.localization.patterns}: ',
+                              labelTextColor: AppColors.black03,
+                              labelFontSize: AppDimensions.fontSize14,
+                              labelFontWeight: FontWeight.w400,
+                              isVertical: false,
+                              isSpaceBetween: false,
+                              valueWidget: Expanded(
+                                child: AppTextWidget(
+                                  bird.patterns.isEmpty
+                                      ? context.localization.noFound
+                                      : bird.patterns
+                                          .map(
+                                            (e) => e.name[locale],
+                                          )
+                                          .toList()
+                                          .join('_'),
+                                  textColor: AppColors.black03,
+                                  fontSize: AppDimensions.fontSize14,
+                                  fontWeight: FontWeight.w700,
+                                  maxLines: AppConstants.maxLines1,
                                 ),
                               ),
-                              textColor: Colors.white,
-                              backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
-                                  ? AppColors.red01
-                                  : AppColors.green07,
-                              fontSize: AppDimensions.fontSize12,
-                              fontWeight: FontWeight.w500,
-                              withBackground: true,
-                              isCenterVertical: true,
-                              backgroundRadius: AppDimensions.radius05,
-                              height: AppDimensions.height20,
-                              isFlexible: true,
-                              suffix: AppIconWidget(
-                                iconPath: AppAssets.healthy,
-                                size: AppDimensions.iconSize16,
-                                color: AppColors.white01,
-                              ),
+                            ).addMargin(
+                              bottom: AppDimensions.marginOrPadding04,
                             ),
-                          ],
-                        ),
-                      ],
+
+                          // Bottom row (Hatch Year/Foster badge and Status)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // HatchYear for normal birds, Foster badge for foster birds
+                              if (bird.isFoster)
+                                AppTextWidget(
+                                  context.localization.foster,
+                                  textColor: Colors.white,
+                                  fontSize: AppDimensions.fontSize12,
+                                  fontWeight: FontWeight.w600,
+                                  backgroundColor: AppColors.blue,
+                                  isChip: true,
+                                )
+                              else
+                                AppTextWidget(
+                                  bird.hatchYear.toString(),
+                                  textColor: AppColors.black07,
+                                  fontSize: AppDimensions.fontSize16,
+                                  fontWeight: FontWeight.w500,
+                                  maxLines: AppConstants.maxLines1,
+                                  isFlexible: true,
+                                ),
+
+                              // Health Status
+                              AppTextWidget(
+                                ref.watch(
+                                  birdUpsertHealthStatusTranslationProvider(
+                                    bird.status,
+                                  ),
+                                ),
+                                textColor: Colors.white,
+                                backgroundColor: bird.status == HealthStatusEnum.sick.key || bird.status == HealthStatusEnum.dead.key
+                                    ? AppColors.red01
+                                    : AppColors.green07,
+                                fontSize: AppDimensions.fontSize12,
+                                fontWeight: FontWeight.w500,
+                                withBackground: true,
+                                isCenterVertical: true,
+                                backgroundRadius: AppDimensions.radius05,
+                                height: AppDimensions.height20,
+                                isFlexible: true,
+                                suffix: AppIconWidget(
+                                  iconPath: AppAssets.healthy,
+                                  size: AppDimensions.iconSize16,
+                                  color: AppColors.white01,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

@@ -860,4 +860,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get update => 'Update';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get emailRequired => 'Email is required.';
+
+  @override
+  String get passwordRequired => 'Password is required.';
+
+  @override
+  String get confirmPasswordRequired => 'Confirm password is required.';
+
+  @override
+  String get currentPasswordRequired => 'Current password is required.';
+
+  @override
+  String get newPasswordRequired => 'New password is required.';
+
+  @override
+  String get confirmNewPasswordRequired => 'Confirm new password is required.';
+
+  @override
+  String get messageRequired => 'Message is required.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match.';
+
+  @override
+  String get passwordLengthError => 'New password must be more than 8 characters.';
+
+  @override
+  String get confirmPasswordLengthError => 'Confirm password must be more than 8 characters.';
+
+  @override
+  String get generations => 'Generations';
+
+  @override
+  String get unknownBird => 'Unknown Bird';
+
+  @override
+  String get unknownPreventionType => 'Unknown Prevention Type';
+
+  @override
+  String get notSet => 'Not set';
 }

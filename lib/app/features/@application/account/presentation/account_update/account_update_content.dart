@@ -91,92 +91,92 @@ class AccountUpdateContent extends HookConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Image
-                Consumer(
-                  builder: (
-                    BuildContext context,
-                    WidgetRef ref,
-                    Widget? child,
-                  ) {
-                    final imageToUpload = ref.watch(
-                      accountUpdateControllerProvider.select(
-                        (value) => value.imageToUpload,
-                      ),
-                    );
+                // Consumer(
+                //   builder: (
+                //     BuildContext context,
+                //     WidgetRef ref,
+                //     Widget? child,
+                //   ) {
+                //     final imageToUpload = ref.watch(
+                //       accountUpdateControllerProvider.select(
+                //         (value) => value.imageToUpload,
+                //       ),
+                //     );
 
-                    final image = imageToUpload?.path ?? AppAssets.profileTest;
+                //     final image = imageToUpload?.path ?? AppAssets.profileTest;
 
-                    return Stack(
-                      children: [
-                        // Image
-                        AppImageWidget(
-                          path: image,
-                          width: AppDimensions.width100,
-                          height: AppDimensions.height100,
-                          radius: AppDimensions.radius16,
-                          isRounded: true,
-                          fit: BoxFit.cover,
-                        ),
+                //     return Stack(
+                //       children: [
+                //         // Image
+                //         AppImageWidget(
+                //           path: image,
+                //           width: AppDimensions.width100,
+                //           height: AppDimensions.height100,
+                //           radius: AppDimensions.radius16,
+                //           isRounded: true,
+                //           fit: BoxFit.cover,
+                //         ),
 
-                        // Clear
-                        if (imageToUpload != null)
-                          PositionedDirectional(
-                            end: AppDimensions.marginOrPadding06,
-                            top: AppDimensions.marginOrPadding06,
-                            child: AppIconWidget(
-                              iconData: Icons.clear_rounded,
-                              size: AppDimensions.iconSize16,
-                              color: AppColors.red05,
-                              onTap: () {
-                                final controller = ref.read(
-                                  accountUpdateControllerProvider.notifier,
-                                );
-                                controller.updateImage(
-                                  value: null,
-                                );
-                              },
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
+                //         // Clear
+                //         if (imageToUpload != null)
+                //           PositionedDirectional(
+                //             end: AppDimensions.marginOrPadding06,
+                //             top: AppDimensions.marginOrPadding06,
+                //             child: AppIconWidget(
+                //               iconData: Icons.clear_rounded,
+                //               size: AppDimensions.iconSize16,
+                //               color: AppColors.red05,
+                //               onTap: () {
+                //                 final controller = ref.read(
+                //                   accountUpdateControllerProvider.notifier,
+                //                 );
+                //                 controller.updateImage(
+                //                   value: null,
+                //                 );
+                //               },
+                //             ),
+                //           ),
+                //       ],
+                //     );
+                //   },
+                // ),
 
                 // Space
-                const Gap(
-                  AppDimensions.marginOrPadding12,
-                ),
+                // const Gap(
+                //   AppDimensions.marginOrPadding12,
+                // ),
 
                 // Change image
-                AppButtonWidget(
-                  text: context.localization.changePhoto,
-                  textColor: AppColors.black06,
-                  width: AppDimensions.width100,
-                  height: AppDimensions.height36,
-                  color: AppColors.gray10,
-                  onPressed: () async {
-                    final picker = ImagePicker();
-                    final file = await picker.pickImage(
-                      source: ImageSource.gallery,
-                    );
+                // AppButtonWidget(
+                //   text: context.localization.changePhoto,
+                //   textColor: AppColors.black06,
+                //   width: AppDimensions.width100,
+                //   height: AppDimensions.height36,
+                //   color: AppColors.gray10,
+                //   onPressed: () async {
+                //     final picker = ImagePicker();
+                //     final file = await picker.pickImage(
+                //       source: ImageSource.gallery,
+                //     );
 
-                    if (file != null) {
-                      final controller = ref.read(
-                        accountUpdateControllerProvider.notifier,
-                      );
-                      controller.updateImage(
-                        value: File(
-                          file.path,
-                        ),
-                      );
-                    }
-                  },
-                  isGradient: false,
-                ),
+                //     if (file != null) {
+                //       final controller = ref.read(
+                //         accountUpdateControllerProvider.notifier,
+                //       );
+                //       controller.updateImage(
+                //         value: File(
+                //           file.path,
+                //         ),
+                //       );
+                //     }
+                //   },
+                //   isGradient: false,
+                // ),
 
                 // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+                // const Gap(
+                //   AppDimensions.marginOrPadding24,
+                // ),
 
                 // Nickname
                 AppLabelValueWidget(

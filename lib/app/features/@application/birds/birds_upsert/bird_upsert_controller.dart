@@ -57,6 +57,9 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
   void afterViewReady({
     required int? id,
     required bool isFoster,
+    int? year,
+    Bird? sire,
+    Bird? dam,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
@@ -68,6 +71,11 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
       isFoster: isFoster,
       bird: state.bird.copyWith(
         isFoster: isFoster,
+        hatchYear: year,
+        sireId: sire?.id,
+        sire: sire,
+        damId: dam?.id,
+        dam: dam,
       ),
       id: id,
     );
@@ -123,9 +131,13 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           return;
         }
 
+        final bird = networkResponse.data!;
+        final primaryIndex = bird.images.indexWhere((element) => element.isPrimary);
+
         state = state.copyWith(
           isLoading: false,
-          bird: networkResponse.data,
+          bird: bird,
+          primaryImageIndex: primaryIndex != -1 ? primaryIndex : null,
         );
       },
       onError: (
@@ -141,6 +153,14 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           DialogTypeEnum.error,
         );
       },
+    );
+  }
+
+  void updatePrimaryImage({
+    required int index,
+  }) {
+    state = state.copyWith(
+      primaryImageIndex: index,
     );
   }
 
@@ -165,7 +185,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
     }
 
     state = state.copyWith(
-      isLoading: true,
+      isSaving: true,
     );
 
     final requestBird = <String, dynamic>{
@@ -187,7 +207,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
             (e) => e.id,
           )
           .toList(),
-      'deleted_images[]': state.deletedImagesIds,
+      'remove_images[]': state.deletedImagesIds,
       'images[]': state.imagesToUpload.map(
         (element) {
           return MultipartFile.fromFileSync(
@@ -200,7 +220,8 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
           );
         },
       ).toList(),
-      'primary_image': state.bird.primaryImage,
+      // Send index of primary image (0 if any image exists, otherwise null)
+      if (state.imagesToUpload.isNotEmpty || state.bird.images.isNotEmpty) 'primary_image': (state.primaryImageIndex ?? 0) + 1,
       'sire_id': state.bird.sireId,
       'dam_id': state.bird.damId,
       'is_foster': state.bird.isFoster == true ? 1 : 0,
@@ -241,7 +262,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
 
         if (!networkResponse.isSuccess) {
           state = state.copyWith(
-            isLoading: false,
+            isSaving: false,
           );
 
           onFailure(
@@ -263,7 +284,7 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
         errorMessage,
       ) async {
         state = state.copyWith(
-          isLoading: false,
+          isSaving: false,
         );
 
         onFailure(
@@ -283,44 +304,72 @@ class BirdUpsertController extends AutoDisposeNotifier<BirdUpsertUiState> {
   void updateImages({
     required File value,
   }) {
+    final imagesToUpload = [
+      ...state.imagesToUpload
+        ..add(
+          value,
+        ),
+    ];
     state = state.copyWith(
-      imagesToUpload: [
-        ...state.imagesToUpload
-          ..add(
-            value,
-          ),
-      ],
+      imagesToUpload: imagesToUpload,
+      primaryImageIndex: state.primaryImageIndex ?? 0,
     );
   }
 
   void deleteNewImage({
     required int index,
   }) {
+    final imagesToUpload = [
+      ...state.imagesToUpload
+        ..removeAt(
+          index,
+        ),
+    ];
+
+    final absoluteIndex = state.bird.images.length + index;
+
+    int? newPrimaryIndex = state.primaryImageIndex == absoluteIndex
+        ? null
+        : (state.primaryImageIndex != null && state.primaryImageIndex! > absoluteIndex ? state.primaryImageIndex! - 1 : state.primaryImageIndex);
+
+    if (newPrimaryIndex == null && (state.bird.images.isNotEmpty || imagesToUpload.isNotEmpty)) {
+      newPrimaryIndex = 0;
+    }
+
     state = state.copyWith(
-      imagesToUpload: [
-        ...state.imagesToUpload
-          ..removeAt(
-            index,
-          ),
-      ],
+      imagesToUpload: imagesToUpload,
+      primaryImageIndex: newPrimaryIndex,
     );
   }
 
   void deleteExistingImage({
     required int id,
   }) {
+    final deletedIndex = state.bird.images.indexWhere((element) => element.id == id);
+
+    final newImages = state.bird.images
+        .where(
+          (element) => element.id != id,
+        )
+        .toList();
+
+    int? newPrimaryIndex = deletedIndex == state.primaryImageIndex
+        ? null
+        : (state.primaryImageIndex != null && state.primaryImageIndex! > deletedIndex ? state.primaryImageIndex! - 1 : state.primaryImageIndex);
+
+    if (newPrimaryIndex == null && (newImages.isNotEmpty || state.imagesToUpload.isNotEmpty)) {
+      newPrimaryIndex = 0;
+    }
+
     state = state.copyWith(
       deletedImagesIds: [
         ...state.deletedImagesIds,
         id,
       ],
       bird: state.bird.copyWith(
-        images: state.bird.images
-            .where(
-              (element) => element.id != id,
-            )
-            .toList(),
+        images: newImages,
       ),
+      primaryImageIndex: newPrimaryIndex,
     );
   }
 

@@ -292,9 +292,13 @@ class DosageTasksController extends AutoDisposeNotifier<DosageTasksUiState> {
         }
 
         ref.hideLoading();
-        onSuccess(networkResponse.message);
+        onSuccess(
+          networkResponse.message,
+        );
 
-        refresh(onFailure: onFailure);
+        refresh(
+          onFailure: onFailure,
+        );
       },
       onError: (
         key,

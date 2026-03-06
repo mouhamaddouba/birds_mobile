@@ -128,6 +128,9 @@ abstract class AppRouterRoutes {
 
           final id = extra[AppRouterKeys.id] as int?;
           final isFoster = extra[AppRouterKeys.isFoster] as bool;
+          final year = extra[AppRouterKeys.year] as int?;
+          final sire = extra[AppRouterKeys.sire] as Bird?;
+          final dam = extra[AppRouterKeys.dam] as Bird?;
 
           return ProviderScope(
             overrides: [
@@ -138,6 +141,9 @@ abstract class AppRouterRoutes {
             child: BirdUpsertPage(
               id: id,
               isFoster: isFoster,
+              year: year,
+              sire: sire,
+              dam: dam,
             ),
           );
         }

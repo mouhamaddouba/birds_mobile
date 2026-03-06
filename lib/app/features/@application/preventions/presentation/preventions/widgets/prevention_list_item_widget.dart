@@ -31,18 +31,18 @@ class PreventionListItemWidget extends ConsumerWidget {
 
     final locale = localeKey.split('_').first;
 
-    final birdRingNumber = prevention.bird?.ringNumber ?? 'Unknown Bird';
-    final preventionTypeName = prevention.preventionType?.name[locale] ?? 'Unknown Prevention Type';
+    final birdRingNumber = prevention.bird?.ringNumber ?? context.localization.unknownBird;
+    final preventionTypeName = prevention.preventionType?.name[locale] ?? context.localization.unknownPreventionType;
     final nextDueDate = prevention.nextDueDate?.toIso8601String().toDate(
               formatType: DateTimeTypeEnum.dateFormat06,
             ) ??
-        'Not set';
+        context.localization.notSet;
 
     return AppRippleWidget(
       onTap: () {},
       child: AppListTileWidget(
         title: '$preventionTypeName - $birdRingNumber',
-        subtitle: 'Next Due: $nextDueDate',
+        subtitle: '${context.localization.nextDueDate}: $nextDueDate',
       ),
     );
   }

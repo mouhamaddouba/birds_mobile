@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:birds_mobile/l10n/providers/locale_name_for_api_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:birds_mobile/app/core/env/env_configs.dart';
 import 'package:birds_mobile/app/core/error/exceptions.dart';
@@ -573,14 +574,15 @@ class ApiCaller {
     if (token.isNotEmpty) {
       authorizationHeaders[authorizationHeader] = 'Bearer $token';
     }
-    // final localName = ref.read(
-    //   localeNameForApiProvider,
-    // );
+    final localName = ref.read(
+      localeNameForApiProvider,
+    );
 
     final requestOptions = options ?? Options();
     requestOptions.headers = requestOptions.headers ?? {};
-    // requestOptions.headers!['culture'] = 'ar-SA';
-    requestOptions.headers!['Accept-Language'] = 'ar-SA';
+    requestOptions.headers!['Accept-Language'] = localName;
+    requestOptions.headers!['lang'] = localName;
+    requestOptions.headers!['culture'] = localName;
     requestOptions.headers!['Accept'] = 'application/json';
     requestOptions.headers!.addAll(
       authorizationHeaders,

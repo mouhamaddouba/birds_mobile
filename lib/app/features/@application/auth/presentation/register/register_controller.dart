@@ -10,6 +10,8 @@ import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../auth/providers/auth_next_step_service_provider.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import 'package:birds_mobile/app/routing/app_router_utils.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'ui/register_ui_state.dart';
 
 class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
@@ -139,30 +141,36 @@ class RegisterController extends AutoDisposeNotifier<RegisterUiState> {
       '@',
     );
 
+    final context = AppRouterUtils.router.routerDelegate.navigatorKey.currentContext!;
     var validationMessage = '';
 
     if (state.name.isEmpty) {
-      validationMessage += '- الإسم مطلوب.';
+      validationMessage += '- ${context.localization.nameRequired}';
       validationMessage += '\n';
     }
 
     if (state.phoneNumberOrEmail.isEmpty) {
-      validationMessage += '- الإيميل مطلوب.';
+      validationMessage += '- ${context.localization.emailRequired}';
       validationMessage += '\n';
     }
 
+    // if (state.password.isEmpty) { // redundant since we have it twice
+    //   validationMessage += '- ${context.localization.passwordRequired}';
+    //   validationMessage += '\n';
+    // }
+
     if (state.password.isEmpty) {
-      validationMessage += '- كلمة المرور مطلوبة.';
+      validationMessage += '- ${context.localization.passwordRequired}';
       validationMessage += '\n';
     }
 
-    if (state.password.isEmpty) {
-      validationMessage += '- تأكيد كلمة المرور مطلوبة.';
+    if (state.confirmPassword.isEmpty) {
+      validationMessage += '- ${context.localization.confirmPasswordRequired}';
       validationMessage += '\n';
     }
 
     if (state.password != state.confirmPassword) {
-      validationMessage += '- يجب ان تكون كلمة المرور وتأكيدها نفس الكلمة';
+      validationMessage += '- ${context.localization.passwordsDoNotMatch}';
       validationMessage += '\n';
     }
 

@@ -1,6 +1,5 @@
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
-import 'package:birds_mobile/app/features/@application/birds/birds_sheet/widgets/choose_birds_widget.dart';
 import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_upsert/providers/breeding_upsert_controller_provider.dart';
 import 'package:birds_mobile/app/global_widgets/app_date_time_pick_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_label_widget.dart';
@@ -8,6 +7,10 @@ import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:collection/collection.dart';
 import 'package:birds_mobile/app/global_widgets/app_button_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_drop_down_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -98,19 +101,49 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
             dateTime: eggDate != null ? DateTime.tryParse(eggDate) : null,
             withTime: false,
             onChange: (date) {
-              final dateStr = date?.toString().split(' ')[0];
+              if (date == null) {
+                final current = ref.read(breedingUpsertControllerProvider).breeding;
+                controller.updateBreeding(
+                  isFirstEgg
+                      ? current.copyWith(
+                          clearFirstEggDate: true,
+                          clearSecondEggDate: true,
+                          clearFirstEggHatchDate: true,
+                          clearSecondEggHatchDate: true,
+                        )
+                      : current.copyWith(
+                          clearSecondEggDate: true,
+                          clearSecondEggHatchDate: true,
+                        ),
+                );
+                return;
+              }
+
+              final dateStr = date.toString().split(' ')[0];
               final current = ref.read(breedingUpsertControllerProvider).breeding;
-              controller.updateBreeding(
-                isFirstEgg
-                    ? current.copyWith(
-                        firstEggDate: dateStr,
-                        clearFirstEggDate: dateStr == null,
-                      )
-                    : current.copyWith(
-                        secondEggDate: dateStr,
-                        clearSecondEggDate: dateStr == null,
-                      ),
-              );
+
+              if (isFirstEgg) {
+                final secondEggDate = date.add(const Duration(days: 2));
+                final firstHatchDate = date.add(const Duration(days: 18));
+                final secondHatchDate = date.add(const Duration(days: 20));
+
+                controller.updateBreeding(
+                  current.copyWith(
+                    firstEggDate: dateStr,
+                    secondEggDate: secondEggDate.toString().split(' ')[0],
+                    firstEggHatchDate: firstHatchDate.toString().split(' ')[0],
+                    secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
+                  ),
+                );
+              } else {
+                final secondHatchDate = date.add(const Duration(days: 18));
+                controller.updateBreeding(
+                  current.copyWith(
+                    secondEggDate: dateStr,
+                    secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
+                  ),
+                );
+              }
             },
           ),
         ),
@@ -121,18 +154,41 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
           fontSize: AppDimensions.fontSize12,
         ),
         const Gap(AppDimensions.marginOrPadding04),
-        ChooseBirdsWidget(
-          isEnabled: true,
-          isSingleSelectionMode: true,
-          title: localization.fosterBird,
-          isFoster: true,
-          birds: fosterBird != null
-              ? [
-                  fosterBird,
-                ]
-              : [],
-          onChanged: (birds) {
-            final bird = birds?.firstOrNull;
+        AppDropDownWidget<Bird>(
+          items: fosterBirds,
+          value: fosterBird,
+          selectedItem: AppContainerWidget(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.marginOrPadding12,
+              vertical: AppDimensions.marginOrPadding08,
+            ),
+            decoration: BoxDecoration(
+              border: Border.all(color: context.theme.dividerColor),
+              borderRadius: BorderRadius.circular(AppDimensions.radius08),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: AppTextWidget(
+                    fosterBird != null ? (fosterBird.ringNumber.isNotEmpty ? fosterBird.ringNumber : fosterBird.id.toString()) : localization.select,
+                  ),
+                ),
+                const AppIconWidget(iconData: Icons.arrow_drop_down),
+              ],
+            ),
+          ),
+          builder: (
+            context,
+            index,
+          ) =>
+              Padding(
+            padding: const EdgeInsets.all(AppDimensions.marginOrPadding12),
+            child: AppTextWidget(
+              fosterBirds[index].ringNumber.isNotEmpty ? fosterBirds[index].ringNumber : fosterBirds[index].id.toString(),
+            ),
+          ),
+          onChanged: (bird) {
             controller.updateFosterBird(
               bird: bird,
               isFirstEgg: isFirstEgg,

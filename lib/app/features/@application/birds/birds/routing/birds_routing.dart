@@ -9,12 +9,18 @@ extension BirdsRouting on BuildContext {
   Future<dynamic> birdsToUpsertBird({
     required int? id,
     required bool? isFoster,
+    int? year,
+    Bird? sire,
+    Bird? dam,
   }) async {
     return pushNamed(
       AppRouterEnum.upsertBird.name,
       extra: {
         AppRouterKeys.id: id,
         AppRouterKeys.isFoster: isFoster,
+        AppRouterKeys.year: year,
+        AppRouterKeys.sire: sire,
+        AppRouterKeys.dam: dam,
       },
     );
   }

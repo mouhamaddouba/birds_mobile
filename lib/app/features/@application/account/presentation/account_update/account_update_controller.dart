@@ -110,28 +110,32 @@ class AccountUpdateController extends AutoDisposeNotifier<AccountUpdateUiState> 
     final apiCaller = ref.read(
       apiCallerProvider,
     );
-    await apiCaller.postFormData(
+    await apiCaller.put(
       url: AppUrls.accountUpdate,
       token: await ref
           .read(
             authServiceProvider,
           )
           .token,
-      data: FormData.fromMap(
-        {
-          'name': state.userData?.name ?? '',
-          'image': state.imageToUpload == null
-              ? null
-              : await MultipartFile.fromFile(
-                  state.imageToUpload!.path,
-                  filename: state.imageToUpload!.path
-                      .split(
-                        '/',
-                      )
-                      .last,
-                ),
-        },
-      ),
+      data: {
+        'name': state.userData?.name ?? '',
+        'email': state.userData?.email ?? '',
+      },
+      // data: FormData.fromMap(
+      //   {
+      //     'name': state.userData?.name ?? '',
+      //     'image': state.imageToUpload == null
+      //         ? null
+      //         : await MultipartFile.fromFile(
+      //             state.imageToUpload!.path,
+      //             filename: state.imageToUpload!.path
+      //                 .split(
+      //                   '/',
+      //                 )
+      //                 .last,
+      //           ),
+      //   },
+      // ),
       onSuccess: (
         dynamic data,
       ) async {

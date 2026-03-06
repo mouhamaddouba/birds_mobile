@@ -282,5 +282,20 @@
   "secondEggColon": "Second Egg:",
   "breedingPair": "Breeding Pair",
   "hatchingSeason": "Hatching Season",
-  "update": "Update"
+  "update": "Update",
+  "ok": "OK",
+  "emailRequired": "Email is required.",
+  "passwordRequired": "Password is required.",
+  "confirmPasswordRequired": "Confirm password is required.",
+  "currentPasswordRequired": "Current password is required.",
+  "newPasswordRequired": "New password is required.",
+  "confirmNewPasswordRequired": "Confirm new password is required.",
+  "messageRequired": "Message is required.",
+  "passwordsDoNotMatch": "Passwords do not match.",
+  "passwordLengthError": "New password must be more than 8 characters.",
+  "confirmPasswordLengthError": "Confirm password must be more than 8 characters.",
+  "generations": "Generations",
+  "unknownBird": "Unknown Bird",
+  "unknownPreventionType": "Unknown Prevention Type",
+  "notSet": "Not set"
 }

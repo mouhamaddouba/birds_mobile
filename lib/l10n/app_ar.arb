@@ -282,5 +282,20 @@
   "fosterCage": "قفص الحاضن",
   "editEggInfo": "تعديل معلومات البيضة",
   "addYoungsterData": "إضافة بيانات الفرخ",
-  "update": "تحديث"
+  "update": "تحديث",
+  "ok": "موافق",
+  "emailRequired": "الإيميل مطلوب.",
+  "passwordRequired": "كلمة المرور مطلوبة.",
+  "confirmPasswordRequired": "تأكيد كلمة المرور مطلوبة.",
+  "currentPasswordRequired": "كلمة المرور الحالية مطلوبة.",
+  "newPasswordRequired": "كلمة المرور الجديدة مطلوبة.",
+  "confirmNewPasswordRequired": "تأكيد كلمة المرور الجديدة مطلوبة.",
+  "messageRequired": "الرسالة مطلوبة.",
+  "passwordsDoNotMatch": "يجب ان تكون كلمة المرور وتأكيدها نفس الكلمة.",
+  "passwordLengthError": "كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.",
+  "confirmPasswordLengthError": "تأكيد كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.",
+  "generations": "أجيال",
+  "unknownBird": "طائر غير معروف",
+  "unknownPreventionType": "نوع الوقاية غير معروف",
+  "notSet": "غير محدد"
 }

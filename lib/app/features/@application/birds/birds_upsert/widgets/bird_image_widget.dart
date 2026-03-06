@@ -1,6 +1,3 @@
-import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
-import 'package:birds_mobile/app/global_widgets/app_ripple_widget.dart';
-import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:birds_mobile/app/core/values/app_colors.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
@@ -8,7 +5,6 @@ import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
 import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
-import 'package:gap/gap.dart';
 
 class BirdImageWidget extends StatelessWidget {
   final String? image;
@@ -102,27 +98,29 @@ class BirdImageWidget extends StatelessWidget {
                       },
                     ),
                   ),
+
+                // Primary indicator overlay
+                if (isPrimary)
+                  PositionedDirectional(
+                    start: AppDimensions.marginOrPadding06,
+                    top: AppDimensions.marginOrPadding06,
+                    child: Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: const BoxDecoration(
+                        color: AppColors.green01,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.check,
+                        color: Colors.white,
+                        size: 14,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
         ),
-
-        // Set as Primary Radio
-        if (onSetPrimary != null) ...[
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding08,
-          ),
-
-          // Set as Primary
-          AppTextWidget(
-            context.localization.setAsPrimary,
-            withBackground: true,
-            onWidgetTap: onSetPrimary,
-            fontSize: AppDimensions.fontSize10,
-            textColor: isPrimary ? AppColors.green01 : AppColors.gray03,
-          ),
-        ],
       ],
     );
   }

@@ -860,4 +860,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get update => 'تحديث';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
+  String get emailRequired => 'الإيميل مطلوب.';
+
+  @override
+  String get passwordRequired => 'كلمة المرور مطلوبة.';
+
+  @override
+  String get confirmPasswordRequired => 'تأكيد كلمة المرور مطلوبة.';
+
+  @override
+  String get currentPasswordRequired => 'كلمة المرور الحالية مطلوبة.';
+
+  @override
+  String get newPasswordRequired => 'كلمة المرور الجديدة مطلوبة.';
+
+  @override
+  String get confirmNewPasswordRequired => 'تأكيد كلمة المرور الجديدة مطلوبة.';
+
+  @override
+  String get messageRequired => 'الرسالة مطلوبة.';
+
+  @override
+  String get passwordsDoNotMatch => 'يجب ان تكون كلمة المرور وتأكيدها نفس الكلمة.';
+
+  @override
+  String get passwordLengthError => 'كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.';
+
+  @override
+  String get confirmPasswordLengthError => 'تأكيد كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.';
+
+  @override
+  String get generations => 'أجيال';
+
+  @override
+  String get unknownBird => 'طائر غير معروف';
+
+  @override
+  String get unknownPreventionType => 'نوع الوقاية غير معروف';
+
+  @override
+  String get notSet => 'غير محدد';
 }

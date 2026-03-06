@@ -6,11 +6,14 @@ import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_drop_down_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:birds_mobile/app/global_widgets/app_label_value_widget.dart';
 import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_upsert/providers/breeding_upsert_controller_provider.dart';
 
 class BreedingUpsertSeasonView extends ConsumerWidget {
-  const BreedingUpsertSeasonView({super.key});
+  const BreedingUpsertSeasonView({
+    super.key,
+  });
 
   @override
   Widget build(
@@ -51,11 +54,17 @@ class BreedingUpsertSeasonView extends ConsumerWidget {
         ),
         onChanged: (val) {
           if (val != null) {
-            final current = ref.read(breedingUpsertControllerProvider).breeding;
-            controller.updateBreeding(
-              current.copyWith(
-                breedingSeason: val,
-              ),
+            controller.getInitialData(
+              year: val,
+              onFailure: (message, type) async {
+                await context.showAlertDialog(
+                  message: message,
+                  dialogTypeEnum: type,
+                  onOk: () {
+                    context.pop();
+                  },
+                );
+              },
             );
           }
         },

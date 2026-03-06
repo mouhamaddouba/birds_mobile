@@ -9,7 +9,9 @@ import 'ui/pedigree_details_ui_state.dart';
 
 class PedigreeDetailsController extends AutoDisposeFamilyNotifier<PedigreeDetailsUiState, int> {
   @override
-  PedigreeDetailsUiState build(int arg) {
+  PedigreeDetailsUiState build(
+    int arg,
+  ) {
     return PedigreeDetailsUiState.defaultObj();
   }
 
@@ -34,12 +36,21 @@ class PedigreeDetailsController extends AutoDisposeFamilyNotifier<PedigreeDetail
       generations: generations ?? state.generations,
     );
 
-    final apiCaller = ref.read(apiCallerProvider);
-    final url = AppUrls.pedigreeGetTree(arg, state.generations);
+    final apiCaller = ref.read(
+      apiCallerProvider,
+    );
+    final url = AppUrls.pedigreeGetTree(
+      arg,
+      state.generations,
+    );
 
     await apiCaller.get(
       url: url,
-      token: await ref.read(authServiceProvider).token,
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
       onSuccess: (dynamic data) async {
         final networkResponse = NetworkResponse.fromJson<PedigreeDataResponse>(
           data,
@@ -71,6 +82,9 @@ class PedigreeDetailsController extends AutoDisposeFamilyNotifier<PedigreeDetail
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) {
-    fetchPedigree(generations: gens, onFailure: onFailure);
+    fetchPedigree(
+      generations: gens,
+      onFailure: onFailure,
+    );
   }
 }

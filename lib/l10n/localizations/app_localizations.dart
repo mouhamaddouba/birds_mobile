@@ -1789,6 +1789,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get update;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required.'**
+  String get emailRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get passwordRequired;
+
+  /// No description provided for @confirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password is required.'**
+  String get confirmPasswordRequired;
+
+  /// No description provided for @currentPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is required.'**
+  String get currentPasswordRequired;
+
+  /// No description provided for @newPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'New password is required.'**
+  String get newPasswordRequired;
+
+  /// No description provided for @confirmNewPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password is required.'**
+  String get confirmNewPasswordRequired;
+
+  /// No description provided for @messageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Message is required.'**
+  String get messageRequired;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @passwordLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'New password must be more than 8 characters.'**
+  String get passwordLengthError;
+
+  /// No description provided for @confirmPasswordLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password must be more than 8 characters.'**
+  String get confirmPasswordLengthError;
+
+  /// No description provided for @generations.
+  ///
+  /// In en, this message translates to:
+  /// **'Generations'**
+  String get generations;
+
+  /// No description provided for @unknownBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Bird'**
+  String get unknownBird;
+
+  /// No description provided for @unknownPreventionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Prevention Type'**
+  String get unknownPreventionType;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -17,6 +17,7 @@ class BreedingListUiState {
   final int? selectedSeason;
   final Bird? selectedBird;
   final List<BestPair> bestPairs;
+  final int? boxLimit;
 
   BreedingListUiState({
     required this.isLoading,
@@ -29,6 +30,7 @@ class BreedingListUiState {
     this.selectedSeason,
     this.selectedBird,
     this.bestPairs = const [],
+    this.boxLimit,
   });
 
   factory BreedingListUiState.defaultObj() => BreedingListUiState(
@@ -39,6 +41,7 @@ class BreedingListUiState {
         avgYoungstersPerPair: 0.0,
         seasons: [],
         bestPairs: [],
+        boxLimit: null,
       );
 
   BreedingListUiState copyWith({
@@ -54,6 +57,7 @@ class BreedingListUiState {
     Bird? selectedBird,
     bool clearSelectedBird = false,
     List<BestPair>? bestPairs,
+    int? boxLimit,
   }) =>
       BreedingListUiState(
         isLoading: isLoading ?? this.isLoading,
@@ -66,5 +70,6 @@ class BreedingListUiState {
         selectedSeason: clearSelectedSeason ? null : (selectedSeason ?? this.selectedSeason),
         selectedBird: clearSelectedBird ? null : (selectedBird ?? this.selectedBird),
         bestPairs: bestPairs ?? this.bestPairs,
+        boxLimit: boxLimit ?? this.boxLimit,
       );
 }

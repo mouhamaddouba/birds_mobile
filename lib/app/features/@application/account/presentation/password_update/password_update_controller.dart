@@ -8,6 +8,8 @@ import '../../../../../core/network/api_caller_provider.dart';
 import '../../../../../core/network_response/network_response.dart';
 import '../../../../../core/values/constants/app_urls.dart';
 import '../../../auth/providers/auth_service_provider.dart';
+import 'package:birds_mobile/app/routing/app_router_utils.dart';
+import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'ui/account_update_ui_state.dart';
 
 class PasswordUpdateController extends AutoDisposeNotifier<PasswordUpdateUiState> {
@@ -70,35 +72,36 @@ class PasswordUpdateController extends AutoDisposeNotifier<PasswordUpdateUiState
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
+    final context = AppRouterUtils.router.routerDelegate.navigatorKey.currentContext!;
     var validationMessage = '';
 
     if (state.currentPassword.isEmpty) {
-      validationMessage += '- كلمة المرور الحالية مطلوبة.';
+      validationMessage += '- ${context.localization.currentPasswordRequired}';
       validationMessage += '\n';
     }
 
     if (state.newPassword.isEmpty) {
-      validationMessage += '- كلمة المرور الجديدة مطلوبة.';
+      validationMessage += '- ${context.localization.newPasswordRequired}';
       validationMessage += '\n';
     }
 
     if (state.confirmNewPassword.isEmpty) {
-      validationMessage += '- تأكيد كلمة المرور الجديدة مطلوبة.';
+      validationMessage += '- ${context.localization.confirmNewPasswordRequired}';
       validationMessage += '\n';
     }
 
     if (state.newPassword != state.confirmNewPassword) {
-      validationMessage += '- كلمة المرور الجديدة غير متطابقة.';
+      validationMessage += '- ${context.localization.passwordsDoNotMatch}';
       validationMessage += '\n';
     }
 
-    if (state.newPassword.length < 8) {
-      validationMessage += '- كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.';
+    if (state.newPassword.isNotEmpty && state.newPassword.length < 8) {
+      validationMessage += '- ${context.localization.passwordLengthError}';
       validationMessage += '\n';
     }
 
-    if (state.confirmNewPassword.length < 8) {
-      validationMessage += '- تأكيد كلمة المرور الجديدة يجب ان تكون اكثر من 8 احرف.';
+    if (state.confirmNewPassword.isNotEmpty && state.confirmNewPassword.length < 8) {
+      validationMessage += '- ${context.localization.confirmPasswordLengthError}';
       validationMessage += '\n';
     }
 

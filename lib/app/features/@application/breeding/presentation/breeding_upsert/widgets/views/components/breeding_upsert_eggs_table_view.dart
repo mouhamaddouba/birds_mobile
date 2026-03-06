@@ -10,10 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/routing/birds_routing.dart';
-import 'package:birds_mobile/app/global_widgets/app_bottom_sheet_template_widget.dart';
-import 'breeding_upsert_egg_section_view.dart';
-import '../../../../breeding_list/routing/breeding_routing.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../providers/breeding_upsert_controller_provider.dart';
@@ -80,6 +76,9 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
               fosterStr: firstEggFosterStr,
               hatchStr: firstEggHatchStr,
               showAddYoungster: breeding.youngster1 == null && breeding.id != 0,
+              year: breeding.breedingSeason,
+              sire: breeding.cockBird,
+              dam: breeding.henBird,
             ),
             const Gap(AppDimensions.marginOrPadding12),
             _buildEggCard(
@@ -89,6 +88,9 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
               fosterStr: secondEggFosterStr,
               hatchStr: secondEggHatchStr,
               showAddYoungster: breeding.youngster2 == null && breeding.id != 0,
+              year: breeding.breedingSeason,
+              sire: breeding.cockBird,
+              dam: breeding.henBird,
             ),
           ],
         ).addPadding(
@@ -106,6 +108,9 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
     required String fosterStr,
     required String hatchStr,
     required bool showAddYoungster,
+    required int year,
+    required Bird? sire,
+    required Bird? dam,
   }) {
     return AppContainerWidget(
       borderRadius: AppDimensions.radius16,
@@ -139,17 +144,7 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
                   fontSize: AppDimensions.fontSize16,
                 ),
               ),
-              AppButtonWidget(
-                text: context.localization.edit,
-                onPressed: () => _showEditEggSheet(context, eggLabel == context.localization.firstEgg),
-                isBordered: true,
-                height: 32.0,
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: AppDimensions.marginOrPadding12,
-                ),
-                textColor: context.theme.colorScheme.primary,
-                borderColor: context.theme.colorScheme.primary.withValues(alpha: 0.3),
-              ),
+              // Removed Edit button
             ],
           ),
           const Gap(AppDimensions.marginOrPadding16),
@@ -189,6 +184,9 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
                   context.birdsToUpsertBird(
                     id: null,
                     isFoster: false,
+                    year: year,
+                    sire: sire,
+                    dam: dam,
                   );
                 },
                 isBordered: true,
@@ -249,52 +247,6 @@ class BreedingUpsertEggsTableView extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-
-  void _showEditEggSheet(BuildContext context, bool isFirstEgg) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Consumer(
-          builder: (context, ref, child) {
-            final fosterBreedingId = ref.watch(
-              breedingUpsertControllerProvider.select(
-                (state) => isFirstEgg ? state.firstEggFosterBreedingId : state.secondEggFosterBreedingId,
-              ),
-            );
-
-            return AppBottomSheetTemplateWidget(
-              header: AppTextWidget(
-                context.localization.editEggInfo,
-                fontSize: AppDimensions.fontSize18,
-                fontWeight: FontWeight.bold,
-              ),
-              action: fosterBreedingId != null && fosterBreedingId != 0
-                  ? AppButtonWidget(
-                      text: context.localization.update,
-                      onPressed: () {
-                        context.pop();
-                        context.breedingToUpsertBreeding(id: fosterBreedingId);
-                      },
-                      isBordered: true,
-                      height: 32.0,
-                      padding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: AppDimensions.marginOrPadding12,
-                      ),
-                      textColor: context.theme.colorScheme.primary,
-                      borderColor: context.theme.colorScheme.primary.withValues(alpha: 0.3),
-                    )
-                  : null,
-              content: BreedingUpsertEggSectionView(
-                isFirstEgg: isFirstEgg,
-              ),
-            );
-          },
-        );
-      },
     );
   }
 }

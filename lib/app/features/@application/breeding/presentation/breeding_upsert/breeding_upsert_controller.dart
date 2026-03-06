@@ -50,13 +50,14 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
   }
 
   Future<void> getInitialData({
+    int? year,
     required Future<void> Function(
       String message,
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
     final apiCaller = ref.read(apiCallerProvider);
-    final url = AppUrls.breedingCreate(DateTime.now().year);
+    final url = AppUrls.breedingCreate(year ?? DateTime.now().year);
 
     await apiCaller.get(
       url: url,
@@ -96,6 +97,12 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
           }
         }
 
+        if (year != null) {
+          currentBreeding = currentBreeding.copyWith(
+            breedingSeason: year,
+          );
+        }
+
         state = state.copyWith(
           seasons: seasons,
           boxes: boxes,
@@ -103,9 +110,11 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
           henBirds: henBirds,
           fosterBirds: fosterBirds,
           breeding: currentBreeding,
+          isLoading: false,
         );
       },
       onError: (key, errorMessage) {
+        state = state.copyWith(isLoading: false);
         onFailure(errorMessage, DialogTypeEnum.error);
       },
     );

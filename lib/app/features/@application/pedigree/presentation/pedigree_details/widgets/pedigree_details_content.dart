@@ -6,7 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:go_router/go_router.dart';
+
 import '../providers/pedigree_details_controller_provider.dart';
+import 'package:birds_mobile/app/global_widgets/app_drop_down_widget.dart';
 import 'pedigree_tree_widget.dart';
 
 class PedigreeDetailsContent extends ConsumerWidget {
@@ -26,7 +30,7 @@ class PedigreeDetailsContent extends ConsumerWidget {
     }
 
     if (state.pedigreeData == null) {
-      return const Center(child: AppTextWidget('No data found'));
+      return Center(child: AppTextWidget(context.localization.noDataFound));
     }
 
     final bird = state.pedigreeData!.bird;
@@ -72,10 +76,79 @@ class PedigreeDetailsContent extends ConsumerWidget {
           const Gap(AppDimensions.marginOrPadding24),
 
           // Tree Header
-          AppTextWidget(
-            context.localization.lineageTree, // To be added to l10n
-            fontSize: AppDimensions.fontSize18,
-            fontWeight: FontWeight.w600,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              AppTextWidget(
+                context.localization.lineageTree, // To be added to l10n
+                fontSize: AppDimensions.fontSize18,
+                fontWeight: FontWeight.w600,
+              ),
+              // Generations Dropdown
+              SizedBox(
+                width: 140,
+                height: 40,
+                child: AppDropDownWidget<int>(
+                  value: state.generations,
+                  items: const [2, 3, 4, 5, 6, 7],
+                  selectedItem: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: AppDimensions.marginOrPadding12),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: context.theme.dividerColor.withValues(alpha: 0.2)),
+                      borderRadius: BorderRadius.circular(AppDimensions.radius08),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppTextWidget(
+                          '${state.generations} ${context.localization.generations}',
+                          fontSize: AppDimensions.fontSize14,
+                        ),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 16,
+                          color: context.theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                  builder: (context, index) {
+                    final item = [2, 3, 4, 5, 6, 7][index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.marginOrPadding12,
+                        vertical: AppDimensions.marginOrPadding10,
+                      ),
+                      child: AppTextWidget(
+                        '$item ${context.localization.generations}',
+                        fontSize: AppDimensions.fontSize14,
+                        textColor: state.generations == item ? context.theme.colorScheme.primary : AppColors.onLight200,
+                      ),
+                    );
+                  },
+                  onChanged: (value) {
+                    if (value != null && value != state.generations) {
+                      ref
+                          .read(
+                        pedigreeDetailsControllerProvider(birdId).notifier,
+                      )
+                          .updateGenerations(
+                        value,
+                        onFailure: (message, dialogTypeEnum) async {
+                          await context.showAlertDialog(
+                            message: message,
+                            dialogTypeEnum: dialogTypeEnum,
+                            onOk: () {
+                              context.pop();
+                            },
+                          );
+                        },
+                      );
+                    }
+                  },
+                ),
+              ),
+            ],
           ),
           const Gap(AppDimensions.marginOrPadding16),
 

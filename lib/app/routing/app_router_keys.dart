@@ -89,4 +89,7 @@ abstract class AppRouterKeys {
   static const markings = 'markings';
   static const patterns = 'patterns';
   static const pedigreeId = 'pedigreeId';
+  static const sire = 'sire';
+  static const dam = 'dam';
+  static const year = 'year';
 }
