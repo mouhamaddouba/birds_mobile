@@ -29,37 +29,7 @@ class BreedingUpsertPairDateView extends ConsumerWidget {
         dateTime: DateTime.tryParse(matingDate ?? ''),
         withTime: false,
         onChange: (date) {
-          final current = ref.read(breedingUpsertControllerProvider).breeding;
-
-          if (date == null) {
-            controller.updateBreeding(
-              current.copyWith(
-                clearMatingDate: true,
-                clearFirstEggDate: true,
-                clearSecondEggDate: true,
-                clearFirstEggHatchDate: true,
-                clearSecondEggHatchDate: true,
-              ),
-            );
-            return;
-          }
-
-          final dateStr = date.toString().split(' ')[0];
-
-          final firstEggDate = date.add(const Duration(days: 8));
-          final secondEggDate = firstEggDate.add(const Duration(days: 2));
-          final firstHatchDate = firstEggDate.add(const Duration(days: 18));
-          final secondHatchDate = firstEggDate.add(const Duration(days: 20));
-
-          controller.updateBreeding(
-            current.copyWith(
-              matingDate: dateStr,
-              firstEggDate: firstEggDate.toString().split(' ')[0],
-              secondEggDate: secondEggDate.toString().split(' ')[0],
-              firstEggHatchDate: firstHatchDate.toString().split(' ')[0],
-              secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
-            ),
-          );
+          controller.updateMatingDate(date);
         },
       ),
     );

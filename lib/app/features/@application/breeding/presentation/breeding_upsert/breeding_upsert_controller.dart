@@ -43,9 +43,14 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
     await getInitialData(onFailure: onFailure);
 
     if (id != null) {
-      await get(id: id, onFailure: onFailure);
+      await get(
+        id: id,
+        onFailure: onFailure,
+      );
     } else {
-      state = state.copyWith(isLoading: false);
+      state = state.copyWith(
+        isLoading: false,
+      );
     }
   }
 
@@ -210,13 +215,57 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
       DialogTypeEnum dialogTypeEnum,
     ) onFailure,
   }) async {
-    state = state.copyWith(isLoading: true);
+    state = state.copyWith(
+      isUpserting: true,
+    );
 
-    // Simulate API call
-    await Future.delayed(const Duration(seconds: 1));
+    final apiCaller = ref.read(apiCallerProvider);
+    final breeding = state.breeding;
 
-    state = state.copyWith(isLoading: false);
-    await onSuccess();
+    final data = {
+      if (state.id != null) 'id': state.id,
+      'breeding_season': breeding.breedingSeason,
+      'box_number': breeding.boxNumber,
+      'cock_bird_id': breeding.cockBirdId,
+      'hen_bird_id': breeding.henBirdId,
+      'pair_status': breeding.pairStatus,
+      'mating_date': breeding.matingDate,
+      'first_egg_date': breeding.firstEggDate,
+      'second_egg_date': breeding.secondEggDate,
+      'first_egg_hatch_date': breeding.firstEggHatchDate,
+      'second_egg_hatch_date': breeding.secondEggHatchDate,
+      'first_egg_foster_id': breeding.firstEggFosterId,
+      'second_egg_foster_id': breeding.secondEggFosterId,
+      'health_observations': breeding.healthObservations,
+      'behavior_notes': breeding.behaviorNotes,
+      'compatibility_notes': breeding.compatibilityNotes,
+      'notes': breeding.notes,
+    };
+
+    await apiCaller.post(
+      url: AppUrls.breedingUpsert,
+      token: await ref
+          .read(
+            authServiceProvider,
+          )
+          .token,
+      data: data,
+      onSuccess: (dynamic data) async {
+        state = state.copyWith(
+          isUpserting: false,
+        );
+        await onSuccess();
+      },
+      onError: (key, errorMessage) {
+        state = state.copyWith(
+          isUpserting: false,
+        );
+        onFailure(
+          errorMessage,
+          DialogTypeEnum.error,
+        );
+      },
+    );
   }
 
   void updateBreeding(
@@ -224,6 +273,117 @@ class BreedingUpsertController extends AutoDisposeNotifier<BreedingUpsertUiState
   ) {
     state = state.copyWith(
       breeding: breeding,
+    );
+  }
+
+  void updateMatingDate(DateTime? date) {
+    final current = state.breeding;
+
+    if (date == null) {
+      updateBreeding(
+        current.copyWith(
+          clearMatingDate: true,
+          clearFirstEggDate: true,
+          clearSecondEggDate: true,
+          clearFirstEggHatchDate: true,
+          clearSecondEggHatchDate: true,
+        ),
+      );
+      return;
+    }
+
+    final dateStr = date.toString().split(' ')[0];
+    final firstEggDate = date.add(const Duration(days: 8));
+    final secondEggDate = firstEggDate.add(const Duration(days: 2));
+    final firstHatchDate = firstEggDate.add(const Duration(days: 18));
+    final secondHatchDate = firstEggDate.add(const Duration(days: 20));
+
+    updateBreeding(
+      current.copyWith(
+        matingDate: dateStr,
+        firstEggDate: firstEggDate.toString().split(' ')[0],
+        secondEggDate: secondEggDate.toString().split(' ')[0],
+        firstEggHatchDate: firstHatchDate.toString().split(' ')[0],
+        secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
+      ),
+    );
+  }
+
+  void updateFirstEggDate(DateTime? date) {
+    final current = state.breeding;
+
+    if (date == null) {
+      updateBreeding(
+        current.copyWith(
+          clearFirstEggDate: true,
+          clearSecondEggDate: true,
+          clearFirstEggHatchDate: true,
+          clearSecondEggHatchDate: true,
+        ),
+      );
+      return;
+    }
+
+    final dateStr = date.toString().split(' ')[0];
+    final secondEggDate = date.add(const Duration(days: 2));
+    final firstHatchDate = date.add(const Duration(days: 18));
+    final secondHatchDate = date.add(const Duration(days: 20));
+
+    updateBreeding(
+      current.copyWith(
+        firstEggDate: dateStr,
+        secondEggDate: secondEggDate.toString().split(' ')[0],
+        firstEggHatchDate: firstHatchDate.toString().split(' ')[0],
+        secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
+      ),
+    );
+  }
+
+  void updateSecondEggDate(DateTime? date) {
+    final current = state.breeding;
+
+    if (date == null) {
+      updateBreeding(
+        current.copyWith(
+          clearSecondEggDate: true,
+          clearSecondEggHatchDate: true,
+        ),
+      );
+      return;
+    }
+
+    final dateStr = date.toString().split(' ')[0];
+    final secondHatchDate = date.add(const Duration(days: 18));
+
+    updateBreeding(
+      current.copyWith(
+        secondEggDate: dateStr,
+        secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
+      ),
+    );
+  }
+
+  void updateFirstEggHatchDate(DateTime? date) {
+    final dateStr = date?.toString().split(' ')[0];
+    final current = state.breeding;
+
+    updateBreeding(
+      current.copyWith(
+        firstEggHatchDate: dateStr,
+        clearFirstEggHatchDate: dateStr == null,
+      ),
+    );
+  }
+
+  void updateSecondEggHatchDate(DateTime? date) {
+    final dateStr = date?.toString().split(' ')[0];
+    final current = state.breeding;
+
+    updateBreeding(
+      current.copyWith(
+        secondEggHatchDate: dateStr,
+        clearSecondEggHatchDate: dateStr == null,
+      ),
     );
   }
 

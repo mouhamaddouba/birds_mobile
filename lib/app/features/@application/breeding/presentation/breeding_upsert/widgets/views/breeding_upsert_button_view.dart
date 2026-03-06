@@ -16,9 +16,9 @@ class BreedingUpsertButtonView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    final isLoading = ref.watch(
+    final isUpserting = ref.watch(
       breedingUpsertControllerProvider.select(
-        (value) => value.isLoading,
+        (value) => value.isUpserting,
       ),
     );
 
@@ -30,7 +30,8 @@ class BreedingUpsertButtonView extends ConsumerWidget {
         children: [
           AppButtonWidget(
             text: context.localization.save,
-            onPressed: isLoading
+            isLoading: isUpserting,
+            onPressed: isUpserting
                 ? null
                 : () {
                     final controller = ref.read(

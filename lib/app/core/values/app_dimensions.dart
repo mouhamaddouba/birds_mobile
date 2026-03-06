@@ -297,6 +297,7 @@ abstract class AppDimensions {
   static const width25 = 25.0;
   static const width28 = 28.0;
   static const width30 = 30.0;
+  static const width32 = 32.0;
   static const width36 = 36.0;
   static const width40 = 40.0;
   static const width48 = 48.0;

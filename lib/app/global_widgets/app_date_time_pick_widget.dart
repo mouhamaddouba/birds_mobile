@@ -57,6 +57,16 @@ class AppDateTimePickWidget extends HookWidget {
       dateTime,
     );
 
+    useEffect(
+      () {
+        dateTimeState.value = dateTime;
+        return null;
+      },
+      [
+        dateTime,
+      ],
+    );
+
     final formattedDate = dateTimeState.value?.toUtc().toString().toDate(
           formatType: _getFormatType(),
         );

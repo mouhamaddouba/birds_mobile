@@ -10,7 +10,10 @@ import 'package:birds_mobile/app/global_widgets/app_button_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_drop_down_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
+import 'package:birds_mobile/app/global_widgets/app_image_widget.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/models/bird.dart';
+import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
+import 'package:birds_mobile/app/core/values/constants/app_urls.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -101,48 +104,10 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
             dateTime: eggDate != null ? DateTime.tryParse(eggDate) : null,
             withTime: false,
             onChange: (date) {
-              if (date == null) {
-                final current = ref.read(breedingUpsertControllerProvider).breeding;
-                controller.updateBreeding(
-                  isFirstEgg
-                      ? current.copyWith(
-                          clearFirstEggDate: true,
-                          clearSecondEggDate: true,
-                          clearFirstEggHatchDate: true,
-                          clearSecondEggHatchDate: true,
-                        )
-                      : current.copyWith(
-                          clearSecondEggDate: true,
-                          clearSecondEggHatchDate: true,
-                        ),
-                );
-                return;
-              }
-
-              final dateStr = date.toString().split(' ')[0];
-              final current = ref.read(breedingUpsertControllerProvider).breeding;
-
               if (isFirstEgg) {
-                final secondEggDate = date.add(const Duration(days: 2));
-                final firstHatchDate = date.add(const Duration(days: 18));
-                final secondHatchDate = date.add(const Duration(days: 20));
-
-                controller.updateBreeding(
-                  current.copyWith(
-                    firstEggDate: dateStr,
-                    secondEggDate: secondEggDate.toString().split(' ')[0],
-                    firstEggHatchDate: firstHatchDate.toString().split(' ')[0],
-                    secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
-                  ),
-                );
+                controller.updateFirstEggDate(date);
               } else {
-                final secondHatchDate = date.add(const Duration(days: 18));
-                controller.updateBreeding(
-                  current.copyWith(
-                    secondEggDate: dateStr,
-                    secondEggHatchDate: secondHatchDate.toString().split(' ')[0],
-                  ),
-                );
+                controller.updateSecondEggDate(date);
               }
             },
           ),
@@ -167,27 +132,70 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
               borderRadius: BorderRadius.circular(AppDimensions.radius08),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: AppTextWidget(
-                    fosterBird != null ? (fosterBird.ringNumber.isNotEmpty ? fosterBird.ringNumber : fosterBird.id.toString()) : localization.select,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.radius04,
+                  ),
+                  child: AppImageWidget(
+                    path: fosterBird?.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
+                    height: AppDimensions.height24,
+                    width: AppDimensions.width24,
+                    fit: fosterBird?.primaryImage == null ? BoxFit.contain : BoxFit.cover,
                   ),
                 ),
-                const AppIconWidget(iconData: Icons.arrow_drop_down),
+                const Gap(
+                  AppDimensions.marginOrPadding12,
+                ),
+                Expanded(
+                  child: AppTextWidget(
+                    fosterBird != null
+                        ? '${localization.cageNumber}: ${fosterBird.cageNumber ?? ''} - ${fosterBird.updatedAt.split('T')[0]}'
+                        : localization.select,
+                  ),
+                ),
+                const AppIconWidget(
+                  iconData: Icons.arrow_drop_down,
+                ),
               ],
             ),
           ),
           builder: (
             context,
             index,
-          ) =>
-              Padding(
-            padding: const EdgeInsets.all(AppDimensions.marginOrPadding12),
-            child: AppTextWidget(
-              fosterBirds[index].ringNumber.isNotEmpty ? fosterBirds[index].ringNumber : fosterBirds[index].id.toString(),
-            ),
-          ),
+          ) {
+            final bird = fosterBirds[index];
+
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.marginOrPadding12,
+                vertical: AppDimensions.marginOrPadding04,
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radius04,
+                    ),
+                    child: AppImageWidget(
+                      path: bird.primaryImage?.imagePath.toUrl ?? AppAssets.logo,
+                      height: AppDimensions.height32,
+                      width: AppDimensions.width32,
+                      fit: bird.primaryImage == null ? BoxFit.contain : BoxFit.cover,
+                    ),
+                  ),
+                  const Gap(
+                    AppDimensions.marginOrPadding12,
+                  ),
+                  Expanded(
+                    child: AppTextWidget(
+                      '${localization.cageNumber}: ${bird.cageNumber ?? ''} - ${bird.updatedAt.split('T')[0]}',
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
           onChanged: (bird) {
             controller.updateFosterBird(
               bird: bird,
@@ -239,19 +247,11 @@ class BreedingUpsertEggSectionView extends ConsumerWidget {
             dateTime: hatchDate != null ? DateTime.tryParse(hatchDate) : null,
             withTime: false,
             onChange: (date) {
-              final dateStr = date?.toString().split(' ')[0];
-              final current = ref.read(breedingUpsertControllerProvider).breeding;
-              controller.updateBreeding(
-                isFirstEgg
-                    ? current.copyWith(
-                        firstEggHatchDate: dateStr,
-                        clearFirstEggHatchDate: dateStr == null,
-                      )
-                    : current.copyWith(
-                        secondEggHatchDate: dateStr,
-                        clearSecondEggHatchDate: dateStr == null,
-                      ),
-              );
+              if (isFirstEgg) {
+                controller.updateFirstEggHatchDate(date);
+              } else {
+                controller.updateSecondEggHatchDate(date);
+              }
             },
           ),
         ),

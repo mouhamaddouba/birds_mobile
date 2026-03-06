@@ -3,6 +3,7 @@ import '../../../../birds/birds/models/bird.dart';
 
 class BreedingUpsertUiState {
   final bool isLoading;
+  final bool isUpserting;
   final int? id;
   final bool isEditingMode;
   final Breeding breeding;
@@ -24,6 +25,7 @@ class BreedingUpsertUiState {
 
   BreedingUpsertUiState({
     required this.isLoading,
+    this.isUpserting = false,
     this.id,
     required this.isEditingMode,
     required this.breeding,
@@ -42,6 +44,7 @@ class BreedingUpsertUiState {
 
   factory BreedingUpsertUiState.defaultObj() => BreedingUpsertUiState(
         isLoading: true,
+        isUpserting: false,
         isEditingMode: true,
         breeding: Breeding.defaultObj(),
         seasons: [],
@@ -53,6 +56,7 @@ class BreedingUpsertUiState {
 
   BreedingUpsertUiState copyWith({
     bool? isLoading,
+    bool? isUpserting,
     int? id,
     bool? isEditingMode,
     Breeding? breeding,
@@ -70,6 +74,7 @@ class BreedingUpsertUiState {
   }) {
     return BreedingUpsertUiState(
       isLoading: isLoading ?? this.isLoading,
+      isUpserting: isUpserting ?? this.isUpserting,
       id: id ?? this.id,
       isEditingMode: isEditingMode ?? this.isEditingMode,
       breeding: breeding ?? this.breeding,

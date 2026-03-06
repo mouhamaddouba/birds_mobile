@@ -133,16 +133,19 @@ class Breeding {
   factory Breeding.fromJson(Map<String, dynamic> json) {
     return Breeding(
       id: int.tryParse(json['id']?.toString() ?? '') ?? 0,
-      breedingSeason: int.tryParse(json['breeding_season']?.toString() ?? '') ?? DateTime.now().year,
-      boxNumber: json['box_number']?.toString() ?? '',
+      breedingSeason: int.tryParse(json['breeding_season']?.toString() ?? '') ??
+          int.tryParse(json['season']?.toString() ?? '') ??
+          int.tryParse(json['year']?.toString() ?? '') ??
+          DateTime.now().year,
+      boxNumber: json['box_number']?.toString() ?? json['box_no']?.toString() ?? '',
       cockBirdId: int.tryParse(json['cock_bird_id']?.toString() ?? '') ?? 0,
       henBirdId: int.tryParse(json['hen_bird_id']?.toString() ?? '') ?? 0,
-      pairStatus: json['pair_status']?.toString() ?? '',
-      matingDate: json['mating_date']?.toString(),
+      pairStatus: json['pair_status']?.toString() ?? json['status']?.toString() ?? '',
+      matingDate: json['mating_date']?.toString() ?? json['pair_date']?.toString(),
       firstEggDate: json['first_egg_date']?.toString(),
       secondEggDate: json['second_egg_date']?.toString(),
-      firstEggHatchDate: json['first_egg_hatch_date']?.toString(),
-      secondEggHatchDate: json['second_egg_hatch_date']?.toString(),
+      firstEggHatchDate: json['first_egg_hatch_date']?.toString() ?? json['first_egg_hatch']?.toString(),
+      secondEggHatchDate: json['second_egg_hatch_date']?.toString() ?? json['second_egg_hatch']?.toString(),
       firstEggFosterId: int.tryParse(json['first_egg_foster_id']?.toString() ?? ''),
       secondEggFosterId: int.tryParse(json['second_egg_foster_id']?.toString() ?? ''),
       healthObservations: json['health_observations'] is String ? json['health_observations'] as String : null,
