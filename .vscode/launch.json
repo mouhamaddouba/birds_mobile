@@ -1,0 +1,30 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "birds.production",
+			"request": "launch",
+			"type": "dart",
+			"program": "lib/main.dart",
+			"args": [
+				"--dart-define=FLAVOR=birds",
+				"--dart-define=ENV=production",
+				"--flavor",
+				"birds",
+			],
+		},
+		{
+			"name": "birds.production (Debug)",
+			"request": "launch",
+			"type": "dart",
+			"program": "lib/main.dart",
+			"flutterMode": "debug",
+			"args": [
+				"--dart-define=FLAVOR=birds",
+				"--dart-define=ENV=production",
+				"--flavor",
+				"birds",
+			],
+		}
+	]
+}

@@ -72,7 +72,9 @@ class ChooseBirdsWidget extends HookConsumerWidget {
             (
               element,
             ) {
-              return element.ringNumber.isEmpty ? (element.color?.name[locale] ?? '') : element.ringNumber;
+              return element.ringNumber.isEmpty
+                  ? '${element.color?.name[locale] ?? ''} (${element.hatchYear})'
+                  : '${element.ringNumber} (${element.hatchYear})';
             },
           ).join(
             ' - ',

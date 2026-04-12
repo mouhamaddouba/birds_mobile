@@ -47,7 +47,9 @@ class BreedingUpsertCockBirdView extends ConsumerWidget {
         selectedItem: _buildSelectedItemWidget(
           context: context,
           text: selectedBird != null
-              ? (selectedBird.ringNumber.isNotEmpty ? selectedBird.ringNumber : selectedBird.id.toString())
+              ? (selectedBird.ringNumber.isNotEmpty
+                  ? '${selectedBird.ringNumber} (${selectedBird.hatchYear})'
+                  : '${selectedBird.id.toString()} (${selectedBird.hatchYear})')
               : localization.select,
         ),
         builder: (
@@ -56,7 +58,9 @@ class BreedingUpsertCockBirdView extends ConsumerWidget {
         ) =>
             _buildDropdownItemWidget(
           context: context,
-          text: cockBirds[index].ringNumber.isNotEmpty ? cockBirds[index].ringNumber : cockBirds[index].id.toString(),
+          text: cockBirds[index].ringNumber.isNotEmpty
+              ? '${cockBirds[index].ringNumber} (${cockBirds[index].hatchYear})'
+              : '${cockBirds[index].id.toString()} (${cockBirds[index].hatchYear})',
         ),
         onChanged: (val) {
           controller.updateCockBird(

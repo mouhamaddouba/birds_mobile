@@ -86,8 +86,8 @@ android {
         birds {
             dimension "app"
             applicationId "com.novers.birds.matching"
-            versionCode 4
-            versionName "1.0.0.4"
+            versionCode 5
+            versionName "1.0.0.5"
             resValue "string", "app_name", "Birds"
             signingConfig signingConfigs.birds
         }
@@ -101,10 +101,12 @@ flutter {
 
 /*
 
+Birds v1.0.0.5+5.apk
+
 fvm flutter build apk \
   --release \
   --obfuscate \
-  --split-debug-info=symbols/android/birds/1.0.0.4+4/ \
+  --split-debug-info=symbols/android/birds/1.0.0.5+5/ \
   --flavor birds \
   --dart-define=FLAVOR=birds \
   --dart-define=ENV=production
