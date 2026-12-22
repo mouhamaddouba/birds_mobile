@@ -171,6 +171,7 @@ class BirdsController extends AutoDisposeNotifier<BirdsUiState> {
       ) async {
         state = state.copyWith(
           isLoading: false,
+          isLoadingMore: false,
         );
 
         onFailure(

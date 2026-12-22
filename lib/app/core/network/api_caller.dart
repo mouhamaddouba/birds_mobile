@@ -18,6 +18,7 @@ import 'enums/app_status_code_enums.dart';
 import 'interceptors/app_dio_auth_interceptor.dart';
 import 'interceptors/app_dio_error_interceptor.dart';
 import 'interceptors/app_dio_logger_interceptor.dart';
+import 'interceptors/app_dio_mock_interceptor.dart';
 
 const authorizationHeader = 'Authorization';
 
@@ -59,6 +60,7 @@ class ApiCaller {
     _dio.interceptors.addAll(
       [
         AppDioLoggerInterceptor(),
+        AppDioMockInterceptor(),
         AppDioAuthInterceptor(
           dio: _dio,
           ref: ref,
@@ -560,6 +562,14 @@ class ApiCaller {
       );
 
       // rethrow;
+    } catch (error, stackTrace) {
+      // Parsing errors (TypeError etc.) inside onSuccess used to escape here
+      // and leave screens stuck on their loading state.
+      _exceptionHandling(
+        exception: Exception(error.toString()),
+        stackTrace: stackTrace,
+        onError: onError,
+      );
     }
   }
 

@@ -132,8 +132,8 @@ class ArticlesController extends AutoDisposeNotifier<ArticlesUiState> {
         state = state.copyWith(
           isLoading: false,
           categoriesViewModels: newViewModel,
-          categorySelect: state.categoriesViewModels
-              ?.firstWhereOrNull(
+          categorySelect: newViewModel
+              .firstWhereOrNull(
                 (element) => element.isSelected == true,
               )
               ?.data,

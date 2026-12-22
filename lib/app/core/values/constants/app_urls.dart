@@ -4,6 +4,14 @@ abstract class AppUrls {
   static var serverStorageUrl = '$serverUrl/storage/';
   static var apiUrl = '$serverUrl/api/v1/';
 
+  /// The real server is currently unreachable, so the app answers every
+  /// request from the in-app mock backend by default.
+  /// Run with `--dart-define=USE_MOCK_API=false` to use the real server.
+  static const useMockApi = bool.fromEnvironment(
+    'USE_MOCK_API',
+    defaultValue: true,
+  );
+
   /// Settings
   static String get settingsGeneral => 'info/get';
 
@@ -351,5 +359,5 @@ abstract class AppUrls {
 }
 
 extension StringsExtension on String {
-  String get toUrl => '${AppUrls.serverStorageUrl}$this';
+  String get toUrl => startsWith('http://') || startsWith('https://') ? this : '${AppUrls.serverStorageUrl}$this';
 }

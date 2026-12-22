@@ -49,13 +49,6 @@ class BreedingListController extends AutoDisposeNotifier<BreedingListUiState> {
       isLoading: true,
     );
 
-    // Simulate API call
-    await Future.delayed(
-      const Duration(
-        seconds: 1,
-      ),
-    );
-
     final apiCaller = ref.read(
       apiCallerProvider,
     );
