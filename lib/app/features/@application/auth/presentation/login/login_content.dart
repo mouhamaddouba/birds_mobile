@@ -1,4 +1,7 @@
 import 'package:birds_mobile/app/features/@application/auth/presentation/login/routing/login_routing.dart';
+import 'dart:ui';
+
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -27,7 +30,7 @@ class LoginContent extends ConsumerWidget {
         // Overlay
         Positioned.fill(
           child: Container(
-            color: Colors.black38,
+            color: Colors.black26,
           ),
         ),
 
@@ -46,11 +49,14 @@ class LoginContent extends ConsumerWidget {
                 ),
 
                 // Slogan
-                AppImageWidget(
-                  path: AppAssets.slogan,
-                  width: AppDimensions.width250,
-                  height: AppDimensions.height100,
-                  fit: BoxFit.contain,
+                AppEntrance(
+                  tilt: false,
+                  child: AppImageWidget(
+                    path: AppAssets.slogan,
+                    width: AppDimensions.width250,
+                    height: AppDimensions.height100,
+                    fit: BoxFit.contain,
+                  ),
                 ),
 
                 // Space
@@ -59,13 +65,17 @@ class LoginContent extends ConsumerWidget {
                 ),
 
                 // Info 01
-                Center(
-                  child: AppTextWidget(
-                    context.localization.welcomeToBirdsApp,
-                    textColor: context.theme.colorScheme.onPrimary,
-                    fontSize: AppDimensions.fontSize24,
-                    fontWeight: FontWeight.w700,
-                    textAlign: TextAlign.center,
+                AppEntrance(
+                  index: 1,
+                  tilt: false,
+                  child: Center(
+                    child: AppTextWidget(
+                      context.localization.welcomeToBirdsApp,
+                      textColor: context.theme.colorScheme.onPrimary,
+                      fontSize: AppDimensions.fontSize24,
+                      fontWeight: FontWeight.w800,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
 
@@ -75,13 +85,17 @@ class LoginContent extends ConsumerWidget {
                 ),
 
                 // Info 02
-                Center(
-                  child: AppTextWidget(
-                    context.localization.loginJourney,
-                    textColor: context.theme.colorScheme.onPrimary,
-                    fontSize: AppDimensions.fontSize16,
-                    fontWeight: FontWeight.w500,
-                    textAlign: TextAlign.center,
+                AppEntrance(
+                  index: 2,
+                  tilt: false,
+                  child: Center(
+                    child: AppTextWidget(
+                      context.localization.loginJourney,
+                      textColor: context.theme.colorScheme.onPrimary,
+                      fontSize: AppDimensions.fontSize16,
+                      fontWeight: FontWeight.w500,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
 
@@ -90,17 +104,46 @@ class LoginContent extends ConsumerWidget {
                   AppDimensions.marginOrPadding50,
                 ),
 
-                // Fields
-                LoginFieldsView(),
+                // Frosted panel: fields + submit
+                AppEntrance(
+                  index: 3,
+                  tilt: false,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(
+                        sigmaX: 16,
+                        sigmaY: 16,
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.all(
+                          AppDimensions.marginOrPadding16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(28),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.22),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            LoginFieldsView(),
 
-                // Space
-                const Gap(
-                  AppDimensions.marginOrPadding24,
-                ),
+                            // Space
+                            const Gap(
+                              AppDimensions.marginOrPadding20,
+                            ),
 
-                // Submit view
-                const Center(
-                  child: LoginSubmitView(),
+                            // Submit view
+                            const Center(
+                              child: LoginSubmitView(),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
 
                 // Space

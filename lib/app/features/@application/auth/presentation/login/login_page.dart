@@ -1,3 +1,5 @@
+import 'package:birds_mobile/app/core/motion/app_iridescence.dart';
+import 'package:birds_mobile/app/core/motion/app_ken_burns.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -60,9 +62,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         children: [
           // Background
           Positioned.fill(
-            child: AppImageWidget(
-              path: AppAssets.birdsBackground,
-              fit: BoxFit.cover,
+            child: AppKenBurns(
+              child: AppImageWidget(
+                path: AppAssets.birdsBackground,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+
+          // Plumage tint
+          Positioned.fill(
+            child: AppAmbientLoop(
+              period: const Duration(seconds: 16),
+              builder: (context, t, _) => DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: AppIridescence.linear(
+                    t,
+                    opacity: 0.38,
+                  ),
+                ),
+              ),
             ),
           ),
 

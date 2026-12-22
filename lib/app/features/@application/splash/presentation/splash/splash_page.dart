@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
-import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:birds_mobile/app/global_pages/app_base_page.dart';
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
 
@@ -52,7 +51,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     BuildContext context,
   ) {
     return AppBasePage(
-      backgroundImagePath: AppAssets.birdsBackground,
+      backgroundColor: const Color(0xFF071F22),
       content: SplashContent(),
       withHorizontalPadding: false,
       overlapSystemBars: true,

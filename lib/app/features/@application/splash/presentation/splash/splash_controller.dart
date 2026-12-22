@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import 'widgets/splash_murmuration_widget.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/core/log/app_log_utils.dart';
 import 'package:birds_mobile/app/core/values/app_colors.dart';
@@ -65,6 +67,11 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
   }) async {
     _registerErrorHandlers();
 
+    // Let the opening scene play before moving on.
+    final sceneEnd = Future<void>.delayed(
+      SplashMurmurationWidget.duration,
+    );
+
     ///region Settings
 
     // final settingsService = ref.read(
@@ -85,6 +92,8 @@ class SplashController extends AutoDisposeNotifier<SplashUiState> {
     final authNextStepService = ref.read(
       authNextStepServiceProvider,
     );
+    await sceneEnd;
+
     await authNextStepService.process(
       onSuccess: () async {
         ref.splashToDashboard();
