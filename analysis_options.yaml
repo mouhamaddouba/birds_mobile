@@ -30,3 +30,8 @@ linter:
 # analysis_options.yaml
 formatter:
   page_width: 150
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**

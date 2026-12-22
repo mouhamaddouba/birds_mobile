@@ -58,7 +58,7 @@ android {
         birds {
             keyAlias keystoreProperties['birdsKeyAlias']
             keyPassword keystoreProperties['birdsKeyPassword']
-            storeFile file(keystoreProperties['birdsStoreFile'])
+            storeFile keystoreProperties['birdsStoreFile'] ? file(keystoreProperties['birdsStoreFile']) : null
             storePassword keystoreProperties['birdsStorePassword']
         }
     }
@@ -89,7 +89,7 @@ android {
             versionCode 5
             versionName "1.0.0.5"
             resValue "string", "app_name", "Birds"
-            signingConfig signingConfigs.birds
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.birds : signingConfigs.debug
         }
     }
 

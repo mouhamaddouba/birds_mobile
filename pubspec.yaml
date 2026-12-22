@@ -92,6 +92,9 @@ dev_dependencies:
 
 dependency_overrides:
   intl: ^0.20.0
+  # LOCAL ONLY: patched copy, IconData is final in Flutter 3.44+
+  material_design_icons_flutter:
+    path: C:/Users/mouha/local_packages/material_design_icons_flutter
 
 flutter:
   generate: true
