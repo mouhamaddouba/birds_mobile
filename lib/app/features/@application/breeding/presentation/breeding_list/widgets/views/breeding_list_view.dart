@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -64,8 +65,11 @@ class BreedingListView extends ConsumerWidget {
               padding: const EdgeInsets.only(
                 bottom: AppDimensions.marginOrPadding16,
               ),
-              child: BreedingCardWidget(
-                viewModel: breedingRecords[index],
+              child: AppEntrance(
+                index: index % 6,
+                child: BreedingCardWidget(
+                  viewModel: breedingRecords[index],
+                ),
               ),
             );
           },

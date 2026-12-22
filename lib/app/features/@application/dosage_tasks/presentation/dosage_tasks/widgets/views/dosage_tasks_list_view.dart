@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
@@ -87,70 +88,73 @@ class DosageTasksListView extends ConsumerWidget {
               padding: const EdgeInsets.only(
                 bottom: AppDimensions.marginOrPadding12,
               ),
-              child: DosageTaskCardWidget(
-                task: task,
-                onTap: () {
-                  context.dosageTasksToDetails(
-                    taskId: task.id,
-                  );
-                },
-                onMarkCompleted: task.status != 'completed'
-                    ? () {
-                        ref.dosageTasksController.markCompleted(
-                          id: task.id,
-                          onFailure: (message, dialogTypeEnum) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                            );
-                          },
-                          onSuccess: (message) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: DialogTypeEnum.success,
-                            );
-                          },
-                        );
-                      }
-                    : null,
-                onMarkSkipped: task.status != 'skipped'
-                    ? () {
-                        ref.dosageTasksController.markSkipped(
-                          id: task.id,
-                          onFailure: (message, dialogTypeEnum) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                            );
-                          },
-                          onSuccess: (message) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: DialogTypeEnum.success,
-                            );
-                          },
-                        );
-                      }
-                    : null,
-                onMarkPending: task.status != 'pending' && task.status != 'overdue'
-                    ? () {
-                        ref.dosageTasksController.markPending(
-                          id: task.id,
-                          onFailure: (message, dialogTypeEnum) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: dialogTypeEnum,
-                            );
-                          },
-                          onSuccess: (message) async {
-                            await context.showAlertDialog(
-                              message: message,
-                              dialogTypeEnum: DialogTypeEnum.success,
-                            );
-                          },
-                        );
-                      }
-                    : null,
+              child: AppEntrance(
+                index: index % 6,
+                child: DosageTaskCardWidget(
+                  task: task,
+                  onTap: () {
+                    context.dosageTasksToDetails(
+                      taskId: task.id,
+                    );
+                  },
+                  onMarkCompleted: task.status != 'completed'
+                      ? () {
+                          ref.dosageTasksController.markCompleted(
+                            id: task.id,
+                            onFailure: (message, dialogTypeEnum) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: dialogTypeEnum,
+                              );
+                            },
+                            onSuccess: (message) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: DialogTypeEnum.success,
+                              );
+                            },
+                          );
+                        }
+                      : null,
+                  onMarkSkipped: task.status != 'skipped'
+                      ? () {
+                          ref.dosageTasksController.markSkipped(
+                            id: task.id,
+                            onFailure: (message, dialogTypeEnum) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: dialogTypeEnum,
+                              );
+                            },
+                            onSuccess: (message) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: DialogTypeEnum.success,
+                              );
+                            },
+                          );
+                        }
+                      : null,
+                  onMarkPending: task.status != 'pending' && task.status != 'overdue'
+                      ? () {
+                          ref.dosageTasksController.markPending(
+                            id: task.id,
+                            onFailure: (message, dialogTypeEnum) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: dialogTypeEnum,
+                              );
+                            },
+                            onSuccess: (message) async {
+                              await context.showAlertDialog(
+                                message: message,
+                                dialogTypeEnum: DialogTypeEnum.success,
+                              );
+                            },
+                          );
+                        }
+                      : null,
+                ),
               ),
             );
           },

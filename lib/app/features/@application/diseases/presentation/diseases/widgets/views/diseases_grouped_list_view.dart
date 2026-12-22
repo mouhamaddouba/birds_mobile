@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -145,7 +146,8 @@ class DiseasesGroupedListView extends HookConsumerWidget {
           int index,
         ) {
           // Handle loading indicator at the end
-          if (isPaging && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
+          if (isPaging &&
+              index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return const Center(
               child: Padding(
                 padding: EdgeInsetsDirectional.only(
@@ -156,7 +158,8 @@ class DiseasesGroupedListView extends HookConsumerWidget {
             );
           }
 
-          if (paging.nextPage == -1 && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
+          if (paging.nextPage == -1 &&
+              index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return Center(
               child: AppTextWidget(
                 context.localization.noMoreData,
@@ -234,7 +237,10 @@ class DiseasesGroupedListView extends HookConsumerWidget {
                       overrides: [
                         diseasesIndexProvider.overrideWithValue(recordIndex),
                       ],
-                      child: const DiseaseWidget(),
+                      child: AppEntrance(
+                        index: 0,
+                        child: const DiseaseWidget(),
+                      ),
                     );
                   }
                   currentIndex++;

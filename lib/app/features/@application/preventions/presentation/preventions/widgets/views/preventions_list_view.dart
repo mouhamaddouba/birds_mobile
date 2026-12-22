@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -144,7 +145,8 @@ class PreventionsListView extends HookConsumerWidget {
           int index,
         ) {
           // Handle loading indicator at the end
-          if (isPaging && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
+          if (isPaging &&
+              index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return const Center(
               child: Padding(
                 padding: EdgeInsetsDirectional.only(
@@ -155,7 +157,8 @@ class PreventionsListView extends HookConsumerWidget {
             );
           }
 
-          if (paging.nextPage == -1 && index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
+          if (paging.nextPage == -1 &&
+              index == _calculateMainItems(groupedData, expandedTypeIds, expandedAdminDates, expandedNextDueDates)) {
             return Center(
               child: AppTextWidget(
                 context.localization.noMoreData,
@@ -233,7 +236,10 @@ class PreventionsListView extends HookConsumerWidget {
                       overrides: [
                         preventionIndexProvider.overrideWithValue(recordIndex),
                       ],
-                      child: const PreventionWidget(),
+                      child: AppEntrance(
+                        index: 0,
+                        child: const PreventionWidget(),
+                      ),
                     );
                   }
                   currentIndex++;

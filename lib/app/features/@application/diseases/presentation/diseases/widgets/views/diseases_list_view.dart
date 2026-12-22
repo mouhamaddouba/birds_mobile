@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -141,7 +142,10 @@ class DiseasesListView extends HookConsumerWidget {
                 index,
               ),
             ],
-            child: const DiseaseWidget(),
+            child: AppEntrance(
+              index: index % 6,
+              child: const DiseaseWidget(),
+            ),
           );
         },
         separatorBuilder: (

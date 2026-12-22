@@ -14,6 +14,27 @@ final themeData01Dark = ThemeData(
   useMaterial3: true,
   colorScheme: theme01SchemeDark,
   scaffoldBackgroundColor: const Color(0xFF121110),
+  bottomSheetTheme: BottomSheetThemeData(
+    backgroundColor: theme01SchemeDark.surface,
+    surfaceTintColor: Colors.transparent,
+    showDragHandle: true,
+    dragHandleColor: theme01SchemeDark.onSurface.withValues(alpha: 0.18),
+    dragHandleSize: const Size(40, 4),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(28),
+      ),
+    ),
+  ),
+  dialogTheme: DialogThemeData(
+    backgroundColor: theme01SchemeDark.surface,
+    surfaceTintColor: Colors.transparent,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(
+        Radius.circular(26),
+      ),
+    ),
+  ),
   pageTransitionsTheme: const PageTransitionsTheme(
     builders: {
       TargetPlatform.android: AppDepthPageTransitionsBuilder(),

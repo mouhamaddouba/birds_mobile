@@ -2,9 +2,11 @@ import 'package:birds_mobile/app/core/extensions/colors_extensions.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/health_dashboard/presentation/health_dashboard/providers/health_dashboard_controller_provider.dart';
-import 'package:birds_mobile/app/global_widgets/app_container_widget.dart';
-import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
+import 'package:birds_mobile/app/core/motion/app_feather_barbs_painter.dart';
+import 'package:birds_mobile/app/core/motion/app_iridescence.dart';
+import 'package:birds_mobile/app/core/motion/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -25,161 +27,197 @@ class HealthDashboardHeaderView extends ConsumerWidget {
       ),
     );
 
-    return AppContainerWidget(
-      width: double.infinity,
-      color: Colors.transparent,
-      padding: EdgeInsetsDirectional.all(
-        AppDimensions.marginOrPadding16,
+    final tiles = [
+      _HealthTileData(
+        icon: Icons.favorite_rounded,
+        count: statistics.totalBirds,
+        label: context.localization.totalBirds.replaceAll('Total ', ''),
       ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            const Color(
-              0xFF8B2D26,
-            ), // Dark Red/Brown
-            const Color(
-              0xFFA6392D,
-            ), // Lighter Red
+      _HealthTileData(
+        icon: Icons.vaccines_rounded,
+        count: statistics.totalVaccines,
+        label: context.localization.vaccines,
+      ),
+      _HealthTileData(
+        icon: Icons.shield_rounded,
+        count: statistics.totalPreventions,
+        label: context.localization.preventions,
+      ),
+      _HealthTileData(
+        icon: Icons.coronavirus_rounded,
+        count: statistics.activeDiseases,
+        label: context.localization.activeDiseases,
+        alert: statistics.activeDiseases > 0,
+      ),
+    ];
+
+    return AppAmbientLoop(
+      period: const Duration(seconds: 16),
+      builder: (context, t, child) => Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: AppIridescence.linear(t),
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(32),
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(32),
+          ),
+          child: CustomPaint(
+            painter: AppFeatherBarbsPainter(
+              t: t,
+            ),
+            child: child,
+          ),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(
+          AppDimensions.marginOrPadding16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Gap(
+              MediaQuery.of(context).padding.top + AppDimensions.marginOrPadding10,
+            ),
+
+            // Title
+            AppTextWidget(
+              context.localization.healthManagement,
+              fontSize: AppDimensions.fontSize26,
+              fontWeight: FontWeight.w800,
+              textColor: Colors.white,
+            ),
+
+            Gap(
+              AppDimensions.marginOrPadding04,
+            ),
+
+            // Subtitle
+            AppTextWidget(
+              context.localization.healthTrackingSubtitle,
+              fontSize: AppDimensions.fontSize14,
+              textColor: Colors.white.applyOpacity(
+                value: 0.85,
+              ),
+              maxLines: 2,
+            ),
+
+            Gap(
+              AppDimensions.marginOrPadding20,
+            ),
+
+            // 2 x 2 glass tiles
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 2.1,
+              children: [
+                for (var i = 0; i < tiles.length; i++)
+                  AppEntrance(
+                    index: i,
+                    tilt: false,
+                    child: _HealthTile(
+                      data: tiles[i],
+                    ),
+                  ),
+              ],
+            ),
           ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
         ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(
-            AppDimensions.radius20,
-          ),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Space
-          Gap(
-            MediaQuery.of(context).padding.top + AppDimensions.marginOrPadding10,
-          ),
-
-          // Title
-          AppTextWidget(
-            context.localization.healthManagement,
-            fontSize: AppDimensions.fontSize24,
-            fontWeight: FontWeight.bold,
-            textColor: Colors.white,
-          ),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding04,
-          ),
-
-          // Subtitle
-          AppTextWidget(
-            context.localization.healthTrackingSubtitle,
-            fontSize: AppDimensions.fontSize14,
-            textColor: Colors.white.applyOpacity(
-              value: 0.9,
-            ),
-            maxLines: 2,
-          ),
-
-          // Space
-          Gap(
-            AppDimensions.marginOrPadding20,
-          ),
-
-          // Total Birds Capsule
-          _getCapsuleWidget(
-            icon: Icons.favorite,
-            label: "${statistics.totalBirds} ${context.localization.totalBirds.replaceAll('Total ', '')}",
-            color: Colors.redAccent.applyOpacity(
-              value: 0.2,
-            ),
-            textColor: Colors.white,
-          ),
-
-          Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Total Vaccines Capsule
-          _getCapsuleWidget(
-            icon: Icons.vaccines,
-            label: "${statistics.totalVaccines} ${context.localization.vaccines}",
-            color: Colors.white.applyOpacity(
-              value: 0.2,
-            ),
-            textColor: Colors.white,
-          ),
-
-          Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Total Preventions Capsule
-          _getCapsuleWidget(
-            icon: Icons.shield,
-            label: "${statistics.totalPreventions} ${context.localization.preventions}",
-            color: Colors.white.applyOpacity(
-              value: 0.2,
-            ),
-            textColor: Colors.white,
-          ),
-
-          Gap(
-            AppDimensions.marginOrPadding10,
-          ),
-
-          // Active Diseases Capsule
-          _getCapsuleWidget(
-            icon: Icons.coronavirus,
-            label: "${statistics.activeDiseases} ${context.localization.activeDiseases}",
-            color: Colors.white.applyOpacity(
-              value: 0.2,
-            ),
-            textColor: Colors.white,
-          ),
-        ],
       ),
     );
   }
+}
 
-  Widget _getCapsuleWidget({
-    required IconData icon,
-    required String label,
-    required Color color,
-    required Color textColor,
-  }) {
-    return AppContainerWidget(
-      width: double.infinity,
-      color: color,
-      borderRadius: AppDimensions.radius20,
-      padding: EdgeInsets.symmetric(
-        vertical: AppDimensions.marginOrPadding12,
-        horizontal: AppDimensions.marginOrPadding16,
+class _HealthTileData {
+  final IconData icon;
+  final int count;
+  final String label;
+  final bool alert;
+
+  const _HealthTileData({
+    required this.icon,
+    required this.count,
+    required this.label,
+    this.alert = false,
+  });
+}
+
+class _HealthTile extends StatelessWidget {
+  final _HealthTileData data;
+
+  const _HealthTile({
+    required this.data,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 10,
       ),
-      border: Border.all(
-        color: Colors.white.applyOpacity(
-          value: 0.2,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: data.alert ? 0.24 : 0.14),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: data.alert ? 0.5 : 0.24),
         ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Icon
-          AppIconWidget(
-            iconData: icon,
-            color: textColor,
-            size: AppDimensions.iconSize20,
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withValues(alpha: 0.2),
+            ),
+            child: Icon(
+              data.icon,
+              color: data.alert ? const Color(0xFFFFD2C2) : Colors.white,
+              size: 18,
+            ),
           ),
-
-          Gap(
-            AppDimensions.marginOrPadding08,
+          const SizedBox(
+            width: 10,
           ),
-
-          // Label
-          AppTextWidget(
-            label,
-            textColor: textColor,
-            fontWeight: FontWeight.w600,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TweenAnimationBuilder<double>(
+                  tween: Tween(
+                    begin: 0,
+                    end: data.count.toDouble(),
+                  ),
+                  duration: const Duration(milliseconds: 900),
+                  curve: AppMotion.emphasized,
+                  builder: (context, value, _) => AppTextWidget(
+                    '${value.round()}',
+                    textColor: Colors.white,
+                    fontSize: AppDimensions.fontSize20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                AppTextWidget(
+                  data.label,
+                  textColor: Colors.white.withValues(alpha: 0.85),
+                  fontSize: AppDimensions.fontSize12,
+                  fontWeight: FontWeight.w500,
+                  maxLines: 1,
+                ),
+              ],
+            ),
           ),
         ],
       ),

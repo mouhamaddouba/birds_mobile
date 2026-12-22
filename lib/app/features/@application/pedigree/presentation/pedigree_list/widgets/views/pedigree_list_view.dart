@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/global_widgets/app_no_data_found_widget.dart';
 import 'package:birds_mobile/app/global_widgets/app_progress_widget.dart';
@@ -63,7 +64,10 @@ class PedigreeListView extends ConsumerWidget {
               padding: EdgeInsets.only(
                 bottom: index < viewModels.length - 1 ? AppDimensions.marginOrPadding16 : 0,
               ),
-              child: PedigreeBirdWidget(index: index),
+              child: AppEntrance(
+                index: index % 6,
+                child: PedigreeBirdWidget(index: index),
+              ),
             );
           },
           childCount: viewModels.length + (state.hasMore || state.isLoadingMore ? 1 : 0),

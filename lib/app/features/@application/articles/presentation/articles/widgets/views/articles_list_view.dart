@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/global_widgets/app_default_dialog_widget.dart';
@@ -156,7 +157,10 @@ class ArticlesListView extends HookConsumerWidget {
                 index,
               ),
             ],
-            child: const ArticleWidget(),
+            child: AppEntrance(
+              index: index % 6,
+              child: const ArticleWidget(),
+            ),
           );
         },
         separatorBuilder: (
