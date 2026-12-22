@@ -1876,6 +1876,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not set'**
   String get notSet;
+
+  /// No description provided for @spotlightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick find'**
+  String get spotlightTitle;
+
+  /// No description provided for @spotlightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring number, e.g. TR-25'**
+  String get spotlightHint;
+
+  /// No description provided for @spotlightEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a ring number to find a bird'**
+  String get spotlightEmpty;
+
+  /// No description provided for @spotlightNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No bird matches this ring number'**
+  String get spotlightNoResults;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

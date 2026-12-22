@@ -905,4 +905,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notSet => 'Not set';
+
+  @override
+  String get spotlightTitle => 'Quick find';
+
+  @override
+  String get spotlightHint => 'Ring number, e.g. TR-25';
+
+  @override
+  String get spotlightEmpty => 'Type a ring number to find a bird';
+
+  @override
+  String get spotlightNoResults => 'No bird matches this ring number';
 }

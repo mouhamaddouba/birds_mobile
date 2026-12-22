@@ -3,6 +3,8 @@ import 'package:birds_mobile/app/core/values/app_dimensions.dart';
 import 'package:birds_mobile/app/features/@application/birds/birds/providers/birds_controller_provider.dart';
 import 'package:birds_mobile/app/global_widgets/app_text_widget.dart';
 import 'package:birds_mobile/app/routing/app_router_routes.dart';
+import 'package:birds_mobile/app/core/motion/app_pressable.dart';
+import 'package:birds_mobile/app/features/@application/birds/spotlight/routing/spotlight_routing.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -48,28 +50,61 @@ class BirdsAppBarView extends ConsumerWidget {
 
             // Actions
             if (showBirds)
-              AppTextWidget(
-                context.localization.pedigreeTree,
-                textColor: context.theme.colorScheme.primary,
-                fontSize: AppDimensions.fontSize14,
-                fontWeight: FontWeight.w600,
-                onWidgetTap: () {
-                  context.pushNamed(
-                    AppRouterEnum.pedigree.name,
-                  );
-                },
-                withBackground: true,
-                backgroundColor: context.theme.colorScheme.primary.withValues(alpha: 0.1),
-                backgroundRadius: AppDimensions.radius20,
-                backgroundHorizontalPadding: AppDimensions.marginOrPadding14,
-                backgroundVerticalPadding: AppDimensions.marginOrPadding08,
-                prefix: Icon(
-                  Icons.account_tree,
-                  color: context.theme.colorScheme.primary,
-                  size: AppDimensions.iconSize16,
-                ),
-                prefixSpace: AppDimensions.marginOrPadding08,
-                isExpanded: false,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Quick find (new)
+                  AppPressable(
+                    child: GestureDetector(
+                      onTap: () {
+                        context.showBirdsSpotlight();
+                      },
+                      child: Semantics(
+                        button: true,
+                        label: context.localization.spotlightTitle,
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: context.theme.colorScheme.primary.withValues(alpha: 0.1),
+                          ),
+                          child: Icon(
+                            Icons.search_rounded,
+                            color: context.theme.colorScheme.primary,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 8,
+                  ),
+                  AppTextWidget(
+                    context.localization.pedigreeTree,
+                    textColor: context.theme.colorScheme.primary,
+                    fontSize: AppDimensions.fontSize14,
+                    fontWeight: FontWeight.w600,
+                    onWidgetTap: () {
+                      context.pushNamed(
+                        AppRouterEnum.pedigree.name,
+                      );
+                    },
+                    withBackground: true,
+                    backgroundColor: context.theme.colorScheme.primary.withValues(alpha: 0.1),
+                    backgroundRadius: AppDimensions.radius20,
+                    backgroundHorizontalPadding: AppDimensions.marginOrPadding14,
+                    backgroundVerticalPadding: AppDimensions.marginOrPadding08,
+                    prefix: Icon(
+                      Icons.account_tree,
+                      color: context.theme.colorScheme.primary,
+                      size: AppDimensions.iconSize16,
+                    ),
+                    prefixSpace: AppDimensions.marginOrPadding08,
+                    isExpanded: false,
+                  ),
+                ],
               ),
           ],
         ),

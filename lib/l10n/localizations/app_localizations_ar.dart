@@ -905,4 +905,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notSet => 'غير محدد';
+
+  @override
+  String get spotlightTitle => 'بحث سريع';
+
+  @override
+  String get spotlightHint => 'رقم الحلقة، مثلاً TR-25';
+
+  @override
+  String get spotlightEmpty => 'اكتب رقم الحلقة لتجد الطائر';
+
+  @override
+  String get spotlightNoResults => 'لا يوجد طائر بهذا الرقم';
 }

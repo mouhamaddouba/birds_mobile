@@ -297,5 +297,9 @@
   "generations": "Generations",
   "unknownBird": "Unknown Bird",
   "unknownPreventionType": "Unknown Prevention Type",
-  "notSet": "Not set"
+  "notSet": "Not set",
+  "spotlightTitle": "Quick find",
+  "spotlightHint": "Ring number, e.g. TR-25",
+  "spotlightEmpty": "Type a ring number to find a bird",
+  "spotlightNoResults": "No bird matches this ring number"
 }

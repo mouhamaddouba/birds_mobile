@@ -297,5 +297,9 @@
   "generations": "أجيال",
   "unknownBird": "طائر غير معروف",
   "unknownPreventionType": "نوع الوقاية غير معروف",
-  "notSet": "غير محدد"
+  "notSet": "غير محدد",
+  "spotlightTitle": "بحث سريع",
+  "spotlightHint": "رقم الحلقة، مثلاً TR-25",
+  "spotlightEmpty": "اكتب رقم الحلقة لتجد الطائر",
+  "spotlightNoResults": "لا يوجد طائر بهذا الرقم"
 }
