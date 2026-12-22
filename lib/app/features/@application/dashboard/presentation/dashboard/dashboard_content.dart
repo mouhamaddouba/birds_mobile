@@ -2,7 +2,8 @@ import 'package:birds_mobile/app/features/@application/birds/birds/birds_page.da
 import 'package:birds_mobile/app/features/@application/breeding/presentation/breeding_list/breeding_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:birds_mobile/app/core/values/app_colors.dart';
+import 'package:birds_mobile/app/core/motion/app_bottom_inset.dart';
+import 'package:birds_mobile/app/core/motion/app_tab_switcher.dart';
 import 'package:birds_mobile/app/core/values/constants/app_assets.dart';
 import 'package:birds_mobile/app/global_pages/app_base_page.dart';
 import 'package:birds_mobile/app/global_widgets/app_tab_bar_widget.dart';
@@ -63,26 +64,54 @@ class DashboardContent extends ConsumerWidget {
       (element) => element.key == currentPageKey,
     );
 
+    final mediaQuery = MediaQuery.of(
+      context,
+    );
+
     return AppBasePage(
-      content: pages[currentPageKey]!,
-      bottomNavigationBar: SafeArea(
-        child: AppTabBarWidget(
-          backgroundColor: AppColors.black00,
-          items: items,
-          selectedIndex: selectedIndex,
-          selectedKey: currentPageKey,
-          onTap: (
-            String key,
-            int index,
-          ) {
-            final controller = ref.read(
-              dashboardControllerProvider.notifier,
-            );
-            controller.updateCurrentPageKey(
-              value: key,
-            );
-          },
-        ),
+      content: Stack(
+        children: [
+          // Pages: leave room for the floating tab bar at the bottom.
+          Positioned.fill(
+            child: MediaQuery(
+              data: mediaQuery.copyWith(
+                padding: mediaQuery.padding.copyWith(
+                  bottom: mediaQuery.padding.bottom + AppTabBarWidget.occupiedHeight,
+                ),
+              ),
+              child: AppBottomInset(
+                value: AppTabBarWidget.occupiedHeight,
+                child: AppTabSwitcher(
+                  pageKey: currentPageKey,
+                  child: pages[currentPageKey]!,
+                ),
+              ),
+            ),
+          ),
+
+          // Floating tab bar
+          PositionedDirectional(
+            start: 0,
+            end: 0,
+            bottom: 0,
+            child: AppTabBarWidget(
+              items: items,
+              selectedIndex: selectedIndex,
+              selectedKey: currentPageKey,
+              onTap: (
+                String key,
+                int index,
+              ) {
+                final controller = ref.read(
+                  dashboardControllerProvider.notifier,
+                );
+                controller.updateCurrentPageKey(
+                  value: key,
+                );
+              },
+            ),
+          ),
+        ],
       ),
       withHorizontalPadding: false,
       overlapSystemBars: false,

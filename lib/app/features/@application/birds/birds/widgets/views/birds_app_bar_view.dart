@@ -41,9 +41,9 @@ class BirdsAppBarView extends ConsumerWidget {
                 isFoster: isFoster,
                 showBirds: showBirds,
               ),
-              textColor: context.theme.colorScheme.primary,
-              fontSize: AppDimensions.fontSize18,
-              fontWeight: FontWeight.w700,
+              textColor: context.theme.colorScheme.onSurface,
+              fontSize: AppDimensions.fontSize26,
+              fontWeight: FontWeight.w800,
             ),
 
             // Actions
@@ -60,9 +60,9 @@ class BirdsAppBarView extends ConsumerWidget {
                 },
                 withBackground: true,
                 backgroundColor: context.theme.colorScheme.primary.withValues(alpha: 0.1),
-                backgroundRadius: AppDimensions.radius08,
-                backgroundHorizontalPadding: AppDimensions.marginOrPadding12,
-                backgroundVerticalPadding: AppDimensions.marginOrPadding04,
+                backgroundRadius: AppDimensions.radius20,
+                backgroundHorizontalPadding: AppDimensions.marginOrPadding14,
+                backgroundVerticalPadding: AppDimensions.marginOrPadding08,
                 prefix: Icon(
                   Icons.account_tree,
                   color: context.theme.colorScheme.primary,

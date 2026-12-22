@@ -4,6 +4,7 @@ import 'package:birds_mobile/app/features/@application/diseases/presentation/dis
 import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/providers/preventions_controller_provider.dart';
 import 'package:birds_mobile/app/features/@application/preventions/presentation/preventions/routing/preventions_routing.dart';
 import 'package:flutter/material.dart';
+import 'package:birds_mobile/app/global_widgets/app_fab_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../core/values/app_colors.dart';
@@ -20,7 +21,7 @@ class DiseasesFloatingActionButtonView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return FloatingActionButton(
+    return AppFabWidget(
       backgroundColor: context.theme.primaryColor,
       clipBehavior: Clip.hardEdge,
       child: AppIconWidget(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:birds_mobile/app/global_widgets/app_fab_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/core/utils/app_function_utils.dart';
@@ -50,7 +51,7 @@ class _BreedingListPageState extends ConsumerState<BreedingListPage> {
     return AppBasePage(
       withHorizontalPadding: false,
       content: const BreedingListContent(),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AppFabWidget(
         backgroundColor: context.theme.primaryColor,
         child: const AppIconWidget(
           iconData: Icons.add,

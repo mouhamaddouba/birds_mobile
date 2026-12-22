@@ -5,15 +5,27 @@ import 'package:birds_mobile/app/core/values/app_fonts.dart';
 import 'package:birds_mobile/app/core/values/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
+import '../../../motion/app_depth_page_transitions_builder.dart';
+
 import 'theme_01_scheme_light.dart';
 
 final themeData01Light = ThemeData(
   useMaterial3: true,
   colorScheme: theme01SchemeLight,
-  scaffoldBackgroundColor: AppColors.white01,
+  scaffoldBackgroundColor: const Color(0xFFF6F2EB),
+  pageTransitionsTheme: const PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.iOS: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.macOS: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.windows: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.linux: AppDepthPageTransitionsBuilder(),
+      TargetPlatform.fuchsia: AppDepthPageTransitionsBuilder(),
+    },
+  ),
   applyElevationOverlayColor: true,
   brightness: Brightness.light,
-  canvasColor: AppColors.white01,
+  canvasColor: const Color(0xFFF6F2EB),
   cardColor: theme01SchemeLight.surface,
   indicatorColor: AppColors.indicator,
   dividerColor: AppColors.gray01,

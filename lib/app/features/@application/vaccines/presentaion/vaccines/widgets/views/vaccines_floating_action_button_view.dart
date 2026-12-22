@@ -1,6 +1,7 @@
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
 import 'package:birds_mobile/app/features/@application/vaccines/presentaion/vaccines/routing/vaccines_routing.dart';
 import 'package:flutter/material.dart';
+import 'package:birds_mobile/app/global_widgets/app_fab_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../../../../core/values/app_colors.dart';
@@ -16,7 +17,7 @@ class VaccinesFloatingActionButtonView extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) {
-    return FloatingActionButton(
+    return AppFabWidget(
       backgroundColor: context.theme.primaryColor,
       clipBehavior: Clip.hardEdge,
       child: AppIconWidget(

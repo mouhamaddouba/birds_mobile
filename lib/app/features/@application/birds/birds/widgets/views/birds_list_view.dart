@@ -1,3 +1,4 @@
+import 'package:birds_mobile/app/core/motion/app_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -110,8 +111,12 @@ class BirdsListView extends ConsumerWidget {
               padding: EdgeInsets.only(
                 bottom: index < viewModels.length - 1 ? AppDimensions.marginOrPadding16 : 0,
               ),
-              child: BirdWidget(
-                index: index,
+              child: AppEntrance(
+                key: ValueKey(viewModels[index].bird.id),
+                index: index % 8,
+                child: BirdWidget(
+                  index: index,
+                ),
               ),
             );
           },

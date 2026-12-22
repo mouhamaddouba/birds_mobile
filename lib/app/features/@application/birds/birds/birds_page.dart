@@ -5,6 +5,7 @@ import 'package:birds_mobile/app/features/@application/dashboard/presentation/da
 import 'package:birds_mobile/app/global_pages/app_base_page.dart';
 import 'package:birds_mobile/app/global_widgets/app_icon_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:birds_mobile/app/global_widgets/app_fab_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:birds_mobile/app/core/extensions/context_extensions.dart';
@@ -76,7 +77,7 @@ class _BirdsPageState extends ConsumerState<BirdsPage> {
         withHorizontalPadding: false,
         appBar: BirdsAppBarView(),
         content: BirdsContent(),
-        floatingActionButton: FloatingActionButton(
+        floatingActionButton: AppFabWidget(
           backgroundColor: context.theme.primaryColor,
           clipBehavior: Clip.hardEdge,
           child: AppIconWidget(

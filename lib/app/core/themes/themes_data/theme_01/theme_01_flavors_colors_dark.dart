@@ -5,9 +5,9 @@ import '../../../utils/app_colors_utils.dart';
 abstract class Theme01FlavorsColorsDark {
   ///region Birds
 
-  static const primaryBirds = Color(0xFFFCAF2C);
+  static const primaryBirds = Color(0xFF4FC3B0);
 
-  static const onPrimaryBirds = Color(0xFFFFFFFF);
+  static const onPrimaryBirds = Color(0xFF062B28);
   static final primaryContainerBirds = AppColorsUtils.shade(primaryBirds, 0.2);
   static final onPrimaryContainerBirds = AppColorsUtils.tint(primaryBirds, 0.8);
   static final primaryFixedBirds = AppColorsUtils.shade(primaryBirds, 0.4);
@@ -38,8 +38,8 @@ abstract class Theme01FlavorsColorsDark {
   static const errorContainerBirds = Color(0xFF8C1D18);
   static const onErrorContainerBirds = Color(0xFFF9DEDC);
 
-  static const surfaceBirds = Color(0xFF181105);
-  static const onSurfaceBirds = Color(0xFFE6E1E5);
+  static const surfaceBirds = Color(0xFF1E1C1A);
+  static const onSurfaceBirds = Color(0xFFECE6DF);
   static final surfaceDimBirds = AppColorsUtils.shade(surfaceBirds, 0.2);
   static final surfaceBrightBirds = AppColorsUtils.tint(surfaceBirds, 0.2);
   static final surfaceContainerLowestBirds = AppColorsUtils.shade(surfaceBirds, 0.5);

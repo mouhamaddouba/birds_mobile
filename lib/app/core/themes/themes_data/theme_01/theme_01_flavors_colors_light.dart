@@ -5,9 +5,10 @@ import '../../../utils/app_colors_utils.dart';
 abstract class Theme01FlavorsColorsLight {
   ///region Birds
 
-  static const primaryBirds = Color(0xFF6482ad);
+  // Plumage teal: the deep green of a pigeon's neck sheen.
+  static const primaryBirds = Color(0xFF0F6E6A);
 
-  static const onPrimaryBirds = Color(0xFFFCFCFC);
+  static const onPrimaryBirds = Color(0xFFFFFFFF);
   static final primaryContainerBirds = AppColorsUtils.tint(primaryBirds, 0.2);
   static final onPrimaryContainerBirds = AppColorsUtils.shade(primaryBirds, 0.8);
   static final primaryFixedBirds = AppColorsUtils.tint(primaryBirds, 0.4);
@@ -33,13 +34,14 @@ abstract class Theme01FlavorsColorsLight {
   static final onTertiaryFixedBirds = AppColorsUtils.shade(primaryBirds, 0.8);
   static final onTertiaryFixedVariantBirds = AppColorsUtils.tint(primaryBirds, 0.5);
 
-  static const errorBirds = Color(0xFFF2B8B5);
+  static const errorBirds = Color(0xFFB3261E);
   static const onErrorBirds = Color(0xFF601410);
   static const errorContainerBirds = Color(0xFF8C1D18);
   static const onErrorContainerBirds = Color(0xFFF9DEDC);
 
-  static const surfaceBirds = Color(0xFFF5F5F5);
-  static const onSurfaceBirds = Color(0xFF121814);
+  // Warm paper surfaces instead of flat grey.
+  static const surfaceBirds = Color(0xFFFFFDF9);
+  static const onSurfaceBirds = Color(0xFF1C1A17);
   static final surfaceDimBirds = AppColorsUtils.tint(surfaceBirds, 0.2);
   static final surfaceBrightBirds = AppColorsUtils.shade(surfaceBirds, 0.2);
   static final surfaceContainerLowestBirds = AppColorsUtils.tint(surfaceBirds, 0.5);
